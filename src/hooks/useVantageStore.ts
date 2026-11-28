@@ -5,7 +5,7 @@ import { INITIAL_PROBLEMS, INITIAL_TASKS, INITIAL_DEADLINES, INITIAL_OPPORTUNITI
 
 const STORAGE_KEYS = {
   PROBLEMS: 'vantage_problems_v7',
-  TASKS: 'vantage_tasks_v2',
+  TASKS: 'vantage_tasks_v3',
   DEADLINES: 'vantage_deadlines_v1',
   REVISIONS: 'vantage_revisions_v7',
   STATS: 'vantage_stats_v2',

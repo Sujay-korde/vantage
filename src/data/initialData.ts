@@ -2,69 +2,209 @@ import type { StepCategory, Problem, Deadline, DailyTask, OpportunityItem } from
 
 export const STEP_CATEGORIES: StepCategory[] = [
   {
+    "id": "step-basics",
+    "title": "01. Basics & Hashing Techniques",
+    "description": "Language Basics, C++ STL / Java Collections, Math & Hashing Foundations (Hash Map / Hash Set)",
+    "folderUrl": "https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-problems-detailed-video-solutions/",
+    "subtopics": [
+      "C++ STL & Collections",
+      "Basic Hashing & Frequency",
+      "Math & Recursion Intro"
+    ]
+  },
+  {
     "id": "topic-sorting",
-    "title": "Sorting Techniques",
-    "description": "Arrays & Sorting Techniques",
+    "title": "02. Sorting Techniques",
+    "description": "Selection, Bubble, Insertion, Merge Sort, Quick Sort & Inversion Count",
     "folderUrl": "https://github.com/MAZHARMIK/Interview_DS_Algo/tree/master/Arrays",
     "subtopics": [
-      "Core Problems",
-      "High-Frequency",
-      "Advanced"
+      "Elementary Sorts",
+      "Divide & Conquer Sorts",
+      "Sorting Inversions & Stability"
+    ]
+  },
+  {
+    "id": "step-arrays",
+    "title": "03. Arrays & Hashing (Easy to Hard)",
+    "description": "Subarray Sums, Kadane's, Dutch National Flag, 2Sum/3Sum/4Sum, Majority Element & Matrix Rotations",
+    "folderUrl": "https://github.com/MAZHARMIK/Interview_DS_Algo/tree/master/Arrays",
+    "subtopics": [
+      "Array Fundamentals",
+      "Kadane's & Subarrays",
+      "2-Pointer & Multi-Sum",
+      "Matrix Operations"
     ]
   },
   {
     "id": "topic-searching",
-    "title": "Searching & Binary Search",
-    "description": "Binary Search in 1D, 2D and Answer Space",
+    "title": "04. Binary Search & Search Space",
+    "description": "Binary Search in 1D, 2D, Rotated Arrays, and BS on Answer Space (Koko, Capacity, Allocation)",
     "folderUrl": "https://github.com/MAZHARMIK/Interview_DS_Algo/tree/master/Arrays/Binary%20Search",
     "subtopics": [
-      "Core Problems",
-      "High-Frequency",
-      "Advanced"
+      "1D Array Search",
+      "Rotated & Matrix Search",
+      "Binary Search on Answer Space"
     ]
   },
   {
-    "id": "topic-greedy",
-    "title": "Greedy Algorithms",
-    "description": "Optimal Local Decisions & Interval Selection",
-    "folderUrl": "https://github.com/MAZHARMIK/Interview_DS_Algo/tree/master/Greedy",
+    "id": "step-strings",
+    "title": "05. Strings & Pattern Matching",
+    "description": "Anagrams, Palindromes, Isomorphic Strings, Roman/Integer, Substrings & String Hashing",
+    "folderUrl": "https://github.com/MAZHARMIK/Interview_DS_Algo/tree/master/Strings",
     "subtopics": [
-      "Core Problems",
-      "High-Frequency",
-      "Advanced"
+      "Basic String Logic",
+      "Anagrams & Frequency Maps",
+      "Medium String Manipulation"
+    ]
+  },
+  {
+    "id": "step-linkedlist",
+    "title": "06. Linked List & Fast/Slow Pointers",
+    "description": "Singly & Doubly LL, Reversal, Middle of LL, Cycle Detection, Flattening & LRU Cache",
+    "folderUrl": "https://github.com/MAZHARMIK/Interview_DS_Algo/tree/master/Linked%20List",
+    "subtopics": [
+      "Single & Doubly LL",
+      "Fast & Slow Pointers",
+      "Reversal & Merge Operations",
+      "Hard Linked List Logic"
     ]
   },
   {
     "id": "topic-backtracking",
-    "title": "Recursion & Backtracking",
-    "description": "Combinations, Permutations & State Trees",
+    "title": "07. Recursion & Backtracking",
+    "description": "Combinations, Permutations, Subsets, Subsequences & State Trees",
     "folderUrl": "https://github.com/MAZHARMIK/Interview_DS_Algo/tree/master/Backtracking",
     "subtopics": [
-      "Core Problems",
-      "High-Frequency",
-      "Advanced"
+      "Subsets & Subsequences",
+      "Combinations & Permutations",
+      "Backtracking State Trees"
+    ]
+  },
+  {
+    "id": "step-bitmanipulation",
+    "title": "08. Bit Manipulation & Math",
+    "description": "Bitwise AND/OR/XOR tricks, Power Sets, Single Number, Counting Bits & Two Non-Repeating Numbers",
+    "folderUrl": "https://github.com/MAZHARMIK/Interview_DS_Algo/tree/master/Bit_Magic",
+    "subtopics": [
+      "Basic Bitwise Operations",
+      "XOR Properties",
+      "Advanced Bit Hacks"
+    ]
+  },
+  {
+    "id": "step-stackqueue",
+    "title": "09. Stack & Queue (Monotonic Patterns)",
+    "description": "Monotonic Stack, Next Greater Element, Trapping Rain Water, Largest Rectangle in Histogram & Queue Design",
+    "folderUrl": "https://github.com/MAZHARMIK/Interview_DS_Algo/tree/master/Stack",
+    "subtopics": [
+      "Standard Stack & Queue",
+      "Monotonic Stack Patterns",
+      "Min/Max Stack & Queue Design"
+    ]
+  },
+  {
+    "id": "step-slidingwindow",
+    "title": "10. Sliding Window & Two Pointers",
+    "description": "Constant/Dynamic Sliding Window, Longest Substring Without Repeating, Fruit Into Baskets, Subarrays with K Condition",
+    "folderUrl": "https://github.com/MAZHARMIK/Interview_DS_Algo/tree/master/Sliding_Window",
+    "subtopics": [
+      "Fixed Size Window",
+      "Variable Size Window",
+      "Two Pointer Collisions"
+    ]
+  },
+  {
+    "id": "step-heaps",
+    "title": "11. Heaps & Priority Queue",
+    "description": "Min/Max Heap, Kth Largest Element, Top K Frequent, Merge K Sorted Lists & Median from Data Stream",
+    "folderUrl": "https://github.com/MAZHARMIK/Interview_DS_Algo/tree/master/Heap",
+    "subtopics": [
+      "Heap Fundamentals",
+      "Top-K & Min/Max Patterns",
+      "Two-Heap Dynamic Medians"
+    ]
+  },
+  {
+    "id": "topic-greedy",
+    "title": "12. Greedy Algorithms",
+    "description": "Optimal Local Decisions, Jump Game, Assign Cookies, Job Sequencing & Interval Scheduling",
+    "folderUrl": "https://github.com/MAZHARMIK/Interview_DS_Algo/tree/master/Greedy",
+    "subtopics": [
+      "Easy Greedy Strategies",
+      "Interval & Activity Selection",
+      "Hard Greedy Optimization"
+    ]
+  },
+  {
+    "id": "step-binarytrees",
+    "title": "13. Binary Trees (Traversals & Views)",
+    "description": "Pre/In/Post/Level Order Traversals, Height/Diameter, LCA, Tree Views (Top/Bottom/Left/Right) & Path Sums",
+    "folderUrl": "https://github.com/MAZHARMIK/Interview_DS_Algo/tree/master/Tree",
+    "subtopics": [
+      "DFS & BFS Traversals",
+      "Tree Geometry & Diameter",
+      "LCA & Tree Path Sums",
+      "Tree Views & Serialization"
+    ]
+  },
+  {
+    "id": "step-bst",
+    "title": "14. Binary Search Trees (BST)",
+    "description": "BST Properties, Search, Insert, Delete, Kth Smallest, Valid BST, BST from Preorder & Two Sum in BST",
+    "folderUrl": "https://github.com/MAZHARMIK/Interview_DS_Algo/tree/master/Tree",
+    "subtopics": [
+      "BST Search & Modification",
+      "BST Validation & Traversal",
+      "BST Construction & Conversion"
+    ]
+  },
+  {
+    "id": "step-graphs",
+    "title": "15. Graphs (BFS, DFS, Shortest Paths & DSU)",
+    "description": "Connected Components, Cycle Detection, Topological Sort (Kahn's), Dijkstra, Bellman-Ford, Prim's/Kruskal's & Disjoint Set Union",
+    "folderUrl": "https://github.com/MAZHARMIK/Interview_DS_Algo/tree/master/Graph",
+    "subtopics": [
+      "BFS/DFS & Components",
+      "Cycle Detection & Bipartite",
+      "Topo Sort & DAGs",
+      "Shortest Path & MST",
+      "Disjoint Set Union (DSU)"
     ]
   },
   {
     "id": "topic-knapsack",
-    "title": "Knapsack Series",
-    "description": "0/1 Knapsack, Subset Sum, Partition & Target Sum",
+    "title": "16. Knapsack Series (DP Patterns)",
+    "description": "0/1 Knapsack, Unbounded Knapsack, Subset Sum, Equal Partition & Target Sum",
     "folderUrl": "https://github.com/MAZHARMIK/Interview_DS_Algo/tree/master/DP/Knapsack%20Series",
     "subtopics": [
-      "Core Problems",
-      "High-Frequency",
-      "Advanced"
+      "0/1 Knapsack Fundamentals",
+      "Subset Sum Variations",
+      "Target Sum & Partitioning"
     ]
   },
   {
     "id": "topic-dp",
-    "title": "Dynamic Programming",
-    "description": "1D, 2D Grid, LIS, Strings, Stocks & MCM",
+    "title": "17. Dynamic Programming (Advanced)",
+    "description": "1D DP (Climbing Stairs/Frog), 2D Grid DP, DP on Strings (LCS/Edit Distance), DP on Stocks, LIS & Partition/MCM",
     "folderUrl": "https://github.com/MAZHARMIK/Interview_DS_Algo/tree/master/DP",
     "subtopics": [
-      "Core Problems",
-      "High-Frequency",
-      "Advanced"
+      "1D DP & State Transitions",
+      "2D Grid DP",
+      "DP on Strings",
+      "DP on Stocks",
+      "Longest Increasing Subsequence (LIS)",
+      "Matrix Chain Multiplication (MCM)"
+    ]
+  },
+  {
+    "id": "step-tries",
+    "title": "18. Tries (Prefix Trees)",
+    "description": "Trie Insertion, Search, StartsWith, Word Break, Count Distinct Substrings & Maximum XOR of Two Numbers",
+    "folderUrl": "https://github.com/MAZHARMIK/Interview_DS_Algo/tree/master/Trie",
+    "subtopics": [
+      "Trie Construction & Search",
+      "Prefix Matching & Auto-complete",
+      "Bitwise Trie (Max XOR)"
     ]
   }
 ];
@@ -4325,35 +4465,35 @@ export const INITIAL_DEADLINES: Deadline[] = [
 export const INITIAL_TASKS: DailyTask[] = [
   {
     id: 't-1',
-    title: 'DAA Lab Exam: Master Theorem & Recurrence Trees review',
-    category: 'academic_bridge',
+    title: 'Pattern 1: LeetCode #1 (Two Sum) — Hash Map complement lookup ($O(N)$)',
+    category: 'dsa_quota',
     completed: false,
     priority: 'high',
-    createdAt: '2026-11-28'
+    createdAt: '2026-11-29'
   },
   {
     id: 't-2',
-    title: 'LeetCode 704: Binary Search in C++ STL',
+    title: 'Pattern 1: LeetCode #242 (Valid Anagram) — Frequency Array / Hash Map count',
     category: 'dsa_quota',
     completed: false,
     priority: 'high',
-    createdAt: '2026-11-28'
+    createdAt: '2026-11-29'
   },
   {
     id: 't-3',
-    title: 'LeetCode 875: Koko Eating Bananas (BS on Answer Space)',
-    category: 'dsa_quota',
-    completed: false,
-    priority: 'high',
-    createdAt: '2026-11-28'
-  },
-  {
-    id: 't-4',
-    title: 'Night Pre-Solve: LC 416 (Partition Equal Subset Sum / 0-1 Knapsack)',
+    title: 'Pattern 1 Baseline: LeetCode #217 (Contains Duplicate) — Hash Set lookup ($O(N)$)',
     category: 'dsa_quota',
     completed: false,
     priority: 'normal',
-    createdAt: '2026-11-28'
+    createdAt: '2026-11-29'
+  },
+  {
+    id: 't-4',
+    title: 'Academic / DAA Lab: Master Theorem & Recurrence Trees Viva review',
+    category: 'academic_bridge',
+    completed: false,
+    priority: 'high',
+    createdAt: '2026-11-29'
   }
 ];
 

@@ -396,7 +396,17 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
               {/* Accordion Content (Problem Rows) */}
               {isExpanded && (
                 <div className="border-t border-white/[0.06] divide-y divide-white/[0.04]">
-                  {group.problems.map(problem => {
+                  {group.problems.length === 0 ? (
+                    <div className="p-6 text-center bg-white/[0.01]">
+                      <p className="text-xs text-zinc-400 font-medium">
+                        Folder initialized from Striver's A2Z Curriculum.
+                      </p>
+                      <p className="text-[11px] text-zinc-500 mt-1">
+                        Problems for this pattern will be mapped here soon.
+                      </p>
+                    </div>
+                  ) : (
+                    group.problems.map(problem => {
                     return (
                       <div
                         key={problem.id}
@@ -523,7 +533,8 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
                         </div>
                       </div>
                     );
-                  })}
+                  })
+                )}
                 </div>
               )}
             </div>
