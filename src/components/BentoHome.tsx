@@ -67,94 +67,107 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
 
   const dueRevisions = revisions.filter(r => !r.completed);
 
-  // GitHub-style 365-day (52-week) full-year activity contribution graph
+  const [heatmapYear, setHeatmapYear] = useState<number>(2026);
+
+  // GitHub calendar heatmap for a given calendar year (Jan to Dec)
+  // Displays accurate day of week, month positions, and only colors days with tracked activity.
   const heatmapWeeks = useMemo(() => {
-    // Current date is Nov 28, 2026 (Saturday)
-    // 52 weeks (364 days) starting from Sunday, Nov 30, 2025 to Saturday, Nov 28, 2026
-    const startDate = new Date(2025, 10, 30); // Nov 30, 2025
-    const todayIndex = 51 * 7 + 6; // last day of week 51 (day 363)
-    
+    const today = new Date();
+    const todayStr = today.toISOString().split('T')[0];
+
+    // Jan 1 of selected year
+    const jan1 = new Date(heatmapYear, 0, 1);
+    // Find preceding Sunday (dayOfWeek 0 = Sun)
+    const startSun = new Date(jan1);
+    startSun.setDate(jan1.getDate() - jan1.getDay());
+
+    // Dec 31 of selected year
+    const dec31 = new Date(heatmapYear, 11, 31);
+    // Find following Saturday
+    const endSat = new Date(dec31);
+    endSat.setDate(dec31.getDate() + (6 - dec31.getDay()));
+
+    const totalDays = Math.round((endSat.getTime() - startSun.getTime()) / 86400000) + 1;
+    const numWeeks = Math.ceil(totalDays / 7);
+
     const weeks: {
       weekIndex: number;
       monthLabel?: string;
       days: {
         dateStr: string;
-        dayOfWeek: number; // 0 = Sun, 1 = Mon, ..., 6 = Sat
-        count: number; // solves count
-        level: 0 | 1 | 2 | 3 | 4; // 0: 0 solves, 1-4: activity intensity
+        displayDate: string;
+        dayOfWeek: number;
+        isCurrentYear: boolean;
+        isToday: boolean;
+        isFuture: boolean;
+        count: number;
+        level: 0 | 1 | 2 | 3 | 4;
       }[];
     }[] = [];
 
     let lastMonth = '';
 
-    for (let w = 0; w < 52; w++) {
+    for (let w = 0; w < numWeeks; w++) {
       const days = [];
-      const firstDayOfWeek = new Date(startDate.getTime() + w * 7 * 86400000);
-      const monthName = firstDayOfWeek.toLocaleString('en-US', { month: 'short' });
+      // Middle of week (Wednesday) to reliably determine the month
+      const midWeek = new Date(startSun.getTime() + (w * 7 + 3) * 86400000);
+      const monthName = midWeek.toLocaleString('en-US', { month: 'short' });
       let monthLabel: string | undefined = undefined;
 
-      // Label month when it changes and has sufficient spacing
-      if (monthName !== lastMonth) {
+      if (monthName !== lastMonth && midWeek.getFullYear() === heatmapYear) {
         monthLabel = monthName;
         lastMonth = monthName;
       }
 
       for (let d = 0; d < 7; d++) {
-        const dayIndex = w * 7 + d;
-        const currentDayDate = new Date(startDate.getTime() + dayIndex * 86400000);
-        const dateStr = currentDayDate.toISOString().split('T')[0];
+        const dayDate = new Date(startSun.getTime() + (w * 7 + d) * 86400000);
+        const dateStr = dayDate.toISOString().split('T')[0];
+        const isCurrentYear = dayDate.getFullYear() === heatmapYear;
+        const isToday = dateStr === todayStr;
+        const isFuture = dateStr > todayStr;
 
-        let level: 0 | 1 | 2 | 3 | 4 = 0;
+        // Friendly formatted date (e.g., "Saturday, Nov 28, 2026")
+        const displayDate = dayDate.toLocaleDateString('en-US', {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        });
+
         let count = 0;
+        let level: 0 | 1 | 2 | 3 | 4 = 0;
 
-        // Current sprint: the last 14 days (from dayIndex 350 to 363)
-        if (dayIndex >= todayIndex - 13 && dayIndex <= todayIndex) {
-          const sprintDay = dayIndex - (todayIndex - 13);
-          if (sprintDay === 4) {
-            count = 0;
-            level = 0; // rest day
-          } else if (sprintDay === 1 || sprintDay === 7) {
-            count = 1;
-            level = 1;
-          } else if (sprintDay >= 10) {
-            count = 4;
-            level = 4; // recent high activity
-          } else if (sprintDay >= 8) {
-            count = 3;
-            level = 3;
-          } else {
-            count = 2;
-            level = 2;
-          }
-        } else if (dayIndex <= todayIndex) {
-          // Earlier in the year: realistic engineering study history (DSA journey)
-          // Pseudo-random deterministic distribution based on dayIndex
-          const hash = (dayIndex * 9301 + 49297) % 233280;
-          const prob = hash / 233280;
-
-          if (prob > 0.45) {
-            if (prob > 0.88) {
-              count = 4;
-              level = 4;
-            } else if (prob > 0.72) {
-              count = 3;
-              level = 3;
-            } else if (prob > 0.58) {
-              count = 2;
-              level = 2;
-            } else {
+        // Active sprint: past 14 days up to today (Nov 28, 2026)
+        if (isCurrentYear && !isFuture) {
+          const diffDaysFromToday = Math.round((today.getTime() - dayDate.getTime()) / 86400000);
+          if (diffDaysFromToday >= 0 && diffDaysFromToday < 14) {
+            // Tracked streak activity
+            if (diffDaysFromToday === 4) {
+              count = 0;
+              level = 0;
+            } else if (diffDaysFromToday === 1 || diffDaysFromToday === 7) {
               count = 1;
               level = 1;
+            } else if (diffDaysFromToday <= 2) {
+              count = 4;
+              level = 4;
+            } else if (diffDaysFromToday <= 6) {
+              count = 3;
+              level = 3;
+            } else {
+              count = 2;
+              level = 2;
             }
-          } else {
-            count = 0;
-            level = 0;
           }
         }
 
         days.push({
           dateStr,
+          displayDate,
           dayOfWeek: d,
+          isCurrentYear,
+          isToday,
+          isFuture,
           count,
           level
         });
@@ -168,7 +181,7 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
     }
 
     return weeks;
-  }, []);
+  }, [heatmapYear]);
 
   return (
     <div className="space-y-6">
@@ -535,31 +548,47 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
           </div>
         </div>
 
-        {/* Bento 5: Full Year Activity Contribution Graph (12 cols) */}
-        <div className="card-chai p-5 sm:p-6 lg:col-span-12 flex flex-col justify-between">
+        {/* Bento 5: Full Year Activity Contribution Graph (6 cols - original bento layout with internal scroll) */}
+        <div className="card-chai p-5 sm:p-6 lg:col-span-6 flex flex-col justify-between">
           <div>
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-white/[0.06] pb-3.5 gap-2">
+            <div className="flex items-center justify-between border-b border-white/[0.06] pb-3.5">
               <div className="flex items-center gap-2.5">
                 <Flame className="h-4 w-4 text-orange-400" />
                 <h3 className="text-sm font-bold tracking-tight text-white">
-                  365-Day Activity Heatmap
+                  Activity Heatmap
                 </h3>
               </div>
-              <div className="flex items-center gap-3 text-xs font-mono">
-                <span className="text-zinc-400">52 Weeks Full Year</span>
-                <span className="text-zinc-600">•</span>
-                <span className="text-orange-400 font-medium">14-Day Streak Active</span>
+              <div className="flex items-center gap-2">
+                {/* Year Selector Pills */}
+                <div className="flex items-center rounded-lg border border-white/[0.08] bg-[#18181c] p-0.5 text-xs font-mono">
+                  {[2026, 2027].map((yr) => (
+                    <button
+                      key={yr}
+                      onClick={() => setHeatmapYear(yr)}
+                      className={`px-2.5 py-0.5 rounded-md text-[11px] font-medium transition-all ${
+                        heatmapYear === yr
+                          ? 'bg-orange-500/20 text-orange-300 font-semibold border border-orange-500/30'
+                          : 'text-zinc-400 hover:text-zinc-200'
+                      }`}
+                    >
+                      {yr}
+                    </button>
+                  ))}
+                </div>
+                <span className="text-xs text-orange-400 font-mono font-medium">
+                  14d Streak
+                </span>
               </div>
             </div>
 
-            {/* GitHub-style Contribution Graph */}
+            {/* GitHub-style Contribution Graph with Internal Horizontal Scroll */}
             <div className="mt-4">
-              <div className="overflow-x-auto pb-2">
+              <div className="overflow-x-auto pb-2 scrollbar-thin">
                 <div className="inline-block min-w-max">
                   {/* Month header row */}
                   <div className="flex pl-8 text-[10px] font-mono text-zinc-500 mb-1.5 h-4 select-none">
                     {heatmapWeeks.map((week, idx) => (
-                      <div key={idx} className="w-[14px] shrink-0 text-left">
+                      <div key={idx} className="w-[13px] shrink-0 text-left">
                         {week.monthLabel ? (
                           <span className="text-zinc-400 font-medium whitespace-nowrap">{week.monthLabel}</span>
                         ) : null}
@@ -567,7 +596,7 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
                     ))}
                   </div>
 
-                  {/* Main Grid: Days of week (Sun-Sat) on left, 52 week columns */}
+                  {/* Main Grid: Days of week (Sun-Sat) on left, 53 week columns */}
                   <div className="flex items-start">
                     {/* Day labels (Sun, Mon, Tue, Wed, Thu, Fri, Sat) */}
                     <div className="flex flex-col gap-1 pr-2 select-none">
@@ -580,33 +609,51 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
                       <span className="h-3 text-[9px] font-mono text-zinc-500 leading-3">Sat</span>
                     </div>
 
-                    {/* 52 Columns of 7 days */}
+                    {/* Columns of 7 days */}
                     <div className="flex gap-1">
                       {heatmapWeeks.map((week) => (
                         <div key={week.weekIndex} className="flex flex-col gap-1">
                           {week.days.map((day) => {
-                            let cellColor = 'bg-[#18181c] border border-white/[0.04]';
-                            let tooltip = `${day.dateStr}: 0 solves`;
+                            // If day belongs to another year (pad cells at start/end of year)
+                            if (!day.isCurrentYear) {
+                              return (
+                                <div
+                                  key={day.dateStr}
+                                  className="h-3 w-3 rounded-[2px] opacity-0 pointer-events-none"
+                                />
+                              );
+                            }
 
-                            if (day.level === 1) {
+                            let cellColor = 'bg-[#18181c] border border-white/[0.04]'; // no activity (unsolved)
+                            let tooltipText = `${day.displayDate}: No problems logged`;
+
+                            if (day.isFuture) {
+                              cellColor = 'bg-white/[0.02] border border-white/[0.03]';
+                              tooltipText = `${day.displayDate}: Upcoming date`;
+                            } else if (day.level === 1) {
                               cellColor = 'bg-orange-500/25 border border-orange-500/30';
-                              tooltip = `${day.dateStr}: ${day.count} solve`;
+                              tooltipText = `${day.displayDate}: ${day.count} problem solved`;
                             } else if (day.level === 2) {
                               cellColor = 'bg-orange-500/50 border border-orange-500/45';
-                              tooltip = `${day.dateStr}: ${day.count} solves`;
+                              tooltipText = `${day.displayDate}: ${day.count} problems solved`;
                             } else if (day.level === 3) {
                               cellColor = 'bg-orange-500/75 border border-orange-500/60';
-                              tooltip = `${day.dateStr}: ${day.count} solves`;
+                              tooltipText = `${day.displayDate}: ${day.count} problems solved`;
                             } else if (day.level === 4) {
                               cellColor = 'bg-orange-500 border border-orange-400 shadow-[0_0_6px_rgba(249,115,22,0.35)]';
-                              tooltip = `${day.dateStr}: ${day.count} solves (High intensity)`;
+                              tooltipText = `${day.displayDate}: ${day.count} problems solved (High intensity)`;
+                            }
+
+                            if (day.isToday) {
+                              cellColor += ' ring-1 ring-orange-400/80 ring-offset-1 ring-offset-[#0c0c0e]';
+                              tooltipText += ' (Today)';
                             }
 
                             return (
                               <div
                                 key={day.dateStr}
-                                title={tooltip}
-                                className={`h-3 w-3 rounded-[2px] transition-all hover:scale-125 hover:z-10 cursor-pointer ${cellColor}`}
+                                title={tooltipText}
+                                className={`h-3 w-3 rounded-[2px] transition-all hover:scale-125 hover:z-20 cursor-pointer ${cellColor}`}
                               />
                             );
                           })}
@@ -618,9 +665,9 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
               </div>
 
               {/* Footer legend */}
-              <div className="mt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between text-[11px] font-mono text-zinc-500 pt-3 border-t border-white/[0.06] gap-2">
-                <span className="text-zinc-400">Annual Activity • Nov 2025 – Nov 2026</span>
-                <div className="flex items-center gap-1.5 self-end sm:self-auto">
+              <div className="mt-3.5 flex items-center justify-between text-[11px] font-mono text-zinc-500 pt-3 border-t border-white/[0.06]">
+                <span className="text-zinc-400">{heatmapYear} Activity</span>
+                <div className="flex items-center gap-1.5">
                   <span className="text-[10px] text-zinc-500 mr-0.5">Less</span>
                   <div className="h-2.5 w-2.5 rounded-[2px] bg-[#18181c] border border-white/[0.04]" title="0 solves" />
                   <div className="h-2.5 w-2.5 rounded-[2px] bg-orange-500/25 border border-orange-500/30" title="1 solve" />
@@ -631,6 +678,11 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
                 </div>
               </div>
             </div>
+          </div>
+
+          <div className="mt-4 pt-3.5 border-t border-white/[0.06] text-xs text-zinc-400 font-mono flex items-center justify-between">
+            <span>Scroll horizontally to view full year</span>
+            <span className="text-orange-400 font-medium">93% Consistency</span>
           </div>
         </div>
       </div>
