@@ -9,9 +9,10 @@ import {
   TrendingUp,
   Clock,
   ArrowRight,
-  Check
+  Check,
+  Rocket
 } from 'lucide-react';
-import type { DailyTask, Deadline, RevisionItem, Problem, UserStats } from '../types';
+import type { DailyTask, Deadline, RevisionItem, Problem, UserStats, OpportunityItem } from '../types';
 
 interface BentoHomeProps {
   tasks: DailyTask[];
@@ -19,6 +20,8 @@ interface BentoHomeProps {
   revisions: RevisionItem[];
   problems: Problem[];
   stats: UserStats;
+  opportunities?: OpportunityItem[];
+  onNavigateToLaunchpad?: () => void;
   toggleTask: (id: string) => void;
   addTask: (title: string, category: DailyTask['category'], priority: DailyTask['priority']) => void;
   deleteTask: (id: string) => void;
@@ -47,6 +50,8 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
   revisions,
   problems,
   stats,
+  opportunities = [],
+  onNavigateToLaunchpad,
   toggleTask,
   addTask,
   deleteTask,
@@ -330,21 +335,72 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
           </form>
         </div>
 
-        {/* Bento 2: Deadlines & Milestones (5 cols) */}
+        {/* Bento 2: Deadlines & Live Opportunity Radar (5 cols) */}
         <div className="card-chai p-5 sm:p-6 lg:col-span-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between border-b border-white/[0.06] pb-3.5">
               <div className="flex items-center gap-2.5">
                 <Calendar className="h-4 w-4 text-orange-400" />
                 <h3 className="text-sm font-bold tracking-tight text-white">
-                  Critical Deadlines
+                  Critical Deadlines & Radar
                 </h3>
               </div>
-              <span className="text-[11px] font-mono text-zinc-500">VIT PUNE / SDE-1</span>
+              {onNavigateToLaunchpad && (
+                <button
+                  onClick={onNavigateToLaunchpad}
+                  className="flex items-center gap-1 text-xs font-medium text-orange-400 hover:text-orange-300 transition-colors"
+                >
+                  <Rocket className="h-3.5 w-3.5" />
+                  <span>Launchpad ({opportunities.filter(o => o.stage !== 'completed').length})</span>
+                  <ArrowRight className="h-3 w-3" />
+                </button>
+              )}
             </div>
 
             <div className="mt-4 space-y-3">
-              {deadlines.map(deadline => {
+              {opportunities.filter(o => o.stage !== 'completed').slice(0, 3).map(opp => {
+                const today = new Date().toISOString().split('T')[0];
+                const daysLeft = Math.round((new Date(opp.deadlineDate).getTime() - new Date(today).getTime()) / 86400000);
+                const isUrgent = daysLeft >= 0 && daysLeft <= 3;
+                const isSoon = daysLeft > 3 && daysLeft <= 7;
+
+                return (
+                  <div
+                    key={opp.id}
+                    onClick={onNavigateToLaunchpad}
+                    className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.06] bg-[#18181c] p-3.5 hover:border-white/[0.14] transition-all cursor-pointer group"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className={`h-2 w-2 shrink-0 rounded-full ${isUrgent ? 'bg-rose-400 animate-pulse' : isSoon ? 'bg-amber-400' : 'bg-orange-400'
+                        }`} />
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <h4 className="text-xs font-medium text-zinc-200 leading-snug truncate group-hover:text-white transition-colors">
+                            {opp.title}
+                          </h4>
+                          <span className="text-[10px] font-mono text-zinc-500 capitalize">
+                            • {opp.platform}
+                          </span>
+                        </div>
+                        <span className="text-[11px] font-mono text-zinc-500 block truncate">
+                          {opp.deadlineLabel || opp.stageLabel || 'Milestone'}: {opp.deadlineDate}
+                        </span>
+                      </div>
+                    </div>
+
+                    <span className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-mono font-medium ${isUrgent
+                      ? 'border border-rose-500/30 bg-rose-500/10 text-rose-300'
+                      : isSoon
+                        ? 'border border-amber-500/30 bg-amber-500/10 text-amber-300'
+                        : 'border border-white/[0.08] bg-white/[0.02] text-zinc-300'
+                      }`}>
+                      {daysLeft < 0 ? 'Closed' : daysLeft === 0 ? 'Due Today!' : `In ${daysLeft}d`}
+                    </span>
+                  </div>
+                );
+              })}
+
+              {opportunities.filter(o => o.stage !== 'completed').length === 0 && deadlines.map(deadline => {
                 const isUrgent = (deadline.daysLeft || 99) <= 7;
                 const isTarget = deadline.type === 'target';
 
@@ -381,8 +437,13 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
           </div>
 
           <div className="mt-4 pt-3.5 border-t border-white/[0.06] text-xs text-zinc-500 flex items-center justify-between">
-            <span>Countdown: 82 Days to Campus OA</span>
-            <span className="font-mono text-orange-400 font-medium">Aim: 250+ Solved</span>
+            <span>{opportunities.filter(o => o.stage !== 'completed').length} Active Applications Tracked</span>
+            <button
+              onClick={onNavigateToLaunchpad}
+              className="font-mono text-orange-400 font-medium hover:underline"
+            >
+              Manage All ➔
+            </button>
           </div>
         </div>
 

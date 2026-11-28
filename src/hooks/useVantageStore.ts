@@ -1,14 +1,15 @@
 import { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
-import type { Problem, DailyTask, Deadline, RevisionItem, UserStats, KaggleTier } from '../types';
-import { INITIAL_PROBLEMS, INITIAL_TASKS, INITIAL_DEADLINES } from '../data/initialData';
+import type { Problem, DailyTask, Deadline, RevisionItem, UserStats, KaggleTier, OpportunityItem } from '../types';
+import { INITIAL_PROBLEMS, INITIAL_TASKS, INITIAL_DEADLINES, INITIAL_OPPORTUNITIES } from '../data/initialData';
 
 const STORAGE_KEYS = {
   PROBLEMS: 'vantage_problems_v7',
   TASKS: 'vantage_tasks_v2',
   DEADLINES: 'vantage_deadlines_v1',
   REVISIONS: 'vantage_revisions_v7',
-  STATS: 'vantage_stats_v2'
+  STATS: 'vantage_stats_v2',
+  OPPORTUNITIES: 'vantage_opportunities_v1'
 };
 
 export function getTierFromXP(xp: number): KaggleTier {
@@ -128,6 +129,11 @@ export function useVantageStore() {
     };
   });
 
+  const [opportunities, setOpportunities] = useState<OpportunityItem[]>(() => {
+    const saved = localStorage.getItem(STORAGE_KEYS.OPPORTUNITIES);
+    return saved ? JSON.parse(saved) : INITIAL_OPPORTUNITIES;
+  });
+
   // Save changes to localStorage
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.PROBLEMS, JSON.stringify(problems));
@@ -144,6 +150,10 @@ export function useVantageStore() {
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.STATS, JSON.stringify(stats));
   }, [stats]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.OPPORTUNITIES, JSON.stringify(opportunities));
+  }, [opportunities]);
 
   // Toggle problem status
   const cycleProblemStatus = (problemId: string) => {
@@ -270,6 +280,97 @@ export function useVantageStore() {
     });
   };
 
+  // Opportunity / Launchpad Actions
+  const addOpportunity = (opp: Omit<OpportunityItem, 'id' | 'createdAt'>) => {
+    const newItem: OpportunityItem = {
+      ...opp,
+      id: `opp-${Date.now()}`,
+      createdAt: new Date().toISOString().split('T')[0]
+    };
+    setOpportunities(prev => [newItem, ...prev]);
+    confetti({ particleCount: 25, spread: 50, origin: { y: 0.8 } });
+  };
+
+  const updateOpportunity = (id: string, updates: Partial<OpportunityItem>) => {
+    setOpportunities(prev => prev.map(o => o.id === id ? { ...o, ...updates } : o));
+  };
+
+  const deleteOpportunity = (id: string) => {
+    setOpportunities(prev => prev.filter(o => o.id !== id));
+  };
+
+  const cycleOpportunityStage = (id: string) => {
+    setOpportunities(prev => prev.map(o => {
+      if (o.id !== id) return o;
+      const stages: OpportunityItem['stage'][] = ['registered', 'round_1', 'shortlisted', 'finale', 'completed'];
+      const currentIdx = stages.indexOf(o.stage);
+      const nextStage = stages[(currentIdx + 1) % stages.length];
+      if (nextStage === 'completed') {
+        confetti({ particleCount: 40, spread: 70, origin: { y: 0.7 } });
+      }
+      return { ...o, stage: nextStage };
+    }));
+  };
+
+  const smartParseSnippet = (text: string): Partial<OpportunityItem> => {
+    const lower = text.toLowerCase();
+    
+    // Detect platform
+    let platform: OpportunityItem['platform'] = 'other';
+    if (lower.includes('devfolio')) platform = 'devfolio';
+    else if (lower.includes('unstop')) platform = 'unstop';
+    else if (lower.includes('kaggle')) platform = 'kaggle';
+    else if (lower.includes('hackerearth')) platform = 'hackerearth';
+    else if (lower.includes('vit') || lower.includes('college') || lower.includes('exam') || lower.includes('viva') || lower.includes('lab')) platform = 'college';
+    else if (lower.includes('google form') || lower.includes('forms.gle')) platform = 'google_form';
+
+    // Detect category
+    let category: OpportunityItem['category'] = 'hackathon';
+    if (lower.includes('kaggle') || lower.includes('contest') || lower.includes('codeforces') || lower.includes('competition') || lower.includes('codevita')) {
+      category = 'competition';
+    } else if (lower.includes('lab') || lower.includes('viva') || lower.includes('practical') || lower.includes('journal') || lower.includes('assignment')) {
+      category = 'academic';
+    } else if (lower.includes('workshop') || lower.includes('conference') || lower.includes('webinar') || lower.includes('summit') || lower.includes('meetup')) {
+      category = 'workshop';
+    } else if (lower.includes('intern') || lower.includes('hiring') || lower.includes('job') || lower.includes('oa') || lower.includes('assessment')) {
+      category = 'internship';
+    }
+
+    // Try extracting date (e.g. 2026-12-15 or Dec 15 or 15 Dec or 15/12/2026)
+    let deadlineDate = new Date(Date.now() + 7 * 86400000).toISOString().split('T')[0];
+    const isoMatch = text.match(/\b(202[5-7]-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01]))\b/);
+    if (isoMatch) {
+      deadlineDate = isoMatch[1];
+    } else {
+      const monthNames = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+      for (let m = 0; m < monthNames.length; m++) {
+        const regex = new RegExp(`(${monthNames[m]}[a-z]*)\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s*(202[5-7])?`, 'i');
+        const match = text.match(regex);
+        if (match) {
+          const day = parseInt(match[2], 10);
+          const year = match[3] ? parseInt(match[3], 10) : 2026;
+          const monthStr = String(m + 1).padStart(2, '0');
+          const dayStr = String(day).padStart(2, '0');
+          deadlineDate = `${year}-${monthStr}-${dayStr}`;
+          break;
+        }
+      }
+    }
+
+    // Extract first line or clean title
+    const firstLine = text.trim().split('\n')[0].replace(/^(subject|fwd|re|reminder):\s*/i, '').trim();
+    const title = firstLine.length > 5 && firstLine.length < 80 ? firstLine : 'New Application';
+
+    return {
+      title,
+      platform,
+      category,
+      deadlineDate,
+      stage: 'registered',
+      priority: lower.includes('urgent') || lower.includes('immediate') || lower.includes('exam') ? 'high' : 'normal'
+    };
+  };
+
   // Aggregated metrics
   const totalProblems = problems.length;
   const solvedProblems = problems.filter(p => p.status === 'solved');
@@ -294,12 +395,18 @@ export function useVantageStore() {
     deadlines,
     revisions,
     stats,
+    opportunities,
     cycleProblemStatus,
     toggleTask,
     addTask,
     deleteTask,
     saveProblemNotes,
     retestRevision,
+    addOpportunity,
+    updateOpportunity,
+    deleteOpportunity,
+    cycleOpportunityStage,
+    smartParseSnippet,
     metrics: {
       totalProblems,
       solvedCount: solvedProblems.length,

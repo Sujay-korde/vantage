@@ -3,11 +3,12 @@ import { Navbar } from './components/Navbar';
 import { BentoHome } from './components/BentoHome';
 import { SheetsView } from './components/SheetsView';
 import { RevisionView } from './components/RevisionView';
+import { LaunchpadView } from './components/LaunchpadView';
 import { NotesView } from './components/NotesView';
 import { useVantageStore } from './hooks/useVantageStore';
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<'home' | 'sheets' | 'revision' | 'notes'>('home');
+  const [activeTab, setActiveTab] = useState<'home' | 'sheets' | 'revision' | 'launchpad' | 'notes'>('home');
 
   const {
     problems,
@@ -15,12 +16,18 @@ export function App() {
     deadlines,
     revisions,
     stats,
+    opportunities,
     cycleProblemStatus,
     toggleTask,
     addTask,
     deleteTask,
     saveProblemNotes,
     retestRevision,
+    addOpportunity,
+    updateOpportunity,
+    deleteOpportunity,
+    cycleOpportunityStage,
+    smartParseSnippet,
     metrics
   } = useVantageStore();
 
@@ -47,6 +54,8 @@ export function App() {
             revisions={revisions}
             problems={problems}
             stats={stats}
+            opportunities={opportunities}
+            onNavigateToLaunchpad={() => setActiveTab('launchpad')}
             toggleTask={toggleTask}
             addTask={addTask}
             deleteTask={deleteTask}
@@ -71,6 +80,17 @@ export function App() {
             problems={problems}
             retestRevision={retestRevision}
             onNavigateToSheets={() => setActiveTab('sheets')}
+          />
+        )}
+
+        {activeTab === 'launchpad' && (
+          <LaunchpadView
+            opportunities={opportunities}
+            addOpportunity={addOpportunity}
+            updateOpportunity={updateOpportunity}
+            deleteOpportunity={deleteOpportunity}
+            cycleOpportunityStage={cycleOpportunityStage}
+            smartParseSnippet={smartParseSnippet}
           />
         )}
 

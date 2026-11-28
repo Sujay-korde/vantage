@@ -77,3 +77,25 @@ export interface UserStats {
   phase: 'bridge' | 'lockdown';
   targetDate: string; // Target OA window
 }
+
+export type OpportunityType = 'hackathon' | 'competition' | 'workshop' | 'academic' | 'internship';
+export type OpportunityPlatform = 'devfolio' | 'unstop' | 'kaggle' | 'hackerearth' | 'college' | 'google_form' | 'other';
+export type OpportunityStage = 'registered' | 'round_1' | 'shortlisted' | 'finale' | 'completed';
+
+export interface OpportunityItem {
+  id: string;
+  title: string;
+  category: OpportunityType;
+  platform: OpportunityPlatform;
+  stage: OpportunityStage;
+  stageLabel?: string;
+  deadlineDate: string; // YYYY-MM-DD
+  deadlineLabel?: string;
+  eventDate?: string;
+  teamName?: string;
+  submissionUrl?: string;
+  portalUrl?: string;
+  notes?: string;
+  priority?: 'high' | 'normal' | 'low';
+  createdAt: string;
+}

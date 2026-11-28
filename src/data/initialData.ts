@@ -1,4 +1,4 @@
-import type { StepCategory, Problem, Deadline, DailyTask } from '../types';
+import type { StepCategory, Problem, Deadline, DailyTask, OpportunityItem } from '../types';
 
 export const STEP_CATEGORIES: StepCategory[] = [
   {
@@ -4354,5 +4354,83 @@ export const INITIAL_TASKS: DailyTask[] = [
     completed: false,
     priority: 'normal',
     createdAt: '2026-11-28'
+  }
+];
+
+export const INITIAL_OPPORTUNITIES: OpportunityItem[] = [
+  {
+    id: 'opp-1',
+    title: 'Smart India Hackathon (SIH 2026)',
+    category: 'hackathon',
+    platform: 'unstop',
+    stage: 'round_1',
+    stageLabel: 'Idea PPT Submission',
+    deadlineDate: '2026-12-02',
+    deadlineLabel: 'Idea Deck Upload',
+    eventDate: '2026-12-18',
+    teamName: 'Team NeuralForge (Lead)',
+    submissionUrl: 'https://canva.com/design/sih-deck-neuralforge',
+    portalUrl: 'https://unstop.com/hackathons/smart-india-hackathon',
+    notes: 'Problem Statement: AI-driven crop disease detection with edge inference. 5 slides: Architecture, Dataset, Model, SLA, Impact.',
+    priority: 'high',
+    createdAt: '2026-11-20'
+  },
+  {
+    id: 'opp-2',
+    title: 'Kaggle: "Name That LLM" Competition',
+    category: 'competition',
+    platform: 'kaggle',
+    stage: 'round_1',
+    stageLabel: 'Baseline Model Submission',
+    deadlineDate: '2026-12-10',
+    deadlineLabel: 'Pipeline Finalization',
+    eventDate: '2026-12-15',
+    teamName: 'Solo Builder',
+    submissionUrl: 'https://kaggle.com/competitions/name-that-llm',
+    notes: 'TF-IDF + DeBERTa embeddings ensemble. Metric: Multi-class log loss. Baseline test score: 0.82.',
+    priority: 'high',
+    createdAt: '2026-11-22'
+  },
+  {
+    id: 'opp-3',
+    title: 'DAA & Machine Learning Lab Practical Viva',
+    category: 'academic',
+    platform: 'college',
+    stage: 'finale',
+    stageLabel: 'Viva Voce & Code Run',
+    deadlineDate: '2026-12-04',
+    deadlineLabel: 'Faculty Sign-Off & Lab Exam',
+    eventDate: '2026-12-04',
+    notes: 'VIT Pune Dept CSE. Syllabus: Recurrence trees, Master theorem, 0-1 Knapsack in C++, Decision trees & SVM in scikit-learn.',
+    priority: 'high',
+    createdAt: '2026-11-24'
+  },
+  {
+    id: 'opp-4',
+    title: 'AWS Student Community Day & GenAI Workshop',
+    category: 'workshop',
+    platform: 'google_form',
+    stage: 'registered',
+    stageLabel: 'Entry Pass Confirmed',
+    deadlineDate: '2026-12-13',
+    deadlineLabel: 'Event Day',
+    eventDate: '2026-12-13',
+    notes: 'Hands-on Amazon Bedrock & Serverless architecture deep-dive. Ticket booked.',
+    priority: 'normal',
+    createdAt: '2026-11-25'
+  },
+  {
+    id: 'opp-5',
+    title: 'Codeforces Round (Div. 2 / 3) Weekly Contest',
+    category: 'competition',
+    platform: 'other',
+    stage: 'registered',
+    stageLabel: 'Live OA Simulation',
+    deadlineDate: '2026-11-29',
+    deadlineLabel: 'Contest Start 8:00 PM',
+    eventDate: '2026-11-29',
+    notes: 'Target: Solve problems A, B, C under 60 mins without syntax penalties.',
+    priority: 'normal',
+    createdAt: '2026-11-27'
   }
 ];

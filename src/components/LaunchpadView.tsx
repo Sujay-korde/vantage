@@ -1,0 +1,791 @@
+import React, { useState, useMemo } from 'react';
+import {
+  Rocket,
+  Plus,
+  Calendar,
+  Sparkles,
+  ExternalLink,
+  Trash2,
+  Search,
+  CheckCircle2,
+  Users,
+  FileText,
+  AlertTriangle,
+  ChevronRight,
+  ShieldCheck,
+  X,
+  Trophy,
+  Code2,
+  GraduationCap,
+  Wrench
+} from 'lucide-react';
+import type { OpportunityItem, OpportunityType, OpportunityPlatform, OpportunityStage } from '../types';
+
+interface LaunchpadViewProps {
+  opportunities: OpportunityItem[];
+  addOpportunity: (opp: Omit<OpportunityItem, 'id' | 'createdAt'>) => void;
+  updateOpportunity: (id: string, updates: Partial<OpportunityItem>) => void;
+  deleteOpportunity: (id: string) => void;
+  cycleOpportunityStage: (id: string) => void;
+  smartParseSnippet: (text: string) => Partial<OpportunityItem>;
+}
+
+const STAGES: { key: OpportunityStage; label: string }[] = [
+  { key: 'registered', label: 'Registered' },
+  { key: 'round_1', label: 'Round 1 / PPT' },
+  { key: 'shortlisted', label: 'Shortlisted' },
+  { key: 'finale', label: 'Finale / Hack Day' },
+  { key: 'completed', label: 'Completed' }
+];
+
+export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
+  opportunities,
+  addOpportunity,
+  updateOpportunity,
+  deleteOpportunity,
+  cycleOpportunityStage,
+  smartParseSnippet
+}) => {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<OpportunityType | 'all'>('all');
+  const [selectedStage, setSelectedStage] = useState<OpportunityStage | 'all'>('all');
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [isSmartPasteOpen, setIsSmartPasteOpen] = useState(false);
+  const [smartPasteText, setSmartPasteText] = useState('');
+
+  // Form State for Add Modal
+  const [formTitle, setFormTitle] = useState('');
+  const [formCategory, setFormCategory] = useState<OpportunityType>('hackathon');
+  const [formPlatform, setFormPlatform] = useState<OpportunityPlatform>('unstop');
+  const [formStage, setFormStage] = useState<OpportunityStage>('registered');
+  const [formStageLabel, setFormStageLabel] = useState('');
+  const [formDeadlineDate, setFormDeadlineDate] = useState(() => {
+    return new Date(Date.now() + 5 * 86400000).toISOString().split('T')[0];
+  });
+  const [formDeadlineLabel, setFormDeadlineLabel] = useState('');
+  const [formTeamName, setFormTeamName] = useState('');
+  const [formSubmissionUrl, setFormSubmissionUrl] = useState('');
+  const [formPortalUrl, setFormPortalUrl] = useState('');
+  const [formNotes, setFormNotes] = useState('');
+  const [formPriority, setFormPriority] = useState<'high' | 'normal' | 'low'>('high');
+
+  const todayStr = useMemo(() => new Date().toISOString().split('T')[0], []);
+
+  // Compute days left for any ISO date
+  const getDaysLeft = (dateStr: string) => {
+    const target = new Date(dateStr).getTime();
+    const today = new Date(todayStr).getTime();
+    return Math.round((target - today) / 86400000);
+  };
+
+  // Metrics computation
+  const metrics = useMemo(() => {
+    const total = opportunities.length;
+    const active = opportunities.filter(o => o.stage !== 'completed').length;
+    const urgent = opportunities.filter(o => {
+      if (o.stage === 'completed') return false;
+      const days = getDaysLeft(o.deadlineDate);
+      return days >= 0 && days <= 7;
+    }).length;
+    const hackathons = opportunities.filter(o => o.category === 'hackathon').length;
+    const competitions = opportunities.filter(o => o.category === 'competition').length;
+    const academics = opportunities.filter(o => o.category === 'academic').length;
+    return { total, active, urgent, hackathons, competitions, academics };
+  }, [opportunities, todayStr]);
+
+  // Filtered list
+  const filteredOpportunities = useMemo(() => {
+    return opportunities
+      .filter(opp => {
+        if (selectedCategory !== 'all' && opp.category !== selectedCategory) return false;
+        if (selectedStage !== 'all' && opp.stage !== selectedStage) return false;
+        if (searchQuery.trim()) {
+          const q = searchQuery.toLowerCase();
+          const matchTitle = opp.title.toLowerCase().includes(q);
+          const matchPlatform = opp.platform.toLowerCase().includes(q);
+          const matchTeam = (opp.teamName || '').toLowerCase().includes(q);
+          const matchNotes = (opp.notes || '').toLowerCase().includes(q);
+          return matchTitle || matchPlatform || matchTeam || matchNotes;
+        }
+        return true;
+      })
+      .sort((a, b) => {
+        // Sort incomplete first, then by earliest deadline
+        if (a.stage === 'completed' && b.stage !== 'completed') return 1;
+        if (a.stage !== 'completed' && b.stage === 'completed') return -1;
+        return a.deadlineDate.localeCompare(b.deadlineDate);
+      });
+  }, [opportunities, selectedCategory, selectedStage, searchQuery]);
+
+  const handleCreateOpportunity = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formTitle.trim()) return;
+
+    addOpportunity({
+      title: formTitle.trim(),
+      category: formCategory,
+      platform: formPlatform,
+      stage: formStage,
+      stageLabel: formStageLabel.trim() || undefined,
+      deadlineDate: formDeadlineDate,
+      deadlineLabel: formDeadlineLabel.trim() || undefined,
+      teamName: formTeamName.trim() || undefined,
+      submissionUrl: formSubmissionUrl.trim() || undefined,
+      portalUrl: formPortalUrl.trim() || undefined,
+      notes: formNotes.trim() || undefined,
+      priority: formPriority
+    });
+
+    // Reset and close
+    setFormTitle('');
+    setFormNotes('');
+    setFormSubmissionUrl('');
+    setFormPortalUrl('');
+    setFormTeamName('');
+    setIsAddModalOpen(false);
+  };
+
+  const handleApplySmartPaste = () => {
+    if (!smartPasteText.trim()) return;
+    const parsed = smartParseSnippet(smartPasteText);
+
+    if (parsed.title) setFormTitle(parsed.title);
+    if (parsed.platform) setFormPlatform(parsed.platform);
+    if (parsed.category) setFormCategory(parsed.category);
+    if (parsed.deadlineDate) setFormDeadlineDate(parsed.deadlineDate);
+    if (parsed.priority) setFormPriority(parsed.priority);
+    setFormNotes(`Extracted from snippet:\n${smartPasteText.slice(0, 200)}...`);
+
+    setIsSmartPasteOpen(false);
+    setIsAddModalOpen(true);
+    setSmartPasteText('');
+  };
+
+  const getCategoryIcon = (category: OpportunityType) => {
+    switch (category) {
+      case 'hackathon':
+        return <Trophy className="h-3.5 w-3.5 text-orange-400" />;
+      case 'competition':
+        return <Code2 className="h-3.5 w-3.5 text-amber-400" />;
+      case 'academic':
+        return <GraduationCap className="h-3.5 w-3.5 text-emerald-400" />;
+      case 'workshop':
+        return <Wrench className="h-3.5 w-3.5 text-sky-400" />;
+      default:
+        return <Rocket className="h-3.5 w-3.5 text-purple-400" />;
+    }
+  };
+
+  const getPlatformBadge = (platform: OpportunityPlatform) => {
+    const formatted = platform === 'google_form' ? 'Google Form' :
+      platform === 'hackerearth' ? 'HackerEarth' :
+        platform.charAt(0).toUpperCase() + platform.slice(1);
+
+    return (
+      <span className="rounded-md border border-white/[0.08] bg-[#1a1a20] px-2 py-0.5 text-[10px] font-mono text-zinc-300">
+        {formatted}
+      </span>
+    );
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Top Banner: Privacy & Purpose Header */}
+      <div className="card-chai p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-500/10 border border-orange-500/20 text-orange-400">
+            <Rocket className="h-5 w-5" />
+          </div>
+          <div>
+            <div className="flex items-center gap-2.5">
+              <span className="text-xs font-semibold tracking-wide uppercase text-orange-400">
+                Launchpad // Opportunity & Academic Command
+              </span>
+              <span className="rounded-full bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 text-[10px] font-mono text-emerald-300 flex items-center gap-1">
+                <ShieldCheck className="h-3 w-3" />
+                <span>100% Local • Zero Email Tracking</span>
+              </span>
+            </div>
+            <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
+              Never forget a hackathon PPT submission, Kaggle deadline, or college viva voce. All entries remain strictly local.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2.5 self-end sm:self-center">
+          <button
+            onClick={() => setIsSmartPasteOpen(true)}
+            className="flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#18181c] hover:bg-[#202026] text-zinc-300 hover:text-white px-3 py-2 text-xs font-medium transition-all"
+            title="Paste confirmation snippet from WhatsApp or email"
+          >
+            <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+            <span>Smart Paste</span>
+          </button>
+          <button
+            onClick={() => setIsAddModalOpen(true)}
+            className="flex items-center gap-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white px-3.5 py-2 text-xs font-semibold shadow-xs transition-all"
+          >
+            <Plus className="h-4 w-4" />
+            <span>New Opportunity</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Metric Dials Strip */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div className="card-chai p-4">
+          <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider">Active Pipeline</span>
+          <div className="mt-1 flex items-baseline gap-2">
+            <span className="text-2xl font-bold font-mono text-white">{metrics.active}</span>
+            <span className="text-xs text-zinc-400">/ {metrics.total} Registered</span>
+          </div>
+        </div>
+
+        <div className="card-chai p-4">
+          <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider">Due This Week</span>
+          <div className="mt-1 flex items-baseline gap-2">
+            <span className={`text-2xl font-bold font-mono ${metrics.urgent > 0 ? 'text-rose-400' : 'text-emerald-400'}`}>
+              {metrics.urgent}
+            </span>
+            <span className="text-xs text-zinc-400">Critical Deadlines</span>
+          </div>
+        </div>
+
+        <div className="card-chai p-4">
+          <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider">Hackathons & Contests</span>
+          <div className="mt-1 flex items-baseline gap-2">
+            <span className="text-2xl font-bold font-mono text-orange-400">{metrics.hackathons + metrics.competitions}</span>
+            <span className="text-xs text-zinc-400">In Flight</span>
+          </div>
+        </div>
+
+        <div className="card-chai p-4">
+          <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider">College & Vivas</span>
+          <div className="mt-1 flex items-baseline gap-2">
+            <span className="text-2xl font-bold font-mono text-sky-400">{metrics.academics}</span>
+            <span className="text-xs text-zinc-400">Academic Milestones</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Filter and Search Bar */}
+      <div className="card-chai p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3.5">
+        {/* Category Pills */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          {(
+            [
+              { key: 'all', label: 'All Opportunities' },
+              { key: 'hackathon', label: 'Hackathons' },
+              { key: 'competition', label: 'Contests / Kaggle' },
+              { key: 'academic', label: 'College Vivas & Labs' },
+              { key: 'workshop', label: 'Workshops' }
+            ] as const
+          ).map(tab => (
+            <button
+              key={tab.key}
+              onClick={() => setSelectedCategory(tab.key)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${selectedCategory === tab.key
+                ? 'bg-orange-500 text-white font-semibold shadow-xs'
+                : 'text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.04]'
+                }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Stage Filter & Search Input */}
+        <div className="flex items-center gap-2.5 w-full md:w-auto">
+          <select
+            value={selectedStage}
+            onChange={e => setSelectedStage(e.target.value as OpportunityStage | 'all')}
+            className="rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-1.5 text-xs text-zinc-300 focus:outline-hidden font-mono"
+          >
+            <option value="all">All Stages</option>
+            {STAGES.map(s => (
+              <option key={s.key} value={s.key}>{s.label}</option>
+            ))}
+          </select>
+
+          <div className="relative flex-1 md:w-60">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-500" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={e => setSearchQuery(e.target.value)}
+              placeholder="Search title, platform, team..."
+              className="w-full rounded-lg border border-white/[0.08] bg-[#141417] pl-8 pr-3 py-1.5 text-xs text-zinc-200 placeholder-zinc-500 focus:border-orange-500/40 focus:outline-hidden transition-colors"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Opportunity Cards List */}
+      <div className="space-y-3.5">
+        {filteredOpportunities.map(opp => {
+          const daysLeft = getDaysLeft(opp.deadlineDate);
+          const isOverdue = daysLeft < 0;
+          const isUrgent = daysLeft >= 0 && daysLeft <= 3;
+          const isSoon = daysLeft > 3 && daysLeft <= 7;
+          const isCompleted = opp.stage === 'completed';
+
+          return (
+            <div
+              key={opp.id}
+              className={`card-chai p-5 transition-all hover:border-white/[0.14] ${isCompleted ? 'opacity-65' : ''
+                }`}
+            >
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                {/* Main Details */}
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 mb-2">
+                    {/* Category with icon */}
+                    <span className="flex items-center gap-1.5 rounded-md bg-white/[0.04] border border-white/[0.06] px-2 py-0.5 text-[11px] font-mono text-zinc-300">
+                      {getCategoryIcon(opp.category)}
+                      <span className="capitalize">{opp.category}</span>
+                    </span>
+
+                    {/* Platform Tag */}
+                    {getPlatformBadge(opp.platform)}
+
+                    {/* Team Name if any */}
+                    {opp.teamName && (
+                      <span className="flex items-center gap-1 rounded-md border border-white/[0.06] bg-white/[0.02] px-2 py-0.5 text-[10px] font-mono text-zinc-400">
+                        <Users className="h-3 w-3 text-zinc-500" />
+                        <span>{opp.teamName}</span>
+                      </span>
+                    )}
+
+                    {/* Priority Tag */}
+                    {opp.priority === 'high' && !isCompleted && (
+                      <span className="rounded-md border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-[10px] font-mono text-rose-300">
+                        High Priority
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 className={`text-base font-bold tracking-tight ${isCompleted ? 'line-through text-zinc-400' : 'text-white'}`}>
+                    {opp.title}
+                  </h3>
+
+                  {/* Stage & Milestone Notes */}
+                  <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-zinc-400">
+                    {opp.stageLabel && (
+                      <div className="flex items-center gap-1 text-zinc-300">
+                        <span className="text-zinc-500">Current Round:</span>
+                        <span className="font-medium text-orange-400">{opp.stageLabel}</span>
+                      </div>
+                    )}
+                    {opp.notes && (
+                      <p className="text-xs text-zinc-400 line-clamp-1 italic">
+                        "{opp.notes}"
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {/* Deadline & Next Milestone */}
+                <div className="flex flex-col lg:items-end justify-center shrink-0">
+                  <div className="flex items-center gap-2">
+                    <Calendar className="h-3.5 w-3.5 text-zinc-400" />
+                    <span className="text-xs font-mono text-zinc-300">
+                      Target: {opp.deadlineDate}
+                    </span>
+                  </div>
+
+                  <div className="mt-1 flex items-center gap-2">
+                    {isCompleted ? (
+                      <span className="rounded-md bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 text-xs font-mono text-emerald-300 font-medium">
+                        ✓ Completed
+                      </span>
+                    ) : isOverdue ? (
+                      <span className="rounded-md bg-zinc-800 border border-zinc-700 px-2.5 py-1 text-xs font-mono text-zinc-400">
+                        Closed
+                      </span>
+                    ) : isUrgent ? (
+                      <span className="rounded-md bg-rose-500/15 border border-rose-500/30 px-2.5 py-1 text-xs font-mono text-rose-300 font-bold animate-pulse flex items-center gap-1">
+                        <AlertTriangle className="h-3 w-3" />
+                        <span>Due in {daysLeft === 0 ? 'Today' : `${daysLeft}d`}!</span>
+                      </span>
+                    ) : isSoon ? (
+                      <span className="rounded-md bg-amber-500/15 border border-amber-500/30 px-2.5 py-1 text-xs font-mono text-amber-300 font-medium">
+                        In {daysLeft} Days
+                      </span>
+                    ) : (
+                      <span className="rounded-md bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 text-xs font-mono text-zinc-300">
+                        In {daysLeft} Days
+                      </span>
+                    )}
+                  </div>
+                  {opp.deadlineLabel && (
+                    <span className="text-[10px] font-mono text-zinc-500 mt-1">
+                      {opp.deadlineLabel}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              {/* Stage Progress Stepper */}
+              <div className="mt-4 pt-4 border-t border-white/[0.06] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
+                  {STAGES.map((s, idx) => {
+                    const currentIdx = STAGES.findIndex(x => x.key === opp.stage);
+                    const isPassed = currentIdx >= idx;
+                    const isCurrent = s.key === opp.stage;
+
+                    return (
+                      <button
+                        key={s.key}
+                        onClick={() => updateOpportunity(opp.id, { stage: s.key })}
+                        className={`px-2.5 py-1 rounded-md text-[11px] font-mono transition-all flex items-center gap-1.5 ${isCurrent
+                          ? 'bg-orange-500/20 text-orange-300 border border-orange-500/40 font-semibold'
+                          : isPassed
+                            ? 'bg-white/[0.04] text-zinc-300 border border-white/[0.06]'
+                            : 'bg-transparent text-zinc-600 border border-transparent hover:text-zinc-400'
+                          }`}
+                        title={`Click to set stage to ${s.label}`}
+                      >
+                        {isPassed && <CheckCircle2 className="h-3 w-3 text-orange-400" />}
+                        <span>{s.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Action Links & Delete */}
+                <div className="flex items-center gap-2.5 self-end sm:self-auto shrink-0">
+                  {opp.portalUrl && (
+                    <a
+                      href={opp.portalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1 text-xs text-zinc-400 hover:text-orange-300 transition-colors py-1 px-2 rounded-md hover:bg-white/[0.04]"
+                    >
+                      <ExternalLink className="h-3 w-3" />
+                      <span>Portal</span>
+                    </a>
+                  )}
+
+                  {opp.submissionUrl && (
+                    <a
+                      href={opp.submissionUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1 text-xs text-orange-400 hover:text-orange-300 transition-colors py-1 px-2 rounded-md hover:bg-white/[0.04]"
+                    >
+                      <FileText className="h-3 w-3" />
+                      <span>Deck / Repo</span>
+                    </a>
+                  )}
+
+                  <button
+                    onClick={() => cycleOpportunityStage(opp.id)}
+                    className="flex items-center gap-1 text-xs font-medium rounded-lg bg-[#24242c] hover:bg-orange-500 hover:text-white px-2.5 py-1 text-zinc-300 transition-all shadow-xs"
+                    title="Advance to next round"
+                  >
+                    <span>Next Round</span>
+                    <ChevronRight className="h-3 w-3" />
+                  </button>
+
+                  <button
+                    onClick={() => deleteOpportunity(opp.id)}
+                    className="p-1 text-zinc-600 hover:text-rose-400 transition-colors"
+                    title="Delete opportunity"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+
+        {filteredOpportunities.length === 0 && (
+          <div className="card-chai p-12 text-center">
+            <Rocket className="h-8 w-8 text-zinc-600 mx-auto mb-3" />
+            <h4 className="text-sm font-semibold text-zinc-300">No applications match your filter</h4>
+            <p className="text-xs text-zinc-500 mt-1 max-w-sm mx-auto">
+              Add your upcoming hackathons, Kaggle contests, or college exam dates using the button above.
+            </p>
+          </div>
+        )}
+      </div>
+
+      {/* Modal 1: New Opportunity Form */}
+      {isAddModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
+          <div className="card-chai w-full max-w-xl p-6 relative max-h-[90vh] overflow-y-auto">
+            <button
+              onClick={() => setIsAddModalOpen(false)}
+              className="absolute top-4 right-4 text-zinc-400 hover:text-white transition-colors"
+            >
+              <X className="h-5 w-5" />
+            </button>
+
+            <div className="flex items-center gap-2.5 mb-5 pb-3.5 border-b border-white/[0.06]">
+              <Rocket className="h-5 w-5 text-orange-400" />
+              <div>
+                <h3 className="text-sm font-bold text-white">Add Opportunity or Application</h3>
+                <p className="text-xs text-zinc-500">Track deadlines, rounds, teams, and submissions locally.</p>
+              </div>
+            </div>
+
+            <form onSubmit={handleCreateOpportunity} className="space-y-4">
+              <div>
+                <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                  Opportunity Title *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={formTitle}
+                  onChange={e => setFormTitle(e.target.value)}
+                  placeholder="e.g. Smart India Hackathon 2026 / Kaggle LLM Challenge"
+                  className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:border-orange-500/40 focus:outline-hidden"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                    Category
+                  </label>
+                  <select
+                    value={formCategory}
+                    onChange={e => setFormCategory(e.target.value as OpportunityType)}
+                    className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-zinc-200 focus:outline-hidden font-mono"
+                  >
+                    <option value="hackathon">Hackathon</option>
+                    <option value="competition">Contest / Competition</option>
+                    <option value="academic">College Lab / Viva</option>
+                    <option value="workshop">Workshop / Conference</option>
+                    <option value="internship">Internship / OA</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                    Platform
+                  </label>
+                  <select
+                    value={formPlatform}
+                    onChange={e => setFormPlatform(e.target.value as OpportunityPlatform)}
+                    className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-zinc-200 focus:outline-hidden font-mono"
+                  >
+                    <option value="unstop">Unstop</option>
+                    <option value="devfolio">Devfolio</option>
+                    <option value="kaggle">Kaggle</option>
+                    <option value="college">VIT Pune / College</option>
+                    <option value="hackerearth">HackerEarth</option>
+                    <option value="google_form">Google Form</option>
+                    <option value="other">Other / Direct Portal</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                    Next Critical Deadline *
+                  </label>
+                  <input
+                    type="date"
+                    required
+                    value={formDeadlineDate}
+                    onChange={e => setFormDeadlineDate(e.target.value)}
+                    className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-zinc-200 focus:outline-hidden font-mono"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                    Deadline Milestone Name
+                  </label>
+                  <input
+                    type="text"
+                    value={formDeadlineLabel}
+                    onChange={e => setFormDeadlineLabel(e.target.value)}
+                    placeholder="e.g. Idea PPT Upload / Practical Exam"
+                    className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-hidden"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                    Current Stage
+                  </label>
+                  <select
+                    value={formStage}
+                    onChange={e => setFormStage(e.target.value as OpportunityStage)}
+                    className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-zinc-200 focus:outline-hidden font-mono"
+                  >
+                    {STAGES.map(s => (
+                      <option key={s.key} value={s.key}>{s.label}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                    Round / Milestone Detail
+                  </label>
+                  <input
+                    type="text"
+                    value={formStageLabel}
+                    onChange={e => setFormStageLabel(e.target.value)}
+                    placeholder="e.g. Idea PPT Submission / Model Run"
+                    className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-hidden"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                    Team Name (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={formTeamName}
+                    onChange={e => setFormTeamName(e.target.value)}
+                    placeholder="e.g. Team NeuralForge"
+                    className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-hidden"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                    Priority
+                  </label>
+                  <select
+                    value={formPriority}
+                    onChange={e => setFormPriority(e.target.value as 'high' | 'normal' | 'low')}
+                    className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-zinc-200 focus:outline-hidden font-mono"
+                  >
+                    <option value="high">High Priority</option>
+                    <option value="normal">Normal</option>
+                    <option value="low">Low Priority</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                    Portal URL (Check Status)
+                  </label>
+                  <input
+                    type="url"
+                    value={formPortalUrl}
+                    onChange={e => setFormPortalUrl(e.target.value)}
+                    placeholder="https://unstop.com/..."
+                    className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-hidden"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                    Submission / Deck Link
+                  </label>
+                  <input
+                    type="url"
+                    value={formSubmissionUrl}
+                    onChange={e => setFormSubmissionUrl(e.target.value)}
+                    placeholder="https://canva.com/..."
+                    className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-hidden"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                  Notes & Key Deliverables
+                </label>
+                <textarea
+                  rows={2}
+                  value={formNotes}
+                  onChange={e => setFormNotes(e.target.value)}
+                  placeholder="Key problem statement points, required slides, team contact..."
+                  className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-hidden"
+                />
+              </div>
+
+              <div className="pt-3 border-t border-white/[0.06] flex items-center justify-end gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setIsAddModalOpen(false)}
+                  className="px-4 py-2 rounded-lg text-xs font-medium text-zinc-400 hover:text-white hover:bg-white/[0.04] transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold shadow-xs transition-all"
+                >
+                  Save Opportunity
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Modal 2: Smart Paste Snippet Parser */}
+      {isSmartPasteOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
+          <div className="card-chai w-full max-w-lg p-6 relative">
+            <button
+              onClick={() => setIsSmartPasteOpen(false)}
+              className="absolute top-4 right-4 text-zinc-400 hover:text-white transition-colors"
+            >
+              <X className="h-5 w-5" />
+            </button>
+
+            <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-white/[0.06]">
+              <Sparkles className="h-5 w-5 text-amber-400" />
+              <div>
+                <h3 className="text-sm font-bold text-white">Smart Paste (Zero Tracking)</h3>
+                <p className="text-xs text-zinc-400">
+                  Paste an email confirmation, WhatsApp announcement, or event text snippet.
+                </p>
+              </div>
+            </div>
+
+            <p className="text-xs text-zinc-400 leading-relaxed mb-3">
+              Your browser will automatically detect the title, platform (Devfolio, Unstop, Kaggle, College), and deadline dates with local regex. Zero data ever touches any external server.
+            </p>
+
+            <textarea
+              rows={5}
+              value={smartPasteText}
+              onChange={e => setSmartPasteText(e.target.value)}
+              placeholder="Paste here... e.g.:&#10;'Congratulations! You are registered for HackVIT 2026 on Devfolio. Please submit your 5-slide idea deck by 2026-12-05 11:59 PM.'"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#141417] p-3 text-xs text-white placeholder-zinc-500 focus:border-orange-500/40 focus:outline-hidden font-mono"
+            />
+
+            <div className="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-end gap-2.5">
+              <button
+                type="button"
+                onClick={() => setIsSmartPasteOpen(false)}
+                className="px-4 py-2 rounded-lg text-xs font-medium text-zinc-400 hover:text-white hover:bg-white/[0.04] transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleApplySmartPaste}
+                disabled={!smartPasteText.trim()}
+                className="px-4 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 disabled:opacity-40 text-white text-xs font-semibold shadow-xs transition-all flex items-center gap-1.5"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>Parse & Review</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

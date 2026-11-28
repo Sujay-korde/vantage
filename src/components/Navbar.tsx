@@ -1,11 +1,11 @@
 import React from 'react';
-import { Flame, Shield, Compass, BookOpen, Repeat, FileText } from 'lucide-react';
+import { Flame, Shield, Compass, BookOpen, Repeat, Rocket, FileText } from 'lucide-react';
 import type { KaggleTier } from '../types';
 import { getNextTierThreshold } from '../hooks/useVantageStore';
 
 interface NavbarProps {
-  activeTab: 'home' | 'sheets' | 'revision' | 'notes';
-  setActiveTab: (tab: 'home' | 'sheets' | 'revision' | 'notes') => void;
+  activeTab: 'home' | 'sheets' | 'revision' | 'launchpad' | 'notes';
+  setActiveTab: (tab: 'home' | 'sheets' | 'revision' | 'launchpad' | 'notes') => void;
   xp: number;
   tier: KaggleTier;
   streak: number;
@@ -83,6 +83,18 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <Repeat className={`h-3.5 w-3.5 ${activeTab === 'revision' ? 'text-orange-400' : 'text-zinc-500'}`} />
               <span>Revision</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('launchpad')}
+              className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-xs font-medium transition-all ${
+                activeTab === 'launchpad'
+                  ? 'bg-[#202026] text-white shadow-xs'
+                  : 'text-zinc-400 hover:text-zinc-200'
+              }`}
+            >
+              <Rocket className={`h-3.5 w-3.5 ${activeTab === 'launchpad' ? 'text-orange-400' : 'text-zinc-500'}`} />
+              <span>Launchpad</span>
             </button>
 
             <button
