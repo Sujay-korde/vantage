@@ -156,40 +156,40 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Curriculum Header */}
-      <div className="rounded-xl border border-zinc-800/80 bg-[#121215] p-5 shadow-xs">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="card-chai p-6">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="rounded-full bg-emerald-950/50 border border-emerald-800/60 px-2.5 py-0.5 text-xs font-mono text-emerald-400">
-                Curriculum & Interview Archives
+            <div className="flex items-center gap-2.5">
+              <span className="rounded-full bg-orange-500/10 border border-orange-500/25 px-2.5 py-0.5 text-[11px] font-medium text-orange-300">
+                Placement Curriculum
               </span>
-              <span className="text-xs font-mono text-zinc-500">
-                235 Problems • Direct LeetCode + GitHub Ans
+              <span className="text-xs text-zinc-500">
+                235 Problems • Live LeetCode + GitHub Ans
               </span>
             </div>
-            <h2 className="text-lg font-bold font-mono tracking-tight text-zinc-100 mt-2">
-              PROBLEM CURRICULUM
+            <h2 className="text-xl font-bold tracking-tight text-white mt-2">
+              Problem Curriculum
             </h2>
-            <p className="text-xs text-zinc-400 mt-1 max-w-2xl">
-              Click any topic to expand. Solve problems on live LeetCode, click <span className="text-emerald-400 font-mono">[ Ans ]</span> for C++ solutions, or click the green circle to log your progress.
+            <p className="text-xs text-zinc-400 mt-1 max-w-2xl leading-relaxed">
+              Explore curated patterns. Solve live on LeetCode, inspect verified solutions via <span className="text-orange-400 font-mono">[ Ans ]</span>, and track your active progress.
             </p>
           </div>
 
-          <div className="flex items-center gap-4 self-stretch md:self-auto justify-between md:justify-end border-t md:border-t-0 border-zinc-800/80 pt-3 md:pt-0">
+          <div className="flex items-center gap-5 self-stretch md:self-auto justify-between md:justify-end border-t md:border-t-0 border-white/[0.06] pt-3 md:pt-0">
             <div className="text-right">
-              <span className="text-xs font-mono text-zinc-400">Progress</span>
-              <div className="font-mono text-xl font-bold text-emerald-400">
+              <span className="text-xs text-zinc-500 block">Solved Ratio</span>
+              <div className="text-2xl font-bold tracking-tight text-white">
                 {solvedCount} <span className="text-xs text-zinc-500 font-normal">/ {problems.length}</span>
               </div>
             </div>
-            <div className="h-10 w-28 bg-zinc-900 border border-zinc-800 rounded-lg p-2 flex flex-col justify-center">
-              <div className="flex justify-between text-[10px] font-mono text-zinc-400 mb-1">
-                <span>Total</span>
-                <span>{Math.round((solvedCount / Math.max(1, problems.length)) * 100)}%</span>
+            <div className="h-11 w-32 bg-[#18181c] border border-white/[0.06] rounded-xl p-2.5 flex flex-col justify-center">
+              <div className="flex justify-between text-[11px] text-zinc-400 mb-1 font-medium">
+                <span>Progress</span>
+                <span className="text-orange-400">{Math.round((solvedCount / Math.max(1, problems.length)) * 100)}%</span>
               </div>
-              <div className="h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
+              <div className="h-1.5 w-full bg-zinc-800/80 rounded-full overflow-hidden">
                 <div 
-                  className="h-full bg-emerald-500 rounded-full transition-all duration-500"
+                  className="h-full bg-gradient-to-r from-orange-500 to-amber-500 rounded-full transition-all duration-500"
                   style={{ width: `${(solvedCount / Math.max(1, problems.length)) * 100}%` }}
                 />
               </div>
@@ -198,8 +198,8 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
         </div>
 
         {/* Resource Selector Tabs */}
-        <div className="mt-5 pt-4 border-t border-zinc-800/80 flex flex-wrap items-center gap-2">
-          <span className="text-xs font-mono text-zinc-500 mr-1">Resource:</span>
+        <div className="mt-6 pt-5 border-t border-white/[0.06] flex flex-wrap items-center gap-2">
+          <span className="text-xs text-zinc-500 mr-1.5 font-medium">Archive:</span>
           {[
             { id: 'all', label: 'All Combined', count: resourceCounts.all },
             { id: 'top50', label: '⭐ Overall Top 50', count: resourceCounts.top50 },
@@ -211,15 +211,15 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
             <button
               key={res.id}
               onClick={() => setSelectedResource(res.id as ResourceFilter)}
-              className={`px-3 py-1.5 rounded-md text-xs font-mono font-medium transition-all flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-2 ${
                 selectedResource === res.id
-                  ? 'bg-emerald-950/70 text-emerald-300 border border-emerald-700/80 shadow-xs'
-                  : 'bg-zinc-900/60 text-zinc-400 border border-zinc-800 hover:border-zinc-700 hover:text-zinc-200'
+                  ? 'bg-orange-500/15 text-orange-200 border border-orange-500/35 shadow-xs'
+                  : 'bg-[#18181c] text-zinc-400 border border-white/[0.06] hover:border-white/[0.12] hover:text-zinc-200'
               }`}
             >
               <span>{res.label}</span>
-              <span className={`px-1.5 py-0.2 rounded text-[10px] ${
-                selectedResource === res.id ? 'bg-emerald-900/70 text-emerald-200' : 'bg-zinc-800/90 text-zinc-500'
+              <span className={`px-1.5 py-0.2 rounded text-[10px] font-mono ${
+                selectedResource === res.id ? 'bg-orange-500/30 text-orange-200 font-semibold' : 'bg-zinc-800/80 text-zinc-500'
               }`}>
                 {res.count}
               </span>
@@ -228,16 +228,16 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
         </div>
 
         {/* Search & Difficulty Filter Toolbar */}
-        <div className="mt-3 pt-3 border-t border-zinc-800/50 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+        <div className="mt-4 pt-4 border-t border-white/[0.06] flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
           {/* Search Box */}
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-zinc-500" />
+            <Search className="absolute left-3.5 top-2.5 h-3.5 w-3.5 text-zinc-500" />
             <input
               type="text"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Search problem title, pattern, or keyword..."
-              className="w-full rounded-md border border-zinc-800 bg-zinc-900/80 pl-9 pr-3 py-1.5 text-xs text-zinc-200 placeholder-zinc-500 focus:border-zinc-700 focus:outline-hidden"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#18181c] pl-9 pr-3 py-2 text-xs text-zinc-200 placeholder-zinc-500 focus:border-orange-500/40 focus:outline-hidden transition-colors"
             />
             {searchQuery && (
               <button
@@ -252,34 +252,34 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
           {/* Difficulty & Status Filter Badges */}
           <div className="flex flex-wrap items-center gap-2">
             {/* Difficulty */}
-            <div className="flex items-center rounded-md border border-zinc-800 bg-zinc-900/60 p-0.5 text-xs font-mono">
+            <div className="flex items-center rounded-lg border border-white/[0.08] bg-[#18181c] p-0.5 text-xs">
               {(['All', 'Easy', 'Medium', 'Hard'] as const).map(diff => (
                 <button
                   key={diff}
                   onClick={() => setSelectedDifficulty(diff)}
-                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded text-[11px] transition-colors ${
+                  className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs transition-colors ${
                     selectedDifficulty === diff 
-                      ? 'bg-zinc-800 text-zinc-100 font-semibold shadow-xs' 
+                      ? 'bg-[#24242c] text-white font-medium shadow-xs' 
                       : 'text-zinc-400 hover:text-zinc-200'
                   }`}
                 >
-                  {diff === 'Easy' && <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.5)]" />}
-                  {diff === 'Medium' && <span className="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.5)]" />}
-                  {diff === 'Hard' && <span className="h-2 w-2 rounded-full bg-rose-500 shadow-[0_0_6px_rgba(244,63,94,0.5)]" />}
+                  {diff === 'Easy' && <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />}
+                  {diff === 'Medium' && <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />}
+                  {diff === 'Hard' && <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />}
                   <span>{diff}</span>
                 </button>
               ))}
             </div>
 
             {/* Status */}
-            <div className="flex items-center rounded-md border border-zinc-800 bg-zinc-900/60 p-0.5 text-xs font-mono">
+            <div className="flex items-center rounded-lg border border-white/[0.08] bg-[#18181c] p-0.5 text-xs">
               {(['All', 'todo', 'solved', 'revisit'] as const).map(st => (
                 <button
                   key={st}
                   onClick={() => setSelectedStatus(st)}
-                  className={`px-2.5 py-1 rounded text-[11px] capitalize transition-colors ${
+                  className={`px-3 py-1 rounded-md text-xs capitalize transition-colors ${
                     selectedStatus === st 
-                      ? 'bg-zinc-800 text-zinc-100 font-semibold shadow-xs' 
+                      ? 'bg-[#24242c] text-white font-medium shadow-xs' 
                       : 'text-zinc-400 hover:text-zinc-200'
                   }`}
                 >
@@ -292,7 +292,7 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
             {isFiltering && (
               <button
                 onClick={handleResetFilters}
-                className="flex items-center gap-1 rounded-md border border-rose-900/50 bg-rose-950/30 px-2 py-1 text-[11px] font-mono text-rose-300 hover:bg-rose-900/40 transition-colors"
+                className="flex items-center gap-1.5 rounded-lg border border-orange-500/30 bg-orange-500/10 px-2.5 py-1.5 text-xs font-medium text-orange-300 hover:bg-orange-500/20 transition-colors"
                 title="Reset all active filters"
               >
                 <RotateCw className="h-3 w-3" />
@@ -303,14 +303,14 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
         </div>
 
         {/* Global Expand / Collapse Control */}
-        <div className="mt-3 flex items-center justify-between text-xs font-mono text-zinc-500 pt-2 border-t border-zinc-800/40">
+        <div className="mt-4 flex items-center justify-between text-xs text-zinc-500 pt-3 border-t border-white/[0.06]">
           <div>
-            <span>Showing <strong className="text-zinc-200">{filteredProblems.length}</strong> of {problems.length} problems across <strong className="text-zinc-200">{stepGroups.length}</strong> categories</span>
+            <span>Showing <strong className="text-zinc-200 font-semibold">{filteredProblems.length}</strong> of {problems.length} problems across <strong className="text-zinc-200 font-semibold">{stepGroups.length}</strong> categories</span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5 font-medium">
             <button
               onClick={handleExpandAll}
-              className="hover:text-emerald-400 transition-colors flex items-center gap-1"
+              className="hover:text-orange-400 transition-colors flex items-center gap-1"
             >
               <ChevronsUpDown className="h-3 w-3" />
               <span>Expand All</span>
@@ -327,7 +327,7 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
       </div>
 
       {/* Step by Step Accordions */}
-      <div className="space-y-4">
+      <div className="space-y-3.5">
         {stepGroups.map(group => {
           const isExpanded = expandedSteps[group.id] !== undefined 
             ? expandedSteps[group.id] 
@@ -336,20 +336,20 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
           return (
             <div
               key={group.id}
-              className="rounded-xl border border-zinc-800/80 bg-[#121215] overflow-hidden shadow-xs transition-all"
+              className="card-chai overflow-hidden"
             >
               {/* Accordion Header */}
               <button
                 onClick={() => toggleStep(group.id)}
-                className="w-full flex items-center justify-between p-4 bg-zinc-900/30 hover:bg-zinc-900/60 transition-colors text-left"
+                className="w-full flex items-center justify-between p-4 sm:p-5 hover:bg-white/[0.02] transition-colors text-left"
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3.5">
                   <div className="text-zinc-500">
                     {isExpanded ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
                   </div>
                   <div>
                     <div className="flex items-center gap-2.5 flex-wrap">
-                      <span className="font-mono text-sm font-bold text-zinc-100">
+                      <span className="text-sm font-semibold text-white tracking-tight">
                         {group.title}
                       </span>
                       {group.folderUrl && (
@@ -358,17 +358,17 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
                           target="_blank"
                           rel="noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="flex items-center gap-1 rounded border border-zinc-800 bg-zinc-900/90 hover:bg-zinc-800 hover:border-zinc-700 px-2 py-0.5 text-[10px] font-mono text-zinc-400 hover:text-emerald-300 transition-colors"
-                          title="Open full topic folder in GitHub repository"
+                          className="flex items-center gap-1 rounded-md border border-white/[0.08] bg-[#1a1a20] hover:border-white/[0.16] px-2 py-0.5 text-[11px] text-zinc-400 hover:text-orange-300 transition-colors"
+                          title="Open topic folder in GitHub repository"
                         >
-                          <Folder className="h-3 w-3 text-emerald-400" />
+                          <Folder className="h-3 w-3 text-orange-400" />
                           <span>Topic Folder</span>
                           <ExternalLink className="h-2.5 w-2.5 text-zinc-500" />
                         </a>
                       )}
                       {group.isComplete && (
-                        <span className="flex items-center gap-1 rounded bg-emerald-950/60 border border-emerald-800/50 px-1.5 py-0.2 text-[10px] font-mono text-emerald-400">
-                          <CheckCircle2 className="h-3 w-3" /> Topic Cleared
+                        <span className="flex items-center gap-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.2 text-[10px] font-medium text-emerald-300">
+                          <CheckCircle2 className="h-3 w-3" /> Completed
                         </span>
                       )}
                     </div>
@@ -379,14 +379,14 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
                 <div className="flex items-center gap-3">
                   <span className="text-xs font-mono text-zinc-400">
                     {isFiltering ? (
-                      <span className="text-emerald-400 font-semibold">{group.problems.length} matching</span>
+                      <span className="text-orange-400 font-medium">{group.problems.length} matching</span>
                     ) : (
-                      <span>{group.solvedInStep} / {group.totalInStep} Solved</span>
+                      <span>{group.solvedInStep} / {group.totalInStep}</span>
                     )}
                   </span>
-                  <div className="hidden sm:block h-1.5 w-20 bg-zinc-800 rounded-full overflow-hidden">
+                  <div className="hidden sm:block h-1.5 w-20 bg-zinc-800/80 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-emerald-500 rounded-full transition-all duration-300"
+                      className="h-full bg-gradient-to-r from-orange-500 to-amber-500 rounded-full transition-all duration-300"
                       style={{ width: `${(group.solvedInStep / Math.max(1, group.totalInStep)) * 100}%` }}
                     />
                   </div>
@@ -395,16 +395,16 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
 
               {/* Accordion Content (Problem Rows) */}
               {isExpanded && (
-                <div className="border-t border-zinc-800/80 divide-y divide-zinc-800/50">
+                <div className="border-t border-white/[0.06] divide-y divide-white/[0.04]">
                   {group.problems.map(problem => {
                     return (
                       <div
                         key={problem.id}
-                        className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-3.5 hover:bg-zinc-900/40 transition-colors gap-3"
+                        className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-3.5 sm:px-5 hover:bg-white/[0.02] transition-colors gap-3"
                       >
                         {/* Status Toggle & Problem Title */}
-                        <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
-                          {/* Circular Status Toggle (Green Checkmark Circle when solved, zero text) */}
+                        <div className="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
+                          {/* Circular Status Toggle (Orange check circle when solved) */}
                           <button
                             onClick={() => cycleProblemStatus(problem.id)}
                             className="relative mt-0.5 sm:mt-0 flex shrink-0 items-center justify-center transition-transform active:scale-90"
@@ -417,17 +417,17 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
                             }
                           >
                             {problem.status === 'solved' && (
-                              <div className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-zinc-950 shadow-[0_0_10px_rgba(16,185,129,0.4)] transition-all">
+                              <div className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-[#0c0c0e] shadow-[0_0_10px_rgba(249,115,22,0.35)] transition-all">
                                 <Check className="h-3.5 w-3.5 stroke-[3]" />
                               </div>
                             )}
                             {problem.status === 'revisit' && (
-                              <div className="flex h-5 w-5 items-center justify-center rounded-full border border-amber-500/80 bg-amber-950/40 text-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.25)] transition-all">
+                              <div className="flex h-5 w-5 items-center justify-center rounded-full border border-amber-500/60 bg-amber-500/10 text-amber-300 shadow-[0_0_8px_rgba(245,158,11,0.2)] transition-all">
                                 <RotateCcw className="h-3 w-3" />
                               </div>
                             )}
                             {problem.status === 'todo' && (
-                              <div className="h-5 w-5 rounded-full border border-zinc-700 bg-zinc-900/80 hover:border-emerald-500/60 hover:bg-zinc-800 transition-all" />
+                              <div className="h-5 w-5 rounded-full border border-white/20 bg-transparent hover:border-orange-500/60 hover:bg-white/[0.04] transition-all" />
                             )}
                           </button>
 
@@ -437,37 +437,37 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
                                 href={problem.url}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="text-xs font-medium text-zinc-200 hover:text-emerald-400 transition-colors flex items-center gap-1 truncate"
+                                className="text-xs font-medium text-zinc-200 hover:text-orange-400 transition-colors flex items-center gap-1.5 truncate"
                               >
-                                <span className={problem.status === 'solved' ? 'text-zinc-100 font-medium' : 'text-zinc-300'}>
+                                <span className={problem.status === 'solved' ? 'text-white font-medium' : 'text-zinc-300'}>
                                   {problem.title}
                                 </span>
                                 <ExternalLink className="h-3 w-3 shrink-0 text-zinc-500 opacity-60 hover:opacity-100" />
                               </a>
                               {problem.isOverallTop50 && (
-                                <span className="rounded bg-amber-950/40 border border-amber-800/40 px-1.5 py-0.2 text-[9px] font-mono text-amber-300">
+                                <span className="rounded-full bg-orange-500/10 border border-orange-500/25 px-2 py-0.2 text-[10px] font-medium text-orange-300">
                                   Top 50
                                 </span>
                               )}
                             </div>
-                            <div className="flex items-center gap-2 mt-1 text-[10px] font-mono text-zinc-500 flex-wrap">
+                            <div className="flex items-center gap-2 mt-1 text-[11px] text-zinc-500 flex-wrap">
                               <span>{problem.subtopic}</span>
                               {problem.tags && problem.tags.length > 0 && (
                                 <>
                                   <span>•</span>
                                   <div className="flex items-center gap-1.5 flex-wrap">
                                     {problem.tags.includes('amazon') && (
-                                      <span className="rounded bg-orange-950/40 border border-orange-800/40 px-1.5 py-0.2 text-[9px] font-mono text-orange-300">
+                                      <span className="rounded-md bg-white/[0.04] border border-white/[0.06] px-1.5 py-0.2 text-[10px] text-zinc-300">
                                         Amazon 150
                                       </span>
                                     )}
                                     {problem.tags.includes('striver') && (
-                                      <span className="rounded bg-sky-950/40 border border-sky-800/40 px-1.5 py-0.2 text-[9px] font-mono text-sky-300">
+                                      <span className="rounded-md bg-white/[0.04] border border-white/[0.06] px-1.5 py-0.2 text-[10px] text-zinc-300">
                                         Striver
                                       </span>
                                     )}
                                     {problem.tags.includes('lc150') && (
-                                      <span className="rounded bg-indigo-950/40 border border-indigo-800/40 px-1.5 py-0.2 text-[9px] font-mono text-indigo-300">
+                                      <span className="rounded-md bg-white/[0.04] border border-white/[0.06] px-1.5 py-0.2 text-[10px] text-zinc-300">
                                         LC 150
                                       </span>
                                     )}
@@ -480,19 +480,16 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
 
                         {/* Actions & Links */}
                         <div className="flex items-center gap-2.5 self-end sm:self-center shrink-0">
-                          {/* Difficulty with Clean Colored Dot / Circle */}
-                          <div className="flex items-center gap-1.5 rounded-md border border-zinc-800/80 bg-zinc-900/60 px-2 py-0.5 text-[11px] font-mono">
-                            <span className={`h-2 w-2 rounded-full ${
+                          {/* Difficulty with Clean Neutral Styling */}
+                          <div className="flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-[#1a1a20] px-2.5 py-1 text-[11px]">
+                            <span className={`h-1.5 w-1.5 rounded-full ${
                               problem.difficulty === 'Easy'
-                                ? 'bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.5)]'
+                                ? 'bg-emerald-400'
                                 : problem.difficulty === 'Medium'
-                                ? 'bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.5)]'
-                                : 'bg-rose-500 shadow-[0_0_6px_rgba(244,63,94,0.5)]'
+                                ? 'bg-amber-400'
+                                : 'bg-rose-400'
                             }`} />
-                            <span className={
-                              problem.difficulty === 'Easy' ? 'text-emerald-400' :
-                              problem.difficulty === 'Medium' ? 'text-amber-400' : 'text-rose-400'
-                            }>
+                            <span className="text-zinc-300 font-medium">
                               {problem.difficulty}
                             </span>
                           </div>
@@ -503,10 +500,10 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
                               href={problem.mazharPath}
                               target="_blank"
                               rel="noreferrer"
-                              className="flex items-center gap-1 rounded border border-zinc-800 bg-zinc-900/80 hover:bg-zinc-800 hover:border-zinc-700 px-2 py-0.5 text-[11px] font-mono text-emerald-400 hover:text-emerald-300 transition-colors"
+                              className="flex items-center gap-1 rounded-md border border-orange-500/30 bg-orange-500/10 hover:bg-orange-500/20 px-2.5 py-1 text-[11px] font-mono text-orange-300 hover:text-orange-200 transition-colors"
                               title="View Solution on GitHub"
                             >
-                              <Code2 className="h-3 w-3 text-emerald-400" />
+                              <Code2 className="h-3 w-3 text-orange-400" />
                               <span>Ans</span>
                             </a>
                           )}
@@ -514,10 +511,10 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
                           {/* Notes Button */}
                           <button
                             onClick={() => handleOpenNotes(problem)}
-                            className={`flex items-center gap-1 rounded border px-2 py-1 text-[11px] font-mono transition-colors ${
+                            className={`flex items-center gap-1 rounded-md border px-2.5 py-1 text-[11px] transition-colors ${
                               problem.notes
-                                ? 'border-purple-800/50 bg-purple-950/30 text-purple-300 hover:bg-purple-900/40'
-                                : 'border-zinc-800 bg-zinc-900/80 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+                                ? 'border-orange-500/30 bg-orange-500/10 text-orange-300'
+                                : 'border-white/[0.08] bg-[#1a1a20] text-zinc-400 hover:text-zinc-200 hover:border-white/[0.14]'
                             }`}
                           >
                             <FileEdit className="h-3 w-3" />
@@ -535,12 +532,12 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
 
         {/* Empty state when no problems match filters */}
         {stepGroups.length === 0 && (
-          <div className="rounded-xl border border-dashed border-zinc-800 p-12 text-center bg-[#121215]">
-            <p className="text-sm font-mono text-zinc-400">No problems match your selected filters.</p>
+          <div className="card-chai p-12 text-center">
+            <p className="text-sm text-zinc-300 font-medium">No problems match your selected filters.</p>
             <p className="text-xs text-zinc-500 mt-1">Try clearing the search query, difficulty, or resource tab.</p>
             <button
               onClick={handleResetFilters}
-              className="mt-4 rounded-md border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-mono text-zinc-200 hover:bg-zinc-700 transition-colors"
+              className="mt-4 rounded-lg border border-orange-500/30 bg-orange-500/10 px-4 py-2 text-xs font-medium text-orange-300 hover:bg-orange-500/20 transition-colors"
             >
               Clear All Filters
             </button>
@@ -550,18 +547,18 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
 
       {/* Notes Modal */}
       {editingProblem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4">
-          <div className="w-full max-w-xl rounded-xl border border-zinc-800 bg-[#121215] p-5 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+          <div className="w-full max-w-xl card-chai-elevated p-6 shadow-2xl border border-white/[0.12]">
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
               <div>
-                <span className="text-[10px] font-mono uppercase text-emerald-400">Personal Pattern Debrief</span>
-                <h3 className="text-sm font-bold font-mono text-zinc-100">{editingProblem.title}</h3>
+                <span className="text-[10px] font-mono uppercase tracking-wider text-orange-400">Personal Pattern Debrief</span>
+                <h3 className="text-base font-bold text-white mt-0.5">{editingProblem.title}</h3>
               </div>
-              <span className="text-xs font-mono text-zinc-500">{editingProblem.difficulty}</span>
+              <span className="text-xs font-mono text-zinc-400">{editingProblem.difficulty}</span>
             </div>
 
             <div className="mt-4">
-              <label className="block text-xs font-mono text-zinc-400 mb-1.5">
+              <label className="block text-xs text-zinc-400 mb-2 font-medium">
                 Intuition, Gotchas & Complexity Notes (Markdown supported):
               </label>
               <textarea
@@ -569,20 +566,20 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
                 value={noteContent}
                 onChange={e => setNoteContent(e.target.value)}
                 placeholder="e.g. State transition dp[i] = dp[i-1] + ... Boundary condition where i == 0. Monotonic stack order: descending."
-                className="w-full rounded-lg border border-zinc-800 bg-zinc-900/80 p-3 text-xs font-mono text-zinc-200 placeholder-zinc-600 focus:border-zinc-700 focus:outline-hidden"
+                className="w-full rounded-lg border border-white/[0.08] bg-[#121215] p-3 text-xs font-mono text-zinc-200 placeholder-zinc-600 focus:border-orange-500/40 focus:outline-hidden"
               />
             </div>
 
-            <div className="mt-4 flex items-center justify-end gap-2 pt-3 border-t border-zinc-800">
+            <div className="mt-5 flex items-center justify-end gap-2.5 pt-4 border-t border-white/[0.08]">
               <button
                 onClick={() => setEditingProblem(null)}
-                className="rounded-md border border-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-400 hover:bg-zinc-800"
+                className="rounded-lg border border-white/[0.08] px-4 py-2 text-xs font-medium text-zinc-400 hover:bg-white/[0.04]"
               >
                 Cancel
               </button>
               <button
                 onClick={handleSaveNotes}
-                className="rounded-md bg-emerald-600 hover:bg-emerald-500 px-4 py-1.5 text-xs font-medium text-white transition-colors"
+                className="rounded-lg bg-orange-500 hover:bg-orange-600 px-4 py-2 text-xs font-medium text-white transition-colors"
               >
                 Save Notes
               </button>

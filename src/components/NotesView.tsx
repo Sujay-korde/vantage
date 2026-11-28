@@ -124,17 +124,17 @@ export const NotesView: React.FC = () => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
       {/* Sidebar List (4 cols) */}
-      <div className="rounded-xl border border-zinc-800/80 bg-[#121215] p-4 shadow-xs md:col-span-4 space-y-3">
-        <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+      <div className="card-chai p-4 md:col-span-4 space-y-3">
+        <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
           <div className="flex items-center gap-2">
-            <BookOpen className="h-4 w-4 text-emerald-400" />
-            <h3 className="font-mono text-sm font-semibold tracking-tight text-zinc-100">
-              CONCEPT VAULT
+            <BookOpen className="h-4 w-4 text-orange-400" />
+            <h3 className="text-sm font-bold tracking-tight text-white">
+              Concept Vault
             </h3>
           </div>
           <button
             onClick={handleCreateNew}
-            className="flex items-center gap-1 rounded bg-zinc-800 hover:bg-zinc-700 px-2 py-1 text-xs font-mono text-zinc-200 transition-colors"
+            className="flex items-center gap-1 rounded-lg bg-[#1e1e24] hover:bg-orange-500 hover:text-white px-2.5 py-1 text-xs font-medium text-zinc-300 transition-all shadow-xs"
           >
             <Plus className="h-3 w-3" />
             <span>New</span>
@@ -146,14 +146,14 @@ export const NotesView: React.FC = () => {
             <button
               key={item.id}
               onClick={() => handleSelect(item)}
-              className={`w-full text-left rounded-lg p-3 border transition-all ${
+              className={`w-full text-left rounded-xl p-3 border transition-all ${
                 selectedNote.id === item.id
-                  ? 'border-emerald-800/70 bg-emerald-950/20 text-zinc-100'
-                  : 'border-zinc-800/60 bg-zinc-900/30 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+                  ? 'border-orange-500/40 bg-orange-500/10 text-white'
+                  : 'border-transparent bg-transparent text-zinc-400 hover:bg-white/[0.02] hover:text-zinc-200'
               }`}
             >
               <h4 className="text-xs font-semibold leading-snug line-clamp-1">{item.title}</h4>
-              <div className="mt-1 flex items-center justify-between text-[10px] font-mono text-zinc-500">
+              <div className="mt-1 flex items-center justify-between text-[10px] text-zinc-500 font-mono">
                 <span className="capitalize">{item.category.replace('_', ' ')}</span>
                 <span>{item.updatedAt}</span>
               </div>
@@ -163,19 +163,19 @@ export const NotesView: React.FC = () => {
       </div>
 
       {/* Editor / Reader Area (8 cols) */}
-      <div className="rounded-xl border border-zinc-800/80 bg-[#121215] p-5 shadow-xs md:col-span-8 flex flex-col justify-between min-h-[550px]">
+      <div className="card-chai p-6 md:col-span-8 flex flex-col justify-between min-h-[550px]">
         <div>
-          <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+          <div className="flex items-center justify-between border-b border-white/[0.06] pb-4">
             <div className="flex-1 mr-4">
               {isEditing ? (
                 <input
                   type="text"
                   value={editTitle}
                   onChange={e => setEditTitle(e.target.value)}
-                  className="w-full rounded border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-sm font-mono font-bold text-zinc-100 focus:outline-hidden"
+                  className="w-full rounded-lg border border-white/[0.12] bg-[#121215] px-3 py-1.5 text-sm font-bold text-white focus:outline-hidden focus:border-orange-500/50"
                 />
               ) : (
-                <h2 className="text-sm font-bold font-mono text-zinc-100 leading-snug">
+                <h2 className="text-base font-bold text-white leading-snug">
                   {selectedNote.title}
                 </h2>
               )}
@@ -185,7 +185,7 @@ export const NotesView: React.FC = () => {
               {isEditing ? (
                 <button
                   onClick={handleSave}
-                  className="flex items-center gap-1 rounded-md bg-emerald-600 hover:bg-emerald-500 px-3 py-1 text-xs font-mono text-white transition-colors"
+                  className="flex items-center gap-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 px-3.5 py-1.5 text-xs font-medium text-white transition-colors shadow-xs"
                 >
                   <Check className="h-3 w-3" />
                   <span>Save</span>
@@ -193,7 +193,7 @@ export const NotesView: React.FC = () => {
               ) : (
                 <button
                   onClick={() => setIsEditing(true)}
-                  className="rounded-md border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 px-3 py-1 text-xs font-mono text-zinc-300 transition-colors"
+                  className="rounded-lg border border-white/[0.08] bg-[#18181c] hover:border-white/[0.16] px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors"
                 >
                   Edit Note
                 </button>
@@ -201,23 +201,23 @@ export const NotesView: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-4">
+          <div className="mt-5">
             {isEditing ? (
               <textarea
                 rows={18}
                 value={editContent}
                 onChange={e => setEditContent(e.target.value)}
-                className="w-full rounded-lg border border-zinc-800 bg-zinc-900/90 p-4 font-mono text-xs text-zinc-200 leading-relaxed focus:border-zinc-700 focus:outline-hidden"
+                className="w-full rounded-xl border border-white/[0.08] bg-[#121215] p-4 font-mono text-xs text-zinc-200 leading-relaxed focus:border-orange-500/40 focus:outline-hidden"
               />
             ) : (
-              <div className="prose prose-invert max-w-none text-xs text-zinc-300 leading-relaxed font-sans space-y-3 whitespace-pre-wrap font-mono">
+              <div className="prose prose-invert max-w-none text-xs text-zinc-300 leading-relaxed space-y-3 whitespace-pre-wrap font-mono bg-[#121215] p-5 rounded-xl border border-white/[0.04]">
                 {selectedNote.snippet}
               </div>
             )}
           </div>
         </div>
 
-        <div className="mt-6 pt-3 border-t border-zinc-800/80 text-[11px] font-mono text-zinc-500 flex items-center justify-between">
+        <div className="mt-6 pt-3.5 border-t border-white/[0.06] text-xs font-mono text-zinc-500 flex items-center justify-between">
           <span>Synced locally to Vantage engine</span>
           <span>Last modified: {selectedNote.updatedAt}</span>
         </div>

@@ -81,21 +81,21 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
   return (
     <div className="space-y-6">
       {/* Top Banner: Academic Bridge Context */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-4 backdrop-blur-xs">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber-800/40 bg-amber-950/20 text-amber-400">
-            <Clock className="h-4 w-4" />
+      <div className="card-chai p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-500/10 border border-orange-500/20 text-orange-400">
+            <Clock className="h-5 w-5" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-semibold uppercase tracking-wider text-amber-400">
+            <div className="flex items-center gap-2.5">
+              <span className="text-xs font-semibold tracking-wide uppercase text-orange-400">
                 Phase 1: Academic Bridge (Days 1–14)
               </span>
-              <span className="rounded-full bg-zinc-800 px-2 py-0.5 text-[10px] font-mono text-zinc-400">
+              <span className="rounded-full bg-white/[0.06] border border-white/[0.08] px-2 py-0.5 text-[10px] font-mono text-zinc-400">
                 3h Quota Limit
               </span>
             </div>
-            <p className="text-xs text-zinc-400 mt-0.5">
+            <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
               Clear lab practicals and viva voce first while maintaining your 2 DSA solves/day baseline.
             </p>
           </div>
@@ -103,7 +103,7 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
 
         <button
           onClick={onNavigateToSheets}
-          className="flex items-center gap-1.5 self-end sm:self-center text-xs font-mono font-medium text-emerald-400 hover:text-emerald-300 transition-colors"
+          className="flex items-center gap-1.5 self-end sm:self-center text-xs font-medium text-orange-400 hover:text-orange-300 transition-colors"
         >
           <span>Open Full Curriculum</span>
           <ArrowRight className="h-3.5 w-3.5" />
@@ -113,16 +113,16 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
       {/* Main Bento Grid */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Bento 1: Today's Focus List (7 cols) */}
-        <div className="rounded-xl border border-zinc-800/80 bg-[#121215] p-5 shadow-xs lg:col-span-7 flex flex-col justify-between">
+        <div className="card-chai p-5 sm:p-6 lg:col-span-7 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between border-b border-zinc-800/80 pb-3">
-              <div className="flex items-center gap-2">
-                <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                <h3 className="font-mono text-sm font-semibold tracking-tight text-zinc-200">
-                  TODAY'S FOCUS LIST
+            <div className="flex items-center justify-between border-b border-white/[0.06] pb-3.5">
+              <div className="flex items-center gap-2.5">
+                <div className="h-2 w-2 rounded-full bg-orange-500 animate-pulse" />
+                <h3 className="text-sm font-bold tracking-tight text-white">
+                  Today's Focus List
                 </h3>
               </div>
-              <span className="text-xs font-mono text-zinc-400">
+              <span className="text-xs text-zinc-400 font-mono">
                 {completedTasks} / {tasks.length} Completed
               </span>
             </div>
@@ -131,18 +131,18 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
               {tasks.map(task => (
                 <div
                   key={task.id}
-                  className={`group flex items-start justify-between gap-3 rounded-lg border p-3 transition-all ${
+                  className={`group flex items-start justify-between gap-3.5 rounded-xl border p-3.5 transition-all ${
                     task.completed
-                      ? 'border-zinc-800/40 bg-zinc-900/20 text-zinc-500'
-                      : 'border-zinc-800 bg-zinc-900/60 text-zinc-200 hover:border-zinc-700'
+                      ? 'border-white/[0.04] bg-white/[0.01] text-zinc-500'
+                      : 'border-white/[0.08] bg-[#18181c] text-zinc-200 hover:border-white/[0.16]'
                   }`}
                 >
                   <button
                     onClick={() => toggleTask(task.id)}
-                    className="mt-0.5 shrink-0 text-zinc-400 hover:text-emerald-400 transition-colors"
+                    className="mt-0.5 shrink-0 text-zinc-400 hover:text-orange-400 transition-colors"
                   >
                     {task.completed ? (
-                      <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                      <CheckCircle2 className="h-4 w-4 text-orange-400" />
                     ) : (
                       <Circle className="h-4 w-4 text-zinc-600" />
                     )}
@@ -152,11 +152,11 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
                     <p className={`text-xs font-medium leading-relaxed ${task.completed ? 'line-through text-zinc-500' : 'text-zinc-200'}`}>
                       {task.title}
                     </p>
-                    <div className="mt-1 flex items-center gap-2">
-                      <span className={`text-[10px] font-mono uppercase px-1.5 py-0.5 rounded ${
+                    <div className="mt-1.5 flex items-center gap-2">
+                      <span className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded-md ${
                         task.category === 'academic_bridge'
-                          ? 'bg-amber-950/40 text-amber-400 border border-amber-900/30'
-                          : 'bg-emerald-950/40 text-emerald-400 border border-emerald-900/30'
+                          ? 'bg-amber-500/10 text-amber-300 border border-amber-500/20'
+                          : 'bg-orange-500/10 text-orange-300 border border-orange-500/20'
                       }`}>
                         {task.category === 'academic_bridge' ? 'Academic Lab/Viva' : 'DSA Quota'}
                       </span>
@@ -175,18 +175,18 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
           </div>
 
           {/* Add Task Form */}
-          <form onSubmit={handleAddTask} className="mt-4 pt-3 border-t border-zinc-800/80 flex items-center gap-2">
+          <form onSubmit={handleAddTask} className="mt-4 pt-3.5 border-t border-white/[0.06] flex items-center gap-2.5">
             <input
               type="text"
               value={newTaskTitle}
               onChange={e => setNewTaskTitle(e.target.value)}
               placeholder="Add ad-hoc task or problem..."
-              className="flex-1 rounded-md border border-zinc-800 bg-zinc-900/70 px-3 py-1.5 text-xs text-zinc-200 placeholder-zinc-500 focus:border-zinc-600 focus:outline-hidden"
+              className="flex-1 rounded-lg border border-white/[0.08] bg-[#18181c] px-3.5 py-2 text-xs text-zinc-200 placeholder-zinc-500 focus:border-orange-500/40 focus:outline-hidden transition-colors"
             />
             <select
               value={newTaskCategory}
               onChange={e => setNewTaskCategory(e.target.value as DailyTask['category'])}
-              className="rounded-md border border-zinc-800 bg-zinc-900/70 px-2 py-1.5 text-xs font-mono text-zinc-400 focus:outline-hidden"
+              className="rounded-lg border border-white/[0.08] bg-[#18181c] px-3 py-2 text-xs font-mono text-zinc-400 focus:outline-hidden"
             >
               <option value="dsa_quota">DSA</option>
               <option value="academic_bridge">Lab/Viva</option>
@@ -194,7 +194,7 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
             </select>
             <button
               type="submit"
-              className="flex items-center gap-1 rounded-md bg-zinc-800 hover:bg-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors"
+              className="flex items-center gap-1.5 rounded-lg bg-[#24242c] hover:bg-orange-500 hover:text-white px-3.5 py-2 text-xs font-medium text-zinc-200 transition-all shadow-xs"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Add</span>
@@ -203,13 +203,13 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
         </div>
 
         {/* Bento 2: Deadlines & Milestones (5 cols) */}
-        <div className="rounded-xl border border-zinc-800/80 bg-[#121215] p-5 shadow-xs lg:col-span-5 flex flex-col justify-between">
+        <div className="card-chai p-5 sm:p-6 lg:col-span-5 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between border-b border-zinc-800/80 pb-3">
-              <div className="flex items-center gap-2">
-                <Calendar className="h-4 w-4 text-zinc-400" />
-                <h3 className="font-mono text-sm font-semibold tracking-tight text-zinc-200">
-                  CRITICAL DEADLINES
+            <div className="flex items-center justify-between border-b border-white/[0.06] pb-3.5">
+              <div className="flex items-center gap-2.5">
+                <Calendar className="h-4 w-4 text-orange-400" />
+                <h3 className="text-sm font-bold tracking-tight text-white">
+                  Critical Deadlines
                 </h3>
               </div>
               <span className="text-[11px] font-mono text-zinc-500">VIT PUNE / SDE-1</span>
@@ -223,11 +223,11 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
                 return (
                   <div
                     key={deadline.id}
-                    className="flex items-center justify-between gap-3 rounded-lg border border-zinc-800/70 bg-zinc-900/40 p-3 hover:border-zinc-700 transition-colors"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.06] bg-[#18181c] p-3.5 hover:border-white/[0.14] transition-colors"
                   >
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex items-center gap-3">
                       <div className={`h-2 w-2 rounded-full ${
-                        isTarget ? 'bg-purple-500' : isUrgent ? 'bg-rose-500' : 'bg-amber-500'
+                        isTarget ? 'bg-orange-400' : isUrgent ? 'bg-rose-400' : 'bg-amber-400'
                       }`} />
                       <div>
                         <h4 className="text-xs font-medium text-zinc-200 leading-snug">
@@ -239,12 +239,12 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
                       </div>
                     </div>
 
-                    <span className={`shrink-0 rounded-md px-2 py-0.5 text-xs font-mono font-semibold ${
+                    <span className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-mono font-medium ${
                       isTarget 
-                        ? 'border border-purple-800/50 bg-purple-950/40 text-purple-300'
+                        ? 'border border-orange-500/30 bg-orange-500/10 text-orange-300'
                         : isUrgent
-                        ? 'border border-rose-800/50 bg-rose-950/40 text-rose-300'
-                        : 'border border-amber-800/50 bg-amber-950/40 text-amber-300'
+                        ? 'border border-rose-500/30 bg-rose-500/10 text-rose-300'
+                        : 'border border-amber-500/30 bg-amber-500/10 text-amber-300'
                     }`}>
                       {deadline.badge}
                     </span>
@@ -254,34 +254,34 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
             </div>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-zinc-800/80 text-[11px] text-zinc-500 flex items-center justify-between">
+          <div className="mt-4 pt-3.5 border-t border-white/[0.06] text-xs text-zinc-500 flex items-center justify-between">
             <span>Countdown: 82 Days to Campus OA</span>
-            <span className="font-mono text-emerald-400">Aim: 250+ Solved</span>
+            <span className="font-mono text-orange-400 font-medium">Aim: 250+ Solved</span>
           </div>
         </div>
 
         {/* Bento 3: Progress Radar & Dials (Full Width: 12 cols) */}
-        <div className="rounded-xl border border-zinc-800/80 bg-[#121215] p-5 shadow-xs lg:col-span-12">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-b border-zinc-800/80 pb-3">
-            <div className="flex items-center gap-2">
-              <TrendingUp className="h-4 w-4 text-emerald-400" />
-              <h3 className="font-mono text-sm font-semibold tracking-tight text-zinc-200">
-                CURRICULUM PROGRESS & 90-DAY TRAJECTORY
+        <div className="card-chai p-5 sm:p-6 lg:col-span-12">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-b border-white/[0.06] pb-3.5">
+            <div className="flex items-center gap-2.5">
+              <TrendingUp className="h-4 w-4 text-orange-400" />
+              <h3 className="text-sm font-bold tracking-tight text-white">
+                Curriculum Progress & 90-Day Trajectory
               </h3>
             </div>
-            <div className="text-xs font-mono text-zinc-400">
-              takeUforward A-Z • LeetCode 150 • Mazhar C++
+            <div className="text-xs text-zinc-500 font-mono">
+              Curated LeetCode • Top 50 • Verified Solutions
             </div>
           </div>
 
-          <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
             {/* Total Solved Donut Dial */}
-            <div className="flex items-center gap-5 border-b md:border-b-0 md:border-r border-zinc-800/70 pb-4 md:pb-0 pr-0 md:pr-4">
+            <div className="flex items-center gap-5 border-b md:border-b-0 md:border-r border-white/[0.06] pb-5 md:pb-0 pr-0 md:pr-6">
               <div className="relative flex h-24 w-24 shrink-0 items-center justify-center">
                 <svg className="h-full w-full -rotate-90" viewBox="0 0 36 36">
                   {/* Background Circle */}
                   <path
-                    className="text-zinc-800"
+                    className="text-zinc-800/80"
                     strokeWidth="3.2"
                     stroke="currentColor"
                     fill="none"
@@ -289,7 +289,7 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
                   />
                   {/* Progress Circle */}
                   <path
-                    className="text-emerald-500 transition-all duration-700 ease-out"
+                    className="text-orange-500 transition-all duration-700 ease-out"
                     strokeDasharray={`${solvedPercentage}, 100`}
                     strokeWidth="3.2"
                     strokeLinecap="round"
@@ -299,31 +299,31 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
                   />
                 </svg>
                 <div className="absolute flex flex-col items-center justify-center text-center">
-                  <span className="font-mono text-lg font-bold text-zinc-100">{metrics.solvedCount}</span>
+                  <span className="font-mono text-lg font-bold text-white">{metrics.solvedCount}</span>
                   <span className="text-[10px] font-mono text-zinc-500">/ {metrics.totalProblems}</span>
                 </div>
               </div>
 
               <div>
-                <span className="text-xs font-mono text-zinc-400">Total Solved</span>
-                <h4 className="text-xl font-bold font-mono text-zinc-100">{solvedPercentage}%</h4>
-                <p className="text-[11px] text-zinc-500 mt-1">
+                <span className="text-xs text-zinc-500">Total Solved</span>
+                <h4 className="text-2xl font-bold text-white mt-0.5">{solvedPercentage}%</h4>
+                <p className="text-xs text-zinc-500 mt-1">
                   {metrics.revisitCount} in Revision Queue
                 </p>
               </div>
             </div>
 
             {/* Difficulty Breakdown */}
-            <div className="space-y-2.5 border-b md:border-b-0 md:border-r border-zinc-800/70 pb-4 md:pb-0 pr-0 md:pr-4">
+            <div className="space-y-3 border-b md:border-b-0 md:border-r border-white/[0.06] pb-5 md:pb-0 pr-0 md:pr-6">
               {/* Easy */}
               <div>
-                <div className="flex justify-between text-xs font-mono mb-1">
-                  <span className="text-emerald-400">Easy</span>
-                  <span className="text-zinc-400">{metrics.easySolved} / {metrics.totalEasy}</span>
+                <div className="flex justify-between text-xs mb-1.5 font-medium">
+                  <span className="text-zinc-300">Easy</span>
+                  <span className="text-zinc-500 font-mono">{metrics.easySolved} / {metrics.totalEasy}</span>
                 </div>
-                <div className="h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
+                <div className="h-1.5 w-full bg-zinc-800/80 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-emerald-500 rounded-full transition-all duration-500"
+                    className="h-full bg-emerald-400 rounded-full transition-all duration-500"
                     style={{ width: `${(metrics.easySolved / Math.max(1, metrics.totalEasy)) * 100}%` }}
                   />
                 </div>
@@ -331,13 +331,13 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
 
               {/* Medium */}
               <div>
-                <div className="flex justify-between text-xs font-mono mb-1">
-                  <span className="text-amber-400">Medium (OA Benchmark)</span>
-                  <span className="text-zinc-400">{metrics.medSolved} / {metrics.totalMed}</span>
+                <div className="flex justify-between text-xs mb-1.5 font-medium">
+                  <span className="text-zinc-300">Medium (OA Benchmark)</span>
+                  <span className="text-zinc-500 font-mono">{metrics.medSolved} / {metrics.totalMed}</span>
                 </div>
-                <div className="h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
+                <div className="h-1.5 w-full bg-zinc-800/80 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-amber-500 rounded-full transition-all duration-500"
+                    className="h-full bg-gradient-to-r from-orange-500 to-amber-500 rounded-full transition-all duration-500"
                     style={{ width: `${(metrics.medSolved / Math.max(1, metrics.totalMed)) * 100}%` }}
                   />
                 </div>
@@ -345,13 +345,13 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
 
               {/* Hard */}
               <div>
-                <div className="flex justify-between text-xs font-mono mb-1">
-                  <span className="text-rose-400">Hard (Differentiator)</span>
-                  <span className="text-zinc-400">{metrics.hardSolved} / {metrics.totalHard}</span>
+                <div className="flex justify-between text-xs mb-1.5 font-medium">
+                  <span className="text-zinc-300">Hard (Differentiator)</span>
+                  <span className="text-zinc-500 font-mono">{metrics.hardSolved} / {metrics.totalHard}</span>
                 </div>
-                <div className="h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
+                <div className="h-1.5 w-full bg-zinc-800/80 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-rose-500 rounded-full transition-all duration-500"
+                    className="h-full bg-rose-400 rounded-full transition-all duration-500"
                     style={{ width: `${(metrics.hardSolved / Math.max(1, metrics.totalHard)) * 100}%` }}
                   />
                 </div>
@@ -360,35 +360,35 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
 
             {/* 90-Day Pace Metric */}
             <div className="flex flex-col justify-center">
-              <span className="text-xs font-mono text-zinc-400">Trajectory vs 90-Day Plan</span>
+              <span className="text-xs text-zinc-500">Trajectory vs 90-Day Plan</span>
               <div className="mt-1 flex items-baseline gap-2">
-                <span className={`text-2xl font-bold font-mono ${metrics.paceDelta >= 0 ? 'text-emerald-400' : 'text-amber-400'}`}>
+                <span className="text-2xl font-bold font-mono text-orange-400">
                   {metrics.paceDelta >= 0 ? `+${metrics.paceDelta}` : metrics.paceDelta} Solves
                 </span>
-                <span className="text-xs font-mono text-zinc-500">
-                  {metrics.paceDelta >= 0 ? 'Ahead of Pace 🟢' : 'Behind Target ⚠️'}
+                <span className="text-xs font-mono text-zinc-400">
+                  {metrics.paceDelta >= 0 ? 'Ahead of Pace' : 'Behind Target'}
                 </span>
               </div>
-              <p className="text-[11px] text-zinc-400 mt-2">
-                Phase 1 Target: 2.0/day. Switching to 3.2/day on Day 14.
+              <p className="text-xs text-zinc-400 mt-2 leading-relaxed">
+                Phase 1 Target: 2.0/day baseline. Escalating to 3.2/day on Day 14.
               </p>
             </div>
           </div>
         </div>
 
         {/* Bento 4: Revision Radar Preview (6 cols) */}
-        <div className="rounded-xl border border-zinc-800/80 bg-[#121215] p-5 shadow-xs lg:col-span-6 flex flex-col justify-between">
+        <div className="card-chai p-5 sm:p-6 lg:col-span-6 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between border-b border-zinc-800/80 pb-3">
-              <div className="flex items-center gap-2">
-                <AlertCircle className="h-4 w-4 text-amber-400" />
-                <h3 className="font-mono text-sm font-semibold tracking-tight text-zinc-200">
-                  REVISION RADAR (DUE NOW)
+            <div className="flex items-center justify-between border-b border-white/[0.06] pb-3.5">
+              <div className="flex items-center gap-2.5">
+                <AlertCircle className="h-4 w-4 text-orange-400" />
+                <h3 className="text-sm font-bold tracking-tight text-white">
+                  Revision Radar (Due Now)
                 </h3>
               </div>
               <button
                 onClick={onNavigateToRevision}
-                className="text-xs font-mono text-emerald-400 hover:text-emerald-300"
+                className="text-xs font-medium text-orange-400 hover:text-orange-300 transition-colors"
               >
                 View Queue ({dueRevisions.length})
               </button>
@@ -398,34 +398,31 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
               {dueRevisions.slice(0, 3).map(rev => (
                 <div
                   key={rev.id}
-                  className="flex items-center justify-between gap-3 rounded-lg border border-zinc-800/80 bg-zinc-900/40 p-3 hover:border-zinc-700 transition-colors"
+                  className="flex items-center justify-between gap-3.5 rounded-xl border border-white/[0.06] bg-[#18181c] p-3.5 hover:border-white/[0.14] transition-colors"
                 >
                   <div>
                     <h4 className="text-xs font-medium text-zinc-200">{rev.problemTitle}</h4>
-                    <div className="mt-1 flex items-center gap-2 text-[10px] font-mono">
+                    <div className="mt-1.5 flex items-center gap-2 text-[11px] text-zinc-500">
                       <div className="flex items-center gap-1.5">
                         <span className={`h-1.5 w-1.5 rounded-full ${
                           rev.difficulty === 'Easy'
                             ? 'bg-emerald-400'
                             : rev.difficulty === 'Medium'
                             ? 'bg-amber-400'
-                            : 'bg-rose-500'
+                            : 'bg-rose-400'
                         }`} />
-                        <span className={
-                          rev.difficulty === 'Easy' ? 'text-emerald-400' :
-                          rev.difficulty === 'Medium' ? 'text-amber-400' : 'text-rose-400'
-                        }>
+                        <span className="text-zinc-300 font-medium">
                           {rev.difficulty}
                         </span>
                       </div>
-                      <span className="text-zinc-600">•</span>
-                      <span className="text-zinc-500">Stage {rev.stage}</span>
+                      <span>•</span>
+                      <span className="font-mono">Stage {rev.stage}</span>
                     </div>
                   </div>
 
                   <button
                     onClick={() => retestRevision(rev.id)}
-                    className="flex items-center gap-1 rounded bg-zinc-800 hover:bg-emerald-950/60 hover:text-emerald-300 border border-zinc-700 px-2.5 py-1 text-xs font-mono text-zinc-300 transition-colors"
+                    className="flex items-center gap-1.5 rounded-lg bg-[#24242c] hover:bg-orange-500 hover:text-white px-3 py-1.5 text-xs font-medium text-zinc-300 transition-all shadow-xs"
                   >
                     <Check className="h-3 w-3" />
                     <span>Retested</span>
@@ -434,29 +431,29 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
               ))}
 
               {dueRevisions.length === 0 && (
-                <div className="rounded-lg border border-dashed border-zinc-800 p-6 text-center text-xs text-zinc-500 font-mono">
+                <div className="rounded-xl border border-dashed border-white/[0.08] p-8 text-center text-xs text-zinc-500">
                   All caught up! No problems due for spaced re-test today.
                 </div>
               )}
             </div>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-zinc-800/80 text-[11px] text-zinc-500">
-            Fight the forgetting curve: Retesting hard problems locks pattern recognition into long-term memory.
+          <div className="mt-4 pt-3.5 border-t border-white/[0.06] text-xs text-zinc-500 leading-relaxed">
+            Spaced repetition locks problem intuition and tricky state transitions into long-term memory.
           </div>
         </div>
 
         {/* Bento 5: 90-Day Discipline Heatmap (6 cols) */}
-        <div className="rounded-xl border border-zinc-800/80 bg-[#121215] p-5 shadow-xs lg:col-span-6 flex flex-col justify-between">
+        <div className="card-chai p-5 sm:p-6 lg:col-span-6 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between border-b border-zinc-800/80 pb-3">
-              <div className="flex items-center gap-2">
-                <Flame className="h-4 w-4 text-emerald-400" />
-                <h3 className="font-mono text-sm font-semibold tracking-tight text-zinc-200">
-                  90-DAY ACTIVITY HEATMAP
+            <div className="flex items-center justify-between border-b border-white/[0.06] pb-3.5">
+              <div className="flex items-center gap-2.5">
+                <Flame className="h-4 w-4 text-orange-400" />
+                <h3 className="text-sm font-bold tracking-tight text-white">
+                  90-Day Activity Heatmap
                 </h3>
               </div>
-              <span className="text-xs font-mono text-zinc-400">
+              <span className="text-xs text-zinc-400 font-mono">
                 14-Day Streak Active
               </span>
             </div>
@@ -464,11 +461,11 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
             <div className="mt-4">
               <div className="grid grid-flow-col grid-rows-7 gap-1.5 overflow-x-auto py-2">
                 {heatmapCells.map((val, idx) => {
-                  let bgClass = 'bg-zinc-900 border border-zinc-800/50';
-                  if (val === 0) bgClass = 'bg-zinc-800';
-                  else if (val === 2) bgClass = 'bg-emerald-600/70 border border-emerald-500/50';
-                  else if (val >= 3) bgClass = 'bg-emerald-400 border border-emerald-300';
-                  else if (val === -1) bgClass = 'bg-zinc-900/30 border border-zinc-900/40';
+                  let bgClass = 'bg-[#18181c] border border-white/[0.04]';
+                  if (val === 0) bgClass = 'bg-[#24242c]';
+                  else if (val === 2) bgClass = 'bg-orange-500/50 border border-orange-500/40';
+                  else if (val >= 3) bgClass = 'bg-orange-500 border border-orange-400';
+                  else if (val === -1) bgClass = 'bg-white/[0.02] border border-white/[0.03]';
 
                   return (
                     <div
@@ -484,18 +481,18 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
                 <span>Nov (Bridge) ➔ Dec ➔ Jan ➔ Feb (OAs)</span>
                 <div className="flex items-center gap-1.5">
                   <span>Less</span>
-                  <div className="h-2 w-2 rounded-xs bg-zinc-900" />
-                  <div className="h-2 w-2 rounded-xs bg-emerald-700" />
-                  <div className="h-2 w-2 rounded-xs bg-emerald-400" />
+                  <div className="h-2 w-2 rounded-xs bg-[#18181c]" />
+                  <div className="h-2 w-2 rounded-xs bg-orange-500/50" />
+                  <div className="h-2 w-2 rounded-xs bg-orange-500" />
                   <span>More</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-zinc-800/80 text-[11px] text-zinc-400 font-mono flex items-center justify-between">
+          <div className="mt-4 pt-3.5 border-t border-white/[0.06] text-xs text-zinc-400 font-mono flex items-center justify-between">
             <span>Consistency: 93% on-time</span>
-            <span className="text-emerald-400">Shields Active: 1</span>
+            <span className="text-orange-400">Shields Active: 1</span>
           </div>
         </div>
       </div>
