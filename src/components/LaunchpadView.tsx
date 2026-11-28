@@ -12,6 +12,7 @@ import {
   FileText,
   AlertTriangle,
   ChevronRight,
+  ChevronDown,
   ShieldCheck,
   X,
   Trophy,
@@ -49,6 +50,7 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<OpportunityType | 'all'>('all');
   const [selectedStage, setSelectedStage] = useState<OpportunityStage | 'all'>('all');
+  const [showCompleted, setShowCompleted] = useState(false);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isSmartPasteOpen, setIsSmartPasteOpen] = useState(false);
   const [smartPasteText, setSmartPasteText] = useState('');
@@ -116,6 +118,34 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
         return a.deadlineDate.localeCompare(b.deadlineDate);
       });
   }, [opportunities, selectedCategory, selectedStage, searchQuery]);
+
+  // Group opportunities into Due This Month, Upcoming & Beyond, Overdue, and Completed
+  const { dueThisMonth, upcomingLater, overdue, completedList } = useMemo(() => {
+    const now = new Date();
+    const currentYearMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+
+    const dueMonth: OpportunityItem[] = [];
+    const later: OpportunityItem[] = [];
+    const past: OpportunityItem[] = [];
+    const done: OpportunityItem[] = [];
+
+    filteredOpportunities.forEach(opp => {
+      if (opp.stage === 'completed') {
+        done.push(opp);
+        return;
+      }
+      const days = getDaysLeft(opp.deadlineDate);
+      if (days < 0) {
+        past.push(opp);
+      } else if (opp.deadlineDate.startsWith(currentYearMonth) || days <= 30) {
+        dueMonth.push(opp);
+      } else {
+        later.push(opp);
+      }
+    });
+
+    return { dueThisMonth: dueMonth, upcomingLater: later, overdue: past, completedList: done };
+  }, [filteredOpportunities, todayStr]);
 
   const handleCreateOpportunity = (e: React.FormEvent) => {
     e.preventDefault();
@@ -320,9 +350,9 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
         </div>
       </div>
 
-      {/* Opportunity Cards List */}
-      <div className="space-y-3.5">
-        {filteredOpportunities.map(opp => {
+      {/* Opportunity Cards Grid with Priority Month Sections */}
+      {(() => {
+        const renderCard = (opp: OpportunityItem) => {
           const daysLeft = getDaysLeft(opp.deadlineDate);
           const isOverdue = daysLeft < 0;
           const isUrgent = daysLeft >= 0 && daysLeft <= 3;
@@ -332,164 +362,153 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
           return (
             <div
               key={opp.id}
-              className={`card-chai p-5 transition-all hover:border-white/[0.14] ${isCompleted ? 'opacity-65' : ''
-                }`}
+              onClick={() => {
+                if (opp.portalUrl) {
+                  window.open(opp.portalUrl, '_blank', 'noopener,noreferrer');
+                }
+              }}
+              className={`card-chai p-5 rounded-2xl flex flex-col justify-between transition-all duration-200 hover:border-white/[0.18] hover:shadow-xl hover:translate-y-[-2px] group relative ${
+                isCompleted ? 'opacity-65' : ''
+              } ${opp.portalUrl ? 'cursor-pointer' : ''}`}
             >
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                {/* Main Details */}
-                <div className="flex-1 min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 mb-2">
-                    {/* Category with icon */}
-                    <span className="flex items-center gap-1.5 rounded-md bg-white/[0.04] border border-white/[0.06] px-2 py-0.5 text-[11px] font-mono text-zinc-300">
+              <div>
+                {/* Card Top: Platform + Category on Left, Countdown on Right */}
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="flex items-center gap-1 text-[11px] font-mono text-zinc-300">
                       {getCategoryIcon(opp.category)}
-                      <span className="capitalize">{opp.category}</span>
                     </span>
-
-                    {/* Platform Tag */}
                     {getPlatformBadge(opp.platform)}
-
-                    {/* Team Name if any */}
                     {opp.teamName && (
-                      <span className="flex items-center gap-1 rounded-md border border-white/[0.06] bg-white/[0.02] px-2 py-0.5 text-[10px] font-mono text-zinc-400">
-                        <Users className="h-3 w-3 text-zinc-500" />
-                        <span>{opp.teamName}</span>
-                      </span>
-                    )}
-
-                    {/* Priority Tag */}
-                    {opp.priority === 'high' && !isCompleted && (
-                      <span className="rounded-md border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-[10px] font-mono text-rose-300">
-                        High Priority
+                      <span className="flex items-center gap-1 rounded-md border border-white/[0.06] bg-white/[0.02] px-1.5 py-0.5 text-[10px] font-mono text-zinc-400 truncate max-w-[110px]">
+                        <Users className="h-2.5 w-2.5 text-zinc-500" />
+                        <span className="truncate">{opp.teamName}</span>
                       </span>
                     )}
                   </div>
 
-                  <h3 className={`text-base font-bold tracking-tight ${isCompleted ? 'line-through text-zinc-400' : 'text-white'}`}>
-                    {opp.title}
-                  </h3>
-
-                  {/* Stage & Milestone Notes */}
-                  <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-zinc-400">
-                    {opp.stageLabel && (
-                      <div className="flex items-center gap-1 text-zinc-300">
-                        <span className="text-zinc-500">Current Round:</span>
-                        <span className="font-medium text-orange-400">{opp.stageLabel}</span>
-                      </div>
-                    )}
-                    {opp.notes && (
-                      <p className="text-xs text-zinc-400 line-clamp-1 italic">
-                        "{opp.notes}"
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                {/* Deadline & Next Milestone */}
-                <div className="flex flex-col lg:items-end justify-center shrink-0">
-                  <div className="flex items-center gap-2">
-                    <Calendar className="h-3.5 w-3.5 text-zinc-400" />
-                    <span className="text-xs font-mono text-zinc-300">
-                      Target: {opp.deadlineDate}
-                    </span>
-                  </div>
-
-                  <div className="mt-1 flex items-center gap-2">
+                  {/* Countdown Urgency Badge */}
+                  <div className="shrink-0">
                     {isCompleted ? (
-                      <span className="rounded-md bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 text-xs font-mono text-emerald-300 font-medium">
+                      <span className="rounded-full bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 text-[10px] font-mono text-emerald-300 font-medium">
                         ✓ Completed
                       </span>
                     ) : isOverdue ? (
-                      <span className="rounded-md bg-zinc-800 border border-zinc-700 px-2.5 py-1 text-xs font-mono text-zinc-400">
+                      <span className="rounded-full bg-zinc-800 border border-zinc-700 px-2 py-0.5 text-[10px] font-mono text-zinc-400">
                         Closed
                       </span>
                     ) : isUrgent ? (
-                      <span className="rounded-md bg-rose-500/15 border border-rose-500/30 px-2.5 py-1 text-xs font-mono text-rose-300 font-bold animate-pulse flex items-center gap-1">
-                        <AlertTriangle className="h-3 w-3" />
-                        <span>Due in {daysLeft === 0 ? 'Today' : `${daysLeft}d`}!</span>
+                      <span className="rounded-full bg-rose-500/15 border border-rose-500/30 px-2.5 py-0.5 text-[10px] font-mono text-rose-300 font-bold animate-pulse flex items-center gap-1">
+                        <AlertTriangle className="h-2.5 w-2.5" />
+                        <span>{daysLeft === 0 ? 'Due Today!' : `In ${daysLeft}d!`}</span>
                       </span>
                     ) : isSoon ? (
-                      <span className="rounded-md bg-amber-500/15 border border-amber-500/30 px-2.5 py-1 text-xs font-mono text-amber-300 font-medium">
+                      <span className="rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-[10px] font-mono text-amber-300 font-medium">
                         In {daysLeft} Days
                       </span>
                     ) : (
-                      <span className="rounded-md bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 text-xs font-mono text-zinc-300">
+                      <span className="rounded-full bg-white/[0.04] border border-white/[0.08] px-2 py-0.5 text-[10px] font-mono text-zinc-300">
                         In {daysLeft} Days
                       </span>
                     )}
                   </div>
-                  {opp.deadlineLabel && (
-                    <span className="text-[10px] font-mono text-zinc-500 mt-1">
-                      {opp.deadlineLabel}
-                    </span>
-                  )}
+                </div>
+
+                {/* Title */}
+                <h3 className={`mt-3 text-base font-bold tracking-tight leading-snug group-hover:text-orange-300 transition-colors ${
+                  isCompleted ? 'line-through text-zinc-400' : 'text-white'
+                }`}>
+                  {opp.title}
+                </h3>
+
+                {/* Active Round & Deadline - High Signal Essentials */}
+                <div className="mt-3 space-y-2">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-mono uppercase text-zinc-500">Round:</span>
+                    <div className="flex items-center gap-1.5 rounded-md bg-orange-500/10 border border-orange-500/25 px-2 py-0.5 text-xs font-medium text-orange-300">
+                      <span className="h-1.5 w-1.5 rounded-full bg-orange-400 shrink-0" />
+                      <select
+                        value={opp.stage}
+                        onClick={(e) => e.stopPropagation()}
+                        onChange={(e) => {
+                          e.stopPropagation();
+                          updateOpportunity(opp.id, { stage: e.target.value as OpportunityStage });
+                        }}
+                        className="bg-transparent font-medium text-orange-200 focus:outline-hidden cursor-pointer text-xs pr-1"
+                        title="Click to update round/stage"
+                      >
+                        {STAGES.map(s => (
+                          <option key={s.key} value={s.key} className="bg-[#18181c] text-zinc-200">
+                            {opp.stage === s.key && opp.stageLabel ? opp.stageLabel : s.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 text-xs font-mono text-zinc-400">
+                    <Calendar className="h-3.5 w-3.5 text-zinc-500" />
+                    <span>Target: {opp.deadlineDate}</span>
+                    {opp.deadlineLabel && (
+                      <span className="text-zinc-500 text-[11px] truncate">• {opp.deadlineLabel}</span>
+                    )}
+                  </div>
                 </div>
               </div>
 
-              {/* Stage Progress Stepper */}
-              <div className="mt-4 pt-4 border-t border-white/[0.06] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
-                  {STAGES.map((s, idx) => {
-                    const currentIdx = STAGES.findIndex(x => x.key === opp.stage);
-                    const isPassed = currentIdx >= idx;
-                    const isCurrent = s.key === opp.stage;
-
-                    return (
-                      <button
-                        key={s.key}
-                        onClick={() => updateOpportunity(opp.id, { stage: s.key })}
-                        className={`px-2.5 py-1 rounded-md text-[11px] font-mono transition-all flex items-center gap-1.5 ${isCurrent
-                          ? 'bg-orange-500/20 text-orange-300 border border-orange-500/40 font-semibold'
-                          : isPassed
-                            ? 'bg-white/[0.04] text-zinc-300 border border-white/[0.06]'
-                            : 'bg-transparent text-zinc-600 border border-transparent hover:text-zinc-400'
-                          }`}
-                        title={`Click to set stage to ${s.label}`}
-                      >
-                        {isPassed && <CheckCircle2 className="h-3 w-3 text-orange-400" />}
-                        <span>{s.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Action Links & Delete */}
-                <div className="flex items-center gap-2.5 self-end sm:self-auto shrink-0">
-                  {opp.portalUrl && (
-                    <a
-                      href={opp.portalUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-1 text-xs text-zinc-400 hover:text-orange-300 transition-colors py-1 px-2 rounded-md hover:bg-white/[0.04]"
+              {/* Card Footer: Portal Link, Deck, Advance, Delete */}
+              <div className="mt-4 pt-3.5 border-t border-white/[0.06] flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  {opp.portalUrl ? (
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        window.open(opp.portalUrl, '_blank', 'noopener,noreferrer');
+                      }}
+                      className="flex items-center gap-1 text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-[#202028] hover:bg-orange-500 text-zinc-200 hover:text-white transition-all border border-white/[0.08] shadow-xs"
+                      title="Open registration/submission portal"
                     >
                       <ExternalLink className="h-3 w-3" />
-                      <span>Portal</span>
-                    </a>
+                      <span>Open Portal</span>
+                    </button>
+                  ) : (
+                    <span className="text-[10px] font-mono text-zinc-600">Local Only</span>
                   )}
 
                   {opp.submissionUrl && (
-                    <a
-                      href={opp.submissionUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-1 text-xs text-orange-400 hover:text-orange-300 transition-colors py-1 px-2 rounded-md hover:bg-white/[0.04]"
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        window.open(opp.submissionUrl, '_blank', 'noopener,noreferrer');
+                      }}
+                      className="flex items-center gap-1 text-xs px-2 py-1.5 rounded-lg text-zinc-400 hover:text-zinc-200 transition-colors"
+                      title="Open deck or repo"
                     >
                       <FileText className="h-3 w-3" />
-                      <span>Deck / Repo</span>
-                    </a>
+                      <span>Deck</span>
+                    </button>
                   )}
+                </div>
 
+                <div className="flex items-center gap-1 shrink-0">
                   <button
-                    onClick={() => cycleOpportunityStage(opp.id)}
-                    className="flex items-center gap-1 text-xs font-medium rounded-lg bg-[#24242c] hover:bg-orange-500 hover:text-white px-2.5 py-1 text-zinc-300 transition-all shadow-xs"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      cycleOpportunityStage(opp.id);
+                    }}
+                    className="flex items-center gap-1 text-xs font-medium px-2 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 hover:text-white transition-all border border-white/[0.06]"
                     title="Advance to next round"
                   >
-                    <span>Next Round</span>
+                    <span>Next</span>
                     <ChevronRight className="h-3 w-3" />
                   </button>
 
                   <button
-                    onClick={() => deleteOpportunity(opp.id)}
-                    className="p-1 text-zinc-600 hover:text-rose-400 transition-colors"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      deleteOpportunity(opp.id);
+                    }}
+                    className="p-1.5 text-zinc-600 hover:text-rose-400 transition-colors rounded-md"
                     title="Delete opportunity"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -498,18 +517,103 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
               </div>
             </div>
           );
-        })}
+        };
 
-        {filteredOpportunities.length === 0 && (
-          <div className="card-chai p-12 text-center">
-            <Rocket className="h-8 w-8 text-zinc-600 mx-auto mb-3" />
-            <h4 className="text-sm font-semibold text-zinc-300">No applications match your filter</h4>
-            <p className="text-xs text-zinc-500 mt-1 max-w-sm mx-auto">
-              Add your upcoming hackathons, Kaggle contests, or college exam dates using the button above.
-            </p>
+        return (
+          <div className="space-y-8">
+            {/* Priority Section: Due This Month */}
+            {dueThisMonth.length > 0 && (
+              <div>
+                <div className="flex items-center justify-between pb-3 border-b border-white/[0.06] mb-4">
+                  <div className="flex items-center gap-2.5">
+                    <div className="h-2.5 w-2.5 rounded-full bg-rose-500 animate-pulse" />
+                    <h3 className="text-sm font-bold tracking-tight text-white flex items-center gap-2">
+                      <span>Due This Month</span>
+                      <span className="rounded-full bg-rose-500/10 border border-rose-500/20 px-2 py-0.5 text-[10px] font-mono text-rose-300">
+                        Priority ({dueThisMonth.length})
+                      </span>
+                    </h3>
+                  </div>
+                  <span className="text-xs text-zinc-500 font-mono">Immediate Deadlines</span>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {dueThisMonth.map(renderCard)}
+                </div>
+              </div>
+            )}
+
+            {/* Section 2: Upcoming Pipeline */}
+            {upcomingLater.length > 0 && (
+              <div>
+                <div className="flex items-center justify-between pb-3 border-b border-white/[0.06] mb-4">
+                  <div className="flex items-center gap-2.5">
+                    <Calendar className="h-4 w-4 text-orange-400" />
+                    <h3 className="text-sm font-bold tracking-tight text-white flex items-center gap-2">
+                      <span>Upcoming & Beyond</span>
+                      <span className="rounded-full bg-white/[0.06] border border-white/[0.08] px-2 py-0.5 text-[10px] font-mono text-zinc-400">
+                        {upcomingLater.length}
+                      </span>
+                    </h3>
+                  </div>
+                  <span className="text-xs text-zinc-500 font-mono">Future Rounds</span>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {upcomingLater.map(renderCard)}
+                </div>
+              </div>
+            )}
+
+            {/* Section 3: Past Due / Closed (if any) */}
+            {overdue.length > 0 && (
+              <div>
+                <div className="flex items-center justify-between pb-3 border-b border-white/[0.06] mb-4">
+                  <div className="flex items-center gap-2.5">
+                    <AlertTriangle className="h-4 w-4 text-zinc-500" />
+                    <h3 className="text-sm font-bold tracking-tight text-zinc-400 flex items-center gap-2">
+                      <span>Past Due / Closed</span>
+                      <span className="rounded-full bg-zinc-800 border border-zinc-700 px-2 py-0.5 text-[10px] font-mono text-zinc-400">
+                        {overdue.length}
+                      </span>
+                    </h3>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {overdue.map(renderCard)}
+                </div>
+              </div>
+            )}
+
+            {/* Section 4: Completed & Archived (Collapsible) */}
+            {completedList.length > 0 && (
+              <div className="pt-2">
+                <button
+                  onClick={() => setShowCompleted(!showCompleted)}
+                  className="flex items-center gap-2 text-xs font-semibold text-zinc-400 hover:text-zinc-200 transition-colors pb-3 border-b border-white/[0.06] w-full"
+                >
+                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                  <span>Completed & Archived ({completedList.length})</span>
+                  <ChevronDown className={`h-4 w-4 transition-transform ml-auto ${showCompleted ? 'rotate-180' : ''}`} />
+                </button>
+                {showCompleted && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-4">
+                    {completedList.map(renderCard)}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {filteredOpportunities.length === 0 && (
+              <div className="card-chai p-12 text-center">
+                <Rocket className="h-8 w-8 text-zinc-600 mx-auto mb-3" />
+                <h4 className="text-sm font-semibold text-zinc-300">No applications match your filter</h4>
+                <p className="text-xs text-zinc-500 mt-1 max-w-sm mx-auto">
+                  Add your upcoming hackathons, Kaggle contests, or college exam dates using the button above.
+                </p>
+              </div>
+            )}
           </div>
-        )}
-      </div>
+        );
+      })()}
 
       {/* Modal 1: New Opportunity Form */}
       {isAddModalOpen && (

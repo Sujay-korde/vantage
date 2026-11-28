@@ -645,7 +645,7 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
                     key={yr}
                     onClick={() => setHeatmapYear(yr)}
                     className={`px-3 py-1 rounded-md text-xs font-medium transition-all ${heatmapYear === yr
-                      ? 'bg-orange-500 text-white font-semibold shadow-xs'
+                      ? 'bg-[#1f6feb] text-white font-semibold shadow-xs'
                       : 'text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.04]'
                       }`}
                   >
@@ -692,20 +692,21 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
                     const x = 28 + week.weekIndex * 13;
                     const y = 20 + day.dayOfWeek * 13;
 
+                    // Authentic GitHub dark green contribution palette
                     let fill = '#161b22';
                     let stroke = 'rgba(255, 255, 255, 0.05)';
                     if (day.level === 1) {
-                      fill = '#451a03';
-                      stroke = 'rgba(249, 115, 22, 0.25)';
+                      fill = '#0e4429';
+                      stroke = 'rgba(57, 211, 83, 0.2)';
                     } else if (day.level === 2) {
-                      fill = '#9a3412';
-                      stroke = 'rgba(249, 115, 22, 0.45)';
+                      fill = '#006d32';
+                      stroke = 'rgba(57, 211, 83, 0.4)';
                     } else if (day.level === 3) {
-                      fill = '#ea580c';
-                      stroke = 'rgba(249, 115, 22, 0.75)';
+                      fill = '#26a641';
+                      stroke = 'rgba(57, 211, 83, 0.7)';
                     } else if (day.level === 4) {
-                      fill = '#f97316';
-                      stroke = '#fed7aa';
+                      fill = '#39d353';
+                      stroke = '#a2f0b5';
                     }
 
                     const tooltipText = day.count > 0
@@ -747,11 +748,11 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
                 </span>
                 <div className="flex items-center gap-1.5">
                   <span className="text-[10px] text-zinc-500 mr-0.5">Less</span>
-                  <div className="h-2.5 w-2.5 rounded-[2px] bg-[#161b22] border border-white/[0.05]" />
-                  <div className="h-2.5 w-2.5 rounded-[2px] bg-[#451a03] border border-orange-500/25" />
-                  <div className="h-2.5 w-2.5 rounded-[2px] bg-[#9a3412] border border-orange-500/45" />
-                  <div className="h-2.5 w-2.5 rounded-[2px] bg-[#ea580c] border border-orange-500/75" />
-                  <div className="h-2.5 w-2.5 rounded-[2px] bg-[#f97316] border border-orange-200" />
+                  <div className="h-2.5 w-2.5 rounded-[2px] bg-[#161b22] border border-white/[0.05]" title="0 solves" />
+                  <div className="h-2.5 w-2.5 rounded-[2px] bg-[#0e4429] border border-[#26a641]/25" title="1 solve" />
+                  <div className="h-2.5 w-2.5 rounded-[2px] bg-[#006d32] border border-[#26a641]/45" title="2-3 solves" />
+                  <div className="h-2.5 w-2.5 rounded-[2px] bg-[#26a641] border border-[#39d353]/75" title="4-5 solves" />
+                  <div className="h-2.5 w-2.5 rounded-[2px] bg-[#39d353] border border-[#a2f0b5]" title="6+ solves" />
                   <span className="text-[10px] text-zinc-500 ml-0.5">More</span>
                 </div>
               </div>
