@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { 
   CheckCircle2, 
   Circle, 
@@ -67,16 +67,85 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
 
   const dueRevisions = revisions.filter(r => !r.completed);
 
-  // Generate mock 90-day heatmap data (representing active sprint)
-  const heatmapCells = Array.from({ length: 84 }).map((_, i) => {
-    // Current day is ~day 14
-    if (i < 14) {
-      if (i === 4) return 0; // one rest day
-      if (i > 10) return 3; // recent intense days
-      return 2;
+  // GitHub-style 90-day activity contribution graph
+  // 14 weeks (98 days) covering Nov 15, 2026 to Feb 20, 2027
+  const heatmapWeeks = useMemo(() => {
+    // Current date is Nov 28, 2026 (day index 13 from Nov 15)
+    const startDate = new Date(2026, 10, 15); // Nov 15, 2026 (Sunday)
+    const weeks: {
+      weekIndex: number;
+      monthLabel?: string;
+      days: {
+        dateStr: string;
+        dayOfWeek: number; // 0 = Sun, 1 = Mon, ..., 6 = Sat
+        count: number; // solves count
+        level: -1 | 0 | 1 | 2 | 3 | 4; // -1: future, 0: 0 solves, 1-4: activity intensity
+      }[];
+    }[] = [];
+
+    let lastMonth = '';
+
+    for (let w = 0; w < 14; w++) {
+      const days = [];
+      const firstDayOfWeek = new Date(startDate.getTime() + w * 7 * 86400000);
+      const monthName = firstDayOfWeek.toLocaleString('en-US', { month: 'short' });
+      let monthLabel: string | undefined = undefined;
+
+      // Label month at start of graph or when month changes and there is room
+      if (w === 0 || (monthName !== lastMonth && w <= 12)) {
+        monthLabel = monthName;
+        lastMonth = monthName;
+      }
+
+      for (let d = 0; d < 7; d++) {
+        const dayIndex = w * 7 + d;
+        const currentDayDate = new Date(startDate.getTime() + dayIndex * 86400000);
+        const dateStr = currentDayDate.toISOString().split('T')[0];
+
+        let level: -1 | 0 | 1 | 2 | 3 | 4 = -1;
+        let count = 0;
+
+        if (dayIndex < 14) {
+          // Past active 14 days
+          if (dayIndex === 4) {
+            count = 0;
+            level = 0; // rest day
+          } else if (dayIndex === 1 || dayIndex === 7) {
+            count = 1;
+            level = 1;
+          } else if (dayIndex >= 10) {
+            count = 4;
+            level = 4; // recent high activity
+          } else if (dayIndex >= 8) {
+            count = 3;
+            level = 3;
+          } else {
+            count = 2;
+            level = 2;
+          }
+        } else {
+          // Future scheduled sprint days
+          level = -1;
+          count = 0;
+        }
+
+        days.push({
+          dateStr,
+          dayOfWeek: d,
+          count,
+          level
+        });
+      }
+
+      weeks.push({
+        weekIndex: w,
+        monthLabel,
+        days
+      });
     }
-    return -1; // future days
-  });
+
+    return weeks;
+  }, []);
 
   return (
     <div className="space-y-6">
@@ -458,33 +527,85 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
               </span>
             </div>
 
+            {/* GitHub-style Contribution Graph */}
             <div className="mt-4">
-              <div className="grid grid-flow-col grid-rows-7 gap-1.5 overflow-x-auto py-2">
-                {heatmapCells.map((val, idx) => {
-                  let bgClass = 'bg-[#18181c] border border-white/[0.04]';
-                  if (val === 0) bgClass = 'bg-[#24242c]';
-                  else if (val === 2) bgClass = 'bg-orange-500/50 border border-orange-500/40';
-                  else if (val >= 3) bgClass = 'bg-orange-500 border border-orange-400';
-                  else if (val === -1) bgClass = 'bg-white/[0.02] border border-white/[0.03]';
+              <div className="overflow-x-auto pb-1">
+                <div className="inline-block min-w-full">
+                  {/* Month header row */}
+                  <div className="flex pl-7 text-[10px] font-mono text-zinc-500 mb-1.5 h-4 select-none">
+                    {heatmapWeeks.map((week, idx) => (
+                      <div key={idx} className="w-3.5 shrink-0 text-left">
+                        {week.monthLabel ? (
+                          <span className="text-zinc-400 font-medium">{week.monthLabel}</span>
+                        ) : null}
+                      </div>
+                    ))}
+                  </div>
 
-                  return (
-                    <div
-                      key={idx}
-                      title={`Day ${idx + 1}`}
-                      className={`h-3 w-3 rounded-xs ${bgClass} transition-colors`}
-                    />
-                  );
-                })}
+                  {/* Main Grid: Days of week (Sun-Sat) on left, 14 week columns */}
+                  <div className="flex items-start">
+                    {/* Day labels (Sun, Mon, Tue, Wed, Thu, Fri, Sat) */}
+                    <div className="flex flex-col gap-1.5 pr-2 select-none">
+                      <span className="h-3 text-[9px] font-mono text-zinc-500 leading-3">Sun</span>
+                      <span className="h-3 text-[9px] font-mono text-zinc-600 leading-3">Mon</span>
+                      <span className="h-3 text-[9px] font-mono text-zinc-500 leading-3">Tue</span>
+                      <span className="h-3 text-[9px] font-mono text-zinc-600 leading-3">Wed</span>
+                      <span className="h-3 text-[9px] font-mono text-zinc-500 leading-3">Thu</span>
+                      <span className="h-3 text-[9px] font-mono text-zinc-600 leading-3">Fri</span>
+                      <span className="h-3 text-[9px] font-mono text-zinc-500 leading-3">Sat</span>
+                    </div>
+
+                    {/* Columns of 7 days */}
+                    <div className="flex gap-1.5">
+                      {heatmapWeeks.map((week) => (
+                        <div key={week.weekIndex} className="flex flex-col gap-1.5">
+                          {week.days.map((day) => {
+                            let cellColor = 'bg-white/[0.03] border border-white/[0.04]'; // future
+                            let tooltip = `${day.dateStr}: Upcoming Day`;
+
+                            if (day.level === 0) {
+                              cellColor = 'bg-[#18181c] border border-white/[0.06]';
+                              tooltip = `${day.dateStr}: Rest day (0 solves)`;
+                            } else if (day.level === 1) {
+                              cellColor = 'bg-orange-500/25 border border-orange-500/30';
+                              tooltip = `${day.dateStr}: ${day.count} solve`;
+                            } else if (day.level === 2) {
+                              cellColor = 'bg-orange-500/50 border border-orange-500/45';
+                              tooltip = `${day.dateStr}: ${day.count} solves`;
+                            } else if (day.level === 3) {
+                              cellColor = 'bg-orange-500/75 border border-orange-500/60';
+                              tooltip = `${day.dateStr}: ${day.count} solves`;
+                            } else if (day.level === 4) {
+                              cellColor = 'bg-orange-500 border border-orange-400 shadow-[0_0_6px_rgba(249,115,22,0.35)]';
+                              tooltip = `${day.dateStr}: ${day.count} solves (High intensity)`;
+                            }
+
+                            return (
+                              <div
+                                key={day.dateStr}
+                                title={tooltip}
+                                className={`h-3 w-3.5 rounded-[2px] transition-all hover:scale-125 hover:z-10 cursor-pointer ${cellColor}`}
+                              />
+                            );
+                          })}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-zinc-500">
-                <span>Nov (Bridge) ➔ Dec ➔ Jan ➔ Feb (OAs)</span>
+              {/* Footer legend */}
+              <div className="mt-3.5 flex items-center justify-between text-[11px] font-mono text-zinc-500 pt-3 border-t border-white/[0.06]">
+                <span className="text-zinc-400">90-Day Sprint Calendar</span>
                 <div className="flex items-center gap-1.5">
-                  <span>Less</span>
-                  <div className="h-2 w-2 rounded-xs bg-[#18181c]" />
-                  <div className="h-2 w-2 rounded-xs bg-orange-500/50" />
-                  <div className="h-2 w-2 rounded-xs bg-orange-500" />
-                  <span>More</span>
+                  <span className="text-[10px] text-zinc-500 mr-0.5">Less</span>
+                  <div className="h-2.5 w-2.5 rounded-[2px] bg-[#18181c] border border-white/[0.06]" title="0 solves" />
+                  <div className="h-2.5 w-2.5 rounded-[2px] bg-orange-500/25 border border-orange-500/30" title="1 solve" />
+                  <div className="h-2.5 w-2.5 rounded-[2px] bg-orange-500/50 border border-orange-500/45" title="2 solves" />
+                  <div className="h-2.5 w-2.5 rounded-[2px] bg-orange-500/75 border border-orange-500/60" title="3 solves" />
+                  <div className="h-2.5 w-2.5 rounded-[2px] bg-orange-500 border border-orange-400" title="4+ solves" />
+                  <span className="text-[10px] text-zinc-500 ml-0.5">More</span>
                 </div>
               </div>
             </div>
