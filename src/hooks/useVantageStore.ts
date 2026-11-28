@@ -4,11 +4,11 @@ import type { Problem, DailyTask, Deadline, RevisionItem, UserStats, KaggleTier 
 import { INITIAL_PROBLEMS, INITIAL_TASKS, INITIAL_DEADLINES } from '../data/initialData';
 
 const STORAGE_KEYS = {
-  PROBLEMS: 'vantage_problems_v6',
-  TASKS: 'vantage_tasks_v1',
+  PROBLEMS: 'vantage_problems_v7',
+  TASKS: 'vantage_tasks_v2',
   DEADLINES: 'vantage_deadlines_v1',
-  REVISIONS: 'vantage_revisions_v6',
-  STATS: 'vantage_stats_v1'
+  REVISIONS: 'vantage_revisions_v7',
+  STATS: 'vantage_stats_v2'
 };
 
 export function getTierFromXP(xp: number): KaggleTier {
@@ -111,16 +111,16 @@ export function useVantageStore() {
     const saved = localStorage.getItem(STORAGE_KEYS.STATS);
     if (saved) return JSON.parse(saved);
 
-    // Initial calculation based on initial solved problems
+    // Initial calculation based on initial solved problems (starts clean at 0)
     const initialXP = INITIAL_PROBLEMS.filter(p => p.status === 'solved').reduce((acc, p) => {
       const xpVal = p.difficulty === 'Easy' ? 15 : p.difficulty === 'Medium' ? 35 : 75;
       return acc + xpVal;
-    }, 450); // plus base foundation bonus
+    }, 0);
 
     return {
       xp: initialXP,
       tier: getTierFromXP(initialXP),
-      streak: 14,
+      streak: 0,
       lastActiveDate: new Date().toISOString().split('T')[0],
       resilienceShields: 1,
       phase: 'bridge',
@@ -284,10 +284,9 @@ export function useVantageStore() {
   const totalMed = problems.filter(p => p.difficulty === 'Medium').length;
   const totalHard = problems.filter(p => p.difficulty === 'Hard').length;
 
-  // Pace Math (Day 8 of 90-day plan)
-  const currentDayNumber = 8;
-  const expectedSolvesToday = currentDayNumber <= 14 ? currentDayNumber * 2 : 28 + (currentDayNumber - 14) * 3.2;
-  const paceDelta = Math.round(solvedProblems.length - expectedSolvesToday);
+  // Pace Math (starts clean at baseline 0)
+  const currentDayNumber = 1;
+  const paceDelta = solvedProblems.length;
 
   return {
     problems,

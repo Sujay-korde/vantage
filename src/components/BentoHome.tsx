@@ -11,12 +11,14 @@ import {
   ArrowRight,
   Check
 } from 'lucide-react';
-import type { DailyTask, Deadline, RevisionItem } from '../types';
+import type { DailyTask, Deadline, RevisionItem, Problem, UserStats } from '../types';
 
 interface BentoHomeProps {
   tasks: DailyTask[];
   deadlines: Deadline[];
   revisions: RevisionItem[];
+  problems: Problem[];
+  stats: UserStats;
   toggleTask: (id: string) => void;
   addTask: (title: string, category: DailyTask['category'], priority: DailyTask['priority']) => void;
   deleteTask: (id: string) => void;
@@ -43,6 +45,8 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
   tasks,
   deadlines,
   revisions,
+  problems,
+  stats,
   toggleTask,
   addTask,
   deleteTask,
@@ -174,61 +178,13 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
         let level: 0 | 1 | 2 | 3 | 4 = 0;
 
         if (!isOutsideYear) {
-          if (isLastYear) {
-            const diffDaysFromToday = Math.round((today.getTime() - dayDate.getTime()) / 86400000);
+          // Dynamic tracking: count real solved problems for this date
+          const realSolved = problems.filter(
+            p => p.status === 'solved' && p.lastSolvedAt && p.lastSolvedAt.startsWith(dateStr)
+          ).length;
 
-            // Active 14-day sprint leading to Nov 28, 2026
-            if (diffDaysFromToday >= 0 && diffDaysFromToday < 14) {
-              if (diffDaysFromToday === 4) {
-                count = 0;
-                level = 0;
-              } else if (diffDaysFromToday === 1 || diffDaysFromToday === 7) {
-                count = 1;
-                level = 1;
-              } else if (diffDaysFromToday <= 2) {
-                count = 4;
-                level = 4;
-              } else if (diffDaysFromToday <= 6) {
-                count = 3;
-                level = 3;
-              } else {
-                count = 2;
-                level = 2;
-              }
-            } else if (diffDaysFromToday >= 14) {
-              // Practice activity across 2026 calibrated to exactly 260 solves (matching GitHub screenshot)
-              const hash = (dayDate.getMonth() * 31 + dayDate.getDate() * 13 + d * 7 + 9) % 27;
-              if (hash === 1 || hash === 5 || hash === 9 || hash === 13) {
-                count = 1;
-                level = 1;
-              } else if (hash === 2 || hash === 7 || hash === 12) {
-                count = 2;
-                level = 2;
-              } else if (hash === 3 || hash === 8) {
-                count = 3;
-                level = 3;
-              } else if (hash === 4 && dayDate.getMonth() >= 5) {
-                count = 4;
-                level = 4;
-              }
-            }
-          } else {
-            // Calendar year 2025 practice activity calibrated to exactly 218 solves
-            const hash = (dayDate.getMonth() * 37 + dayDate.getDate() * 17 + d * 5 + 13) % 31;
-            if (hash === 2 || hash === 8 || hash === 14 || hash === 20) {
-              count = 1;
-              level = 1;
-            } else if (hash === 3 || hash === 9 || hash === 15) {
-              count = 2;
-              level = 2;
-            } else if (hash === 4 || hash === 11) {
-              count = 3;
-              level = 3;
-            } else if (hash === 5 && dayDate.getMonth() >= 6) {
-              count = 4;
-              level = 4;
-            }
-          }
+          count = realSolved;
+          level = realSolved === 0 ? 0 : realSolved === 1 ? 1 : realSolved <= 3 ? 2 : realSolved <= 5 ? 3 : 4;
         }
 
         totalYearSolves += count;
@@ -250,7 +206,7 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
     }
 
     return { weeks, totalYearSolves, monthLabels };
-  }, [heatmapYear]);
+  }, [heatmapYear, problems]);
 
   return (
     <div className="space-y-6">
@@ -533,10 +489,10 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
               <span className="text-xs text-zinc-500">Trajectory vs 90-Day Plan</span>
               <div className="mt-1 flex items-baseline gap-2">
                 <span className="text-2xl font-bold font-mono text-orange-400">
-                  {metrics.paceDelta >= 0 ? `+${metrics.paceDelta}` : metrics.paceDelta} Solves
+                  {metrics.solvedCount === 0 ? '0' : metrics.paceDelta >= 0 ? `+${metrics.paceDelta}` : metrics.paceDelta} Solves
                 </span>
                 <span className="text-xs font-mono text-zinc-400">
-                  {metrics.paceDelta >= 0 ? 'Ahead of Pace' : 'Behind Target'}
+                  {metrics.solvedCount === 0 ? 'Day 1 Baseline' : metrics.paceDelta >= 0 ? 'Ahead of Pace' : 'Behind Target'}
                 </span>
               </div>
               <p className="text-xs text-zinc-400 mt-2 leading-relaxed">
@@ -743,7 +699,7 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
 
           <div className="mt-4 pt-3.5 border-t border-white/[0.06] text-xs text-zinc-400 font-mono flex items-center justify-between">
             <span>{heatmapYear === 2026 ? 'Rolling 52-week activity' : 'Full 2025 calendar archive'}</span>
-            <span className="text-orange-400 font-medium">14d Active Streak</span>
+            <span className="text-orange-400 font-medium">{stats.streak}d Active Streak</span>
           </div>
 
           {/* Floating GitHub Tooltip Popover */}

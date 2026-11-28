@@ -81,7 +81,7 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "url": "https://leetcode.com/problems/4sum-ii/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/4Sum%20II",
     "isOverallTop50": true,
-    "status": "solved",
+    "status": "todo",
     "notes": "",
     "tags": [
       "mazhar",
@@ -100,7 +100,7 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "url": "https://leetcode.com/problems/4sum/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/4Sum(kSum).cpp",
     "isOverallTop50": true,
-    "status": "solved",
+    "status": "todo",
     "notes": "",
     "tags": [
       "mazhar",
@@ -188,7 +188,7 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "url": "https://leetcode.com/problems/beautifularrangementii/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Beautiful_Arrangement_II.cpp",
     "isOverallTop50": false,
-    "status": "solved",
+    "status": "todo",
     "notes": "",
     "tags": [
       "mazhar"
@@ -205,7 +205,7 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "url": "https://leetcode.com/problems/best-sightseeing-pair/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Best%20Sightseeing%20Pair.cpp",
     "isOverallTop50": false,
-    "status": "solved",
+    "status": "todo",
     "notes": "",
     "tags": [
       "mazhar"
@@ -222,7 +222,7 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "url": "https://leetcode.com/problems/can-place-flowers/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Can%20Place%20Flowers.cpp",
     "isOverallTop50": false,
-    "status": "solved",
+    "status": "todo",
     "notes": "",
     "tags": [
       "mazhar"
@@ -256,7 +256,7 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "url": "https://leetcode.com/problems/count-number-of-maximum-bitwise-or-subsets/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Count%20Number%20of%20Maximum%20Bitwise-OR%20Subsets.cpp",
     "isOverallTop50": true,
-    "status": "solved",
+    "status": "todo",
     "notes": "",
     "tags": [
       "mazhar",
@@ -343,7 +343,7 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "url": "https://leetcode.com/problems/element-appearing-more-than-25-in-sorted-array/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Element%20Appearing%20More%20Than%2025%25%20In%20Sorted%20Array.cpp",
     "isOverallTop50": false,
-    "status": "solved",
+    "status": "todo",
     "notes": "",
     "tags": [
       "mazhar"
@@ -502,7 +502,7 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "url": "https://leetcode.com/problems/find-the-duplicate-number/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Find%20the%20Duplicate%20Number.cpp",
     "isOverallTop50": false,
-    "status": "solved",
+    "status": "todo",
     "notes": "",
     "tags": [
       "mazhar"
@@ -638,7 +638,7 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "url": "https://leetcode.com/problems/group-the-people-given-the-group-size-they-belong-to/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Group%20the%20People%20Given%20the%20Group%20Size%20They%20Belong%20To.cpp",
     "isOverallTop50": false,
-    "status": "solved",
+    "status": "todo",
     "notes": "",
     "tags": [
       "mazhar"
@@ -786,7 +786,7 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "url": "https://leetcode.com/problems/longest-subarray-with-maximum-bitwise-and/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Longest%20Subarray%20With%20Maximum%20Bitwise%20AND.cpp",
     "isOverallTop50": false,
-    "status": "solved",
+    "status": "todo",
     "notes": "",
     "tags": [
       "mazhar"
@@ -803,7 +803,7 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "url": "https://leetcode.com/problems/longest-subarray-with-sum-divisible-by-k/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Longest%20subarray%20with%20sum%20divisible%20by%20K.cpp",
     "isOverallTop50": true,
-    "status": "solved",
+    "status": "todo",
     "notes": "",
     "tags": [
       "mazhar",
@@ -3747,7 +3747,7 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "url": "https://leetcode.com/problems/climbing-stairs/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Climbing%20Stairs.cpp",
     "isOverallTop50": true,
-    "status": "solved",
+    "status": "todo",
     "notes": "",
     "tags": [
       "mazhar",
@@ -3768,7 +3768,7 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "url": "https://leetcode.com/problems/house-robber/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/House%20Robber.cpp",
     "isOverallTop50": true,
-    "status": "solved",
+    "status": "todo",
     "notes": "",
     "tags": [
       "mazhar",
@@ -4014,7 +4014,7 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "url": "https://leetcode.com/problems/minimum-path-sum/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Minimum%20Path%20Sum.cpp",
     "isOverallTop50": false,
-    "status": "solved",
+    "status": "todo",
     "notes": "",
     "tags": [
       "mazhar",
@@ -4327,7 +4327,7 @@ export const INITIAL_TASKS: DailyTask[] = [
     id: 't-1',
     title: 'DAA Lab Exam: Master Theorem & Recurrence Trees review',
     category: 'academic_bridge',
-    completed: true,
+    completed: false,
     priority: 'high',
     createdAt: '2026-11-28'
   },
@@ -4335,7 +4335,7 @@ export const INITIAL_TASKS: DailyTask[] = [
     id: 't-2',
     title: 'LeetCode 704: Binary Search in C++ STL',
     category: 'dsa_quota',
-    completed: true,
+    completed: false,
     priority: 'high',
     createdAt: '2026-11-28'
   },

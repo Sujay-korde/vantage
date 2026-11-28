@@ -45,6 +45,8 @@ export function App() {
             tasks={tasks}
             deadlines={deadlines}
             revisions={revisions}
+            problems={problems}
+            stats={stats}
             toggleTask={toggleTask}
             addTask={addTask}
             deleteTask={deleteTask}
