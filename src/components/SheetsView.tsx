@@ -9,7 +9,10 @@ import {
   CheckCircle2, 
   RotateCcw,
   Code2,
-  Folder
+  Folder,
+  RotateCw,
+  ChevronsUpDown,
+  X
 } from 'lucide-react';
 import type { Problem, Difficulty, ProblemStatus } from '../types';
 import { STEP_CATEGORIES } from '../data/initialData';
@@ -39,8 +42,48 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
   const [editingProblem, setEditingProblem] = useState<Problem | null>(null);
   const [noteContent, setNoteContent] = useState('');
 
+  const isFiltering = searchQuery.trim() !== '' || selectedDifficulty !== 'All' || selectedStatus !== 'All' || selectedResource !== 'all';
+
+  const resourceCounts = useMemo(() => {
+    return {
+      all: problems.length,
+      top50: problems.filter(p => p.isOverallTop50 || p.tags?.includes('top50')).length,
+      mazhar: problems.filter(p => p.source === 'Mazhar_Repo' || !!p.mazharPath || p.tags?.includes('mazhar')).length,
+      amazon: problems.filter(p => p.source === 'Amazon_Top50' || p.tags?.includes('amazon')).length,
+      striver: problems.filter(p => p.source === 'Striver_A2Z' || p.tags?.includes('striver')).length,
+      lc150: problems.filter(p => p.source === 'LeetCode_150' || p.tags?.includes('lc150')).length,
+    };
+  }, [problems]);
+
   const toggleStep = (stepId: string) => {
-    setExpandedSteps(prev => ({ ...prev, [stepId]: !prev[stepId] }));
+    setExpandedSteps(prev => {
+      const current = prev[stepId] !== undefined ? prev[stepId] : (isFiltering);
+      return { ...prev, [stepId]: !current };
+    });
+  };
+
+  const handleExpandAll = () => {
+    const allOpen: Record<string, boolean> = {};
+    STEP_CATEGORIES.forEach(cat => {
+      allOpen[cat.id] = true;
+    });
+    setExpandedSteps(allOpen);
+  };
+
+  const handleCollapseAll = () => {
+    const allClosed: Record<string, boolean> = {};
+    STEP_CATEGORIES.forEach(cat => {
+      allClosed[cat.id] = false;
+    });
+    setExpandedSteps(allClosed);
+  };
+
+  const handleResetFilters = () => {
+    setSearchQuery('');
+    setSelectedDifficulty('All');
+    setSelectedStatus('All');
+    setSelectedResource('all');
+    setExpandedSteps({});
   };
 
   const handleOpenNotes = (problem: Problem) => {
@@ -57,18 +100,31 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
 
   // Filter problems
   const filteredProblems = useMemo(() => {
+    const q = searchQuery.toLowerCase().trim();
+
     return problems.filter(p => {
-      const matchesSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                            p.subtopic.toLowerCase().includes(searchQuery.toLowerCase());
+      // 1. Search Query
+      const matchesSearch = !q || p.title.toLowerCase().includes(q) || p.subtopic.toLowerCase().includes(q);
+
+      // 2. Difficulty
       const matchesDiff = selectedDifficulty === 'All' || p.difficulty === selectedDifficulty;
+
+      // 3. Status
       const matchesStatus = selectedStatus === 'All' || p.status === selectedStatus;
       
+      // 4. Resource Sheet
       let matchesResource = true;
-      if (selectedResource === 'top50') matchesResource = !!p.isOverallTop50;
-      else if (selectedResource === 'mazhar') matchesResource = p.source === 'Mazhar_Repo' || !!p.mazharPath;
-      else if (selectedResource === 'amazon') matchesResource = p.source === 'Amazon_Top50';
-      else if (selectedResource === 'striver') matchesResource = p.source === 'Striver_A2Z';
-      else if (selectedResource === 'lc150') matchesResource = p.source === 'LeetCode_150';
+      if (selectedResource === 'top50') {
+        matchesResource = !!p.isOverallTop50 || (p.tags?.includes('top50') ?? false);
+      } else if (selectedResource === 'mazhar') {
+        matchesResource = p.source === 'Mazhar_Repo' || !!p.mazharPath || (p.tags?.includes('mazhar') ?? false);
+      } else if (selectedResource === 'amazon') {
+        matchesResource = p.source === 'Amazon_Top50' || (p.tags?.includes('amazon') ?? false);
+      } else if (selectedResource === 'striver') {
+        matchesResource = p.source === 'Striver_A2Z' || (p.tags?.includes('striver') ?? false);
+      } else if (selectedResource === 'lc150') {
+        matchesResource = p.source === 'LeetCode_150' || (p.tags?.includes('lc150') ?? false);
+      }
 
       return matchesSearch && matchesDiff && matchesStatus && matchesResource;
     });
@@ -88,8 +144,12 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
         solvedInStep,
         isComplete: totalInStep > 0 && solvedInStep === totalInStep
       };
-    }).filter(group => group.problems.length > 0 || searchQuery === '');
-  }, [filteredProblems, problems, searchQuery]);
+    }).filter(group => {
+      // When filtering, hide empty categories so user only sees matching categories!
+      if (isFiltering) return group.problems.length > 0;
+      return true;
+    });
+  }, [filteredProblems, problems, isFiltering]);
 
   const solvedCount = problems.filter(p => p.status === 'solved').length;
 
@@ -104,7 +164,7 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
                 Curriculum & Interview Archives
               </span>
               <span className="text-xs font-mono text-zinc-500">
-                Top 50 / Topic • Direct LeetCode + GitHub Ans
+                235 Problems • Direct LeetCode + GitHub Ans
               </span>
             </div>
             <h2 className="text-lg font-bold font-mono tracking-tight text-zinc-100 mt-2">
@@ -138,26 +198,31 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
         </div>
 
         {/* Resource Selector Tabs */}
-        <div className="mt-4 pt-4 border-t border-zinc-800/80 flex flex-wrap items-center gap-2">
+        <div className="mt-5 pt-4 border-t border-zinc-800/80 flex flex-wrap items-center gap-2">
           <span className="text-xs font-mono text-zinc-500 mr-1">Resource:</span>
           {[
-            { id: 'all', label: 'All Combined' },
-            { id: 'top50', label: '⭐ Overall Top 50' },
-            { id: 'mazhar', label: 'Mazhar Archive' },
-            { id: 'amazon', label: 'Amazon Top 150' },
-            { id: 'striver', label: 'Striver A-Z' },
-            { id: 'lc150', label: 'LeetCode 150' }
+            { id: 'all', label: 'All Combined', count: resourceCounts.all },
+            { id: 'top50', label: '⭐ Overall Top 50', count: resourceCounts.top50 },
+            { id: 'mazhar', label: 'Mazhar Archive', count: resourceCounts.mazhar },
+            { id: 'amazon', label: 'Amazon Top 150', count: resourceCounts.amazon },
+            { id: 'striver', label: 'Striver A-Z', count: resourceCounts.striver },
+            { id: 'lc150', label: 'LeetCode 150', count: resourceCounts.lc150 }
           ].map(res => (
             <button
               key={res.id}
               onClick={() => setSelectedResource(res.id as ResourceFilter)}
-              className={`px-3 py-1.5 rounded-md text-xs font-mono font-medium transition-all ${
+              className={`px-3 py-1.5 rounded-md text-xs font-mono font-medium transition-all flex items-center gap-1.5 ${
                 selectedResource === res.id
-                  ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-800/60 shadow-xs'
+                  ? 'bg-emerald-950/70 text-emerald-300 border border-emerald-700/80 shadow-xs'
                   : 'bg-zinc-900/60 text-zinc-400 border border-zinc-800 hover:border-zinc-700 hover:text-zinc-200'
               }`}
             >
-              {res.label}
+              <span>{res.label}</span>
+              <span className={`px-1.5 py-0.2 rounded text-[10px] ${
+                selectedResource === res.id ? 'bg-emerald-900/70 text-emerald-200' : 'bg-zinc-800/90 text-zinc-500'
+              }`}>
+                {res.count}
+              </span>
             </button>
           ))}
         </div>
@@ -171,9 +236,17 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
               type="text"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              placeholder="Search problem title, subtopic, or pattern..."
+              placeholder="Search problem title, pattern, or keyword..."
               className="w-full rounded-md border border-zinc-800 bg-zinc-900/80 pl-9 pr-3 py-1.5 text-xs text-zinc-200 placeholder-zinc-500 focus:border-zinc-700 focus:outline-hidden"
             />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery('')}
+                className="absolute right-2.5 top-2.5 text-zinc-500 hover:text-zinc-300"
+              >
+                <X className="h-3 w-3" />
+              </button>
+            )}
           </div>
 
           {/* Difficulty & Status Filter Badges */}
@@ -186,7 +259,7 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
                   onClick={() => setSelectedDifficulty(diff)}
                   className={`flex items-center gap-1.5 px-2.5 py-1 rounded text-[11px] transition-colors ${
                     selectedDifficulty === diff 
-                      ? 'bg-zinc-800 text-zinc-100 font-semibold' 
+                      ? 'bg-zinc-800 text-zinc-100 font-semibold shadow-xs' 
                       : 'text-zinc-400 hover:text-zinc-200'
                   }`}
                 >
@@ -206,7 +279,7 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
                   onClick={() => setSelectedStatus(st)}
                   className={`px-2.5 py-1 rounded text-[11px] capitalize transition-colors ${
                     selectedStatus === st 
-                      ? 'bg-zinc-800 text-zinc-100 font-semibold' 
+                      ? 'bg-zinc-800 text-zinc-100 font-semibold shadow-xs' 
                       : 'text-zinc-400 hover:text-zinc-200'
                   }`}
                 >
@@ -214,6 +287,41 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
                 </button>
               ))}
             </div>
+
+            {/* Reset Filters Button */}
+            {isFiltering && (
+              <button
+                onClick={handleResetFilters}
+                className="flex items-center gap-1 rounded-md border border-rose-900/50 bg-rose-950/30 px-2 py-1 text-[11px] font-mono text-rose-300 hover:bg-rose-900/40 transition-colors"
+                title="Reset all active filters"
+              >
+                <RotateCw className="h-3 w-3" />
+                <span>Reset</span>
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Global Expand / Collapse Control */}
+        <div className="mt-3 flex items-center justify-between text-xs font-mono text-zinc-500 pt-2 border-t border-zinc-800/40">
+          <div>
+            <span>Showing <strong className="text-zinc-200">{filteredProblems.length}</strong> of {problems.length} problems across <strong className="text-zinc-200">{stepGroups.length}</strong> categories</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={handleExpandAll}
+              className="hover:text-emerald-400 transition-colors flex items-center gap-1"
+            >
+              <ChevronsUpDown className="h-3 w-3" />
+              <span>Expand All</span>
+            </button>
+            <span>•</span>
+            <button
+              onClick={handleCollapseAll}
+              className="hover:text-zinc-300 transition-colors"
+            >
+              Collapse All
+            </button>
           </div>
         </div>
       </div>
@@ -221,7 +329,9 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
       {/* Step by Step Accordions */}
       <div className="space-y-4">
         {stepGroups.map(group => {
-          const isExpanded = !!expandedSteps[group.id];
+          const isExpanded = expandedSteps[group.id] !== undefined 
+            ? expandedSteps[group.id] 
+            : (isFiltering && group.problems.length > 0);
 
           return (
             <div
@@ -268,7 +378,11 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
 
                 <div className="flex items-center gap-3">
                   <span className="text-xs font-mono text-zinc-400">
-                    {group.solvedInStep} / {group.totalInStep} Solved
+                    {isFiltering ? (
+                      <span className="text-emerald-400 font-semibold">{group.problems.length} matching</span>
+                    ) : (
+                      <span>{group.solvedInStep} / {group.totalInStep} Solved</span>
+                    )}
                   </span>
                   <div className="hidden sm:block h-1.5 w-20 bg-zinc-800 rounded-full overflow-hidden">
                     <div
@@ -330,11 +444,36 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
                                 </span>
                                 <ExternalLink className="h-3 w-3 shrink-0 text-zinc-500 opacity-60 hover:opacity-100" />
                               </a>
+                              {problem.isOverallTop50 && (
+                                <span className="rounded bg-amber-950/40 border border-amber-800/40 px-1.5 py-0.2 text-[9px] font-mono text-amber-300">
+                                  Top 50
+                                </span>
+                              )}
                             </div>
-                            <div className="flex items-center gap-2 mt-0.5 text-[10px] font-mono text-zinc-500">
+                            <div className="flex items-center gap-2 mt-1 text-[10px] font-mono text-zinc-500 flex-wrap">
                               <span>{problem.subtopic}</span>
-                              <span>•</span>
-                              <span className="text-zinc-400">{problem.source.replace('_', ' ')}</span>
+                              {problem.tags && problem.tags.length > 0 && (
+                                <>
+                                  <span>•</span>
+                                  <div className="flex items-center gap-1.5 flex-wrap">
+                                    {problem.tags.includes('amazon') && (
+                                      <span className="rounded bg-orange-950/40 border border-orange-800/40 px-1.5 py-0.2 text-[9px] font-mono text-orange-300">
+                                        Amazon 150
+                                      </span>
+                                    )}
+                                    {problem.tags.includes('striver') && (
+                                      <span className="rounded bg-sky-950/40 border border-sky-800/40 px-1.5 py-0.2 text-[9px] font-mono text-sky-300">
+                                        Striver
+                                      </span>
+                                    )}
+                                    {problem.tags.includes('lc150') && (
+                                      <span className="rounded bg-indigo-950/40 border border-indigo-800/40 px-1.5 py-0.2 text-[9px] font-mono text-indigo-300">
+                                        LC 150
+                                      </span>
+                                    )}
+                                  </div>
+                                </>
+                              )}
                             </div>
                           </div>
                         </div>
@@ -393,6 +532,20 @@ export const SheetsView: React.FC<SheetsViewProps> = ({
             </div>
           );
         })}
+
+        {/* Empty state when no problems match filters */}
+        {stepGroups.length === 0 && (
+          <div className="rounded-xl border border-dashed border-zinc-800 p-12 text-center bg-[#121215]">
+            <p className="text-sm font-mono text-zinc-400">No problems match your selected filters.</p>
+            <p className="text-xs text-zinc-500 mt-1">Try clearing the search query, difficulty, or resource tab.</p>
+            <button
+              onClick={handleResetFilters}
+              className="mt-4 rounded-md border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-mono text-zinc-200 hover:bg-zinc-700 transition-colors"
+            >
+              Clear All Filters
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Notes Modal */}

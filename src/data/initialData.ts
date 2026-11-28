@@ -82,7 +82,12 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/4Sum%20II",
     "isOverallTop50": true,
     "status": "solved",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "top50"
+    ]
   },
   {
     "id": "prob-2",
@@ -96,7 +101,12 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/4Sum(kSum).cpp",
     "isOverallTop50": true,
     "status": "solved",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "top50"
+    ]
   },
   {
     "id": "prob-3",
@@ -110,7 +120,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Adjacent%20Increasing%20Subarrays%20Detection%20II.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-4",
@@ -124,7 +137,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Arithmetic%20Subarrays.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-5",
@@ -138,7 +154,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Array%20Nesting.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-6",
@@ -152,7 +171,11 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Array%20Pair%20Sum%20Divisibility%20Problem.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "top50"
+    ]
   },
   {
     "id": "prob-7",
@@ -166,7 +189,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Beautiful_Arrangement_II.cpp",
     "isOverallTop50": false,
     "status": "solved",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-8",
@@ -180,7 +206,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Best%20Sightseeing%20Pair.cpp",
     "isOverallTop50": false,
     "status": "solved",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-9",
@@ -194,7 +223,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Can%20Place%20Flowers.cpp",
     "isOverallTop50": false,
     "status": "solved",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-10",
@@ -208,7 +240,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Contains%20Duplicate%20II.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-11",
@@ -220,9 +255,14 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "source": "Mazhar_Repo",
     "url": "https://leetcode.com/problems/count-number-of-maximum-bitwise-or-subsets/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Count%20Number%20of%20Maximum%20Bitwise-OR%20Subsets.cpp",
-    "isOverallTop50": false,
+    "isOverallTop50": true,
     "status": "solved",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "striver",
+      "top50"
+    ]
   },
   {
     "id": "prob-12",
@@ -236,7 +276,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Count%20Number%20of%20Teams.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-13",
@@ -250,7 +293,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Count%20of%20Smaller%20Numbers%20After%20Self.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-14",
@@ -264,7 +310,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Divide%20Players%20Into%20Teams%20of%20Equal%20Skill.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-15",
@@ -278,7 +327,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Earliest%20Finish%20Time%20for%20Land%20and%20Water%20Rides%20I%20and%20II.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-16",
@@ -292,7 +344,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Element%20Appearing%20More%20Than%2025%25%20In%20Sorted%20Array.cpp",
     "isOverallTop50": false,
     "status": "solved",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-17",
@@ -306,7 +361,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Factorials%20of%20large%20numbers.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-18",
@@ -318,9 +376,16 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "source": "Mazhar_Repo",
     "url": "https://leetcode.com/problems/fair-candy-swap/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Fair%20Candy%20Swap.cpp",
-    "isOverallTop50": false,
+    "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-19",
@@ -334,7 +399,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Find%20All%20Duplicates%20in%20an%20Array.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-20",
@@ -348,7 +416,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Find%20All%20Groups%20of%20Farmland.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-21",
@@ -362,7 +433,11 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Find%20N%20Unique%20Integers%20Sum%20up%20to%20Zero",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "top50"
+    ]
   },
   {
     "id": "prob-22",
@@ -376,7 +451,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Find%20Original%20Array%20From%20Doubled%20Array.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-23",
@@ -390,7 +468,11 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Find%20Triangular%20Sum%20of%20an%20Array.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "top50"
+    ]
   },
   {
     "id": "prob-24",
@@ -404,7 +486,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Find%20if%20Array%20Can%20Be%20Sorted.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-25",
@@ -418,7 +503,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Find%20the%20Duplicate%20Number.cpp",
     "isOverallTop50": false,
     "status": "solved",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-26",
@@ -432,7 +520,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Find%20the%20Maximum%20Length%20of%20Valid%20Subsequence%20I.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-27",
@@ -446,7 +537,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Find%20the%20Number%20of%20Ways%20to%20Place%20People%20I.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-28",
@@ -460,7 +554,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Find%20the%20Number%20of%20Ways%20to%20Place%20People%20II.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-29",
@@ -474,7 +571,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Find%20the%20Prefix%20Common%20Array%20of%20Two%20Arrays.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-30",
@@ -488,7 +588,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Find%20the%20Student%20that%20Will%20Replace%20the%20Chalk.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-31",
@@ -502,7 +605,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/First%20Missing%20Positive.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-32",
@@ -516,7 +622,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Group%20Anagrams.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-33",
@@ -530,7 +639,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Group%20the%20People%20Given%20the%20Group%20Size%20They%20Belong%20To.cpp",
     "isOverallTop50": false,
     "status": "solved",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-34",
@@ -544,7 +656,14 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Jump%20Game%20III.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-35",
@@ -558,7 +677,14 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Jump%20Game%20IV.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-36",
@@ -572,7 +698,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/K%20closest%20elements",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-37",
@@ -586,7 +715,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Kids%20With%20the%20Greatest%20Number%20of%20Candies.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-38",
@@ -600,7 +732,14 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Largest%20Number.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-39",
@@ -614,7 +753,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Largest%20Perimeter%20Triangle.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-40",
@@ -628,7 +770,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Longest%20Square%20Streak%20in%20an%20Array.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-41",
@@ -642,7 +787,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Longest%20Subarray%20With%20Maximum%20Bitwise%20AND.cpp",
     "isOverallTop50": false,
     "status": "solved",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-42",
@@ -656,7 +804,11 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Longest%20subarray%20with%20sum%20divisible%20by%20K.cpp",
     "isOverallTop50": true,
     "status": "solved",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "top50"
+    ]
   },
   {
     "id": "prob-43",
@@ -670,7 +822,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Majority%20Element%20(Moore's%20Voting).cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-44",
@@ -684,7 +839,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Majority%20Element%20II.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-45",
@@ -698,7 +856,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Make%20Lexicographically%20Smallest%20Array%20by%20Swapping%20Elements.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-46",
@@ -712,7 +873,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Max%20Chunks%20To%20Make%20Sorted%20II.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-47",
@@ -726,7 +890,11 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Max%20Chunks%20To%20Make%20Sorted.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "top50"
+    ]
   },
   {
     "id": "prob-48",
@@ -740,7 +908,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Max%20Consecutive%20Ones%20II.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-49",
@@ -754,7 +925,11 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Max%20Sum%20of%20a%20Pair%20With%20Equal%20Sum%20of%20Digits.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "top50"
+    ]
   },
   {
     "id": "prob-50",
@@ -768,7 +943,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Maximize%20Area%20of%20Square%20Hole%20in%20Grid.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-51",
@@ -782,7 +960,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Apply%20Operations%20to%20Maximize%20Frequency%20Score.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-52",
@@ -796,7 +977,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Avoid%20Flood%20in%20The%20City.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-53",
@@ -810,7 +994,14 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Binary%20Search.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-54",
@@ -824,7 +1015,13 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Capacity%20To%20Ship%20Packages%20Within%20D%20Days.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "top50"
+    ]
   },
   {
     "id": "prob-55",
@@ -838,7 +1035,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Count%20the%20Number%20of%20Fair%20Pairs.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-56",
@@ -852,7 +1052,13 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Find%20First%20and%20Last%20Position%20of%20Element%20in%20Sorted%20Array.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "striver",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-57",
@@ -866,7 +1072,11 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Find%20K%20Closest%20Elements.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "top50"
+    ]
   },
   {
     "id": "prob-58",
@@ -880,7 +1090,11 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Find%20K-th%20Smallest%20Pair%20Distance.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "top50"
+    ]
   },
   {
     "id": "prob-59",
@@ -892,9 +1106,16 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "source": "Mazhar_Repo",
     "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Find%20Minimum%20in%20Rotated%20Sorted%20Array%20II.cpp",
-    "isOverallTop50": false,
+    "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-60",
@@ -908,7 +1129,14 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Find%20Minimum%20in%20Rotated%20Sorted%20Array.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-61",
@@ -922,7 +1150,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Find%20Smallest%20Letter%20Greater%20Than%20Target.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-62",
@@ -936,7 +1167,12 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Find%20in%20Mountain%20Array.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "top50"
+    ]
   },
   {
     "id": "prob-63",
@@ -948,9 +1184,14 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "source": "Mazhar_Repo",
     "url": "https://leetcode.com/problems/find-the-rotation-count-in-rotated-sorted-array/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Find%20the%20Rotation%20Count%20in%20Rotated%20Sorted%20array.cpp",
-    "isOverallTop50": false,
+    "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "top50"
+    ]
   },
   {
     "id": "prob-64",
@@ -964,7 +1205,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Find%20the%20Safest%20Path%20in%20a%20Grid.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-65",
@@ -978,7 +1222,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Find%20the%20Smallest%20Divisor%20Given%20a%20Threshold",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-66",
@@ -992,7 +1239,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Guess%20Number%20Higher%20or%20Lower.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-67",
@@ -1004,9 +1254,16 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "source": "Mazhar_Repo",
     "url": "https://leetcode.com/problems/house-robber-iv/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/House%20Robber%20IV.cpp",
-    "isOverallTop50": false,
+    "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-68",
@@ -1020,7 +1277,13 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Koko%20Eating%20Bananas.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "top50"
+    ]
   },
   {
     "id": "prob-69",
@@ -1034,7 +1297,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Kth%20Missing%20Positive%20Number.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-70",
@@ -1046,9 +1312,14 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "source": "Mazhar_Repo",
     "url": "https://leetcode.com/problems/kth-smallest-product-of-two-sorted-arrays/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Kth%20Smallest%20Product%20of%20Two%20Sorted%20Arrays.cpp",
-    "isOverallTop50": false,
+    "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "top50"
+    ]
   },
   {
     "id": "prob-71",
@@ -1062,7 +1333,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Last%20Day%20Where%20You%20Can%20Still%20Cross.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-72",
@@ -1076,7 +1350,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Magnetic%20Force%20Between%20Two%20Balls.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-73",
@@ -1090,7 +1367,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Maximize%20the%20Distance%20Between%20Points%20on%20a%20Square.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-74",
@@ -1104,7 +1384,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Maximize%20the%20Minimum%20Game%20Score.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-75",
@@ -1118,7 +1401,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Maximize%20the%20Minimum%20Powered%20City.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-76",
@@ -1132,7 +1418,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Maximum%20Candies%20Allocated%20to%20K%20Children.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-77",
@@ -1146,7 +1435,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Maximum%20Fruits%20Harvested%20After%20at%20Most%20K%20Steps.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-78",
@@ -1160,7 +1452,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Maximum%20Number%20of%20Tasks%20You%20Can%20Assign.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-79",
@@ -1174,7 +1469,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Maximum%20Running%20Time%20of%20N%20Computers.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-80",
@@ -1188,7 +1486,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Maximum%20Value%20at%20a%20Given%20Index%20in%20a%20Bounded%20Array.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-81",
@@ -1202,7 +1503,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Median%20of%20Two%20Sorted%20Arrays.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-82",
@@ -1216,7 +1520,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Minimize%20Maximum%20of%20Array.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-83",
@@ -1230,7 +1537,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Minimize%20the%20Maximum%20Adjacent%20Element%20Difference.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-84",
@@ -1244,7 +1554,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Minimize%20the%20Maximum%20Difference%20of%20Pairs.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-85",
@@ -1258,7 +1571,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Minimum%20Cost%20to%20Make%20Array%20Equal.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-86",
@@ -1272,7 +1588,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Minimum%20Initial%20Energy%20to%20Finish%20Tasks.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-87",
@@ -1286,7 +1605,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Minimum%20Limit%20of%20Balls%20in%20a%20Bag.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-88",
@@ -1300,7 +1622,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Minimum%20Number%20of%20Days%20to%20Make%20m%20Bouquets.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-89",
@@ -1312,9 +1637,14 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "source": "Mazhar_Repo",
     "url": "https://leetcode.com/problems/minimum-number-of-seconds-to-make-mountain-height-zero/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Minimum%20Number%20of%20Seconds%20to%20Make%20Mountain%20Height%20Zero.cpp",
-    "isOverallTop50": false,
+    "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "top50"
+    ]
   },
   {
     "id": "prob-90",
@@ -1328,7 +1658,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Minimum%20Speed%20to%20Arrive%20on%20Time.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-91",
@@ -1342,7 +1675,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Minimum%20Time%20to%20Complete%20Trips.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-92",
@@ -1356,7 +1692,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Minimum%20Time%20to%20Repair%20Cars.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-93",
@@ -1370,7 +1709,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Missing%20Number%20In%20Arithmetic%20Progression",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-94",
@@ -1384,7 +1726,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Most%20Beautiful%20Item%20for%20Each%20Query.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-95",
@@ -1398,7 +1743,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Most%20Profit%20Assigning%20Work.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-96",
@@ -1412,7 +1760,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Number%20of%20Flowers%20in%20Full%20Bloom.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-97",
@@ -1426,7 +1777,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Number%20of%20Matching%20Subsequences.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-98",
@@ -1438,9 +1792,14 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "source": "Mazhar_Repo",
     "url": "https://leetcode.com/problems/peak-index-in-a-mountain-array/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Peak%20Index%20in%20a%20Mountain%20Array.cpp",
-    "isOverallTop50": false,
+    "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "top50"
+    ]
   },
   {
     "id": "prob-99",
@@ -1454,7 +1813,11 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Search%20a%202D%20Matrix.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "lc150"
+    ]
   },
   {
     "id": "prob-100",
@@ -1466,9 +1829,16 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "source": "Mazhar_Repo",
     "url": "https://leetcode.com/problems/search-in-rotated-sorted-array-ii/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Arrays/Binary%20Search/Search%20in%20Rotated%20Sorted%20Array%20II.cpp",
-    "isOverallTop50": false,
+    "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-101",
@@ -1482,7 +1852,12 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Bag%20of%20Tokens.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "top50"
+    ]
   },
   {
     "id": "prob-102",
@@ -1496,7 +1871,13 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Boats%20to%20Save%20People.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-103",
@@ -1510,7 +1891,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Break%20a%20Palindrome.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-104",
@@ -1524,7 +1908,11 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Broken%20Calculator.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "top50"
+    ]
   },
   {
     "id": "prob-105",
@@ -1538,7 +1926,14 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Candy.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-106",
@@ -1552,7 +1947,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Cinema%20Seat%20Allocation.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-107",
@@ -1566,7 +1964,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Destroying%20Asteroids.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-108",
@@ -1580,7 +1981,12 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Dota2%20Senate.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "top50"
+    ]
   },
   {
     "id": "prob-109",
@@ -1594,7 +2000,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Earliest%20Possible%20Day%20of%20Full%20Bloom.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-110",
@@ -1608,7 +2017,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Earliest%20Second%20to%20Mark%20Indices%20I.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-111",
@@ -1622,7 +2034,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Eliminate%20Maximum%20Number%20of%20Monsters.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-112",
@@ -1636,7 +2051,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Find%20Polygon%20With%20the%20Largest%20Perimeter.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-113",
@@ -1650,7 +2068,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Find%20the%20Lexicographically%20Smallest%20Valid%20Sequence.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-114",
@@ -1664,7 +2085,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Find%20the%20Maximum%20Sum%20of%20Node%20Values.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-115",
@@ -1678,7 +2102,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Find%20the%20Most%20Competitive%20Subsequence",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-116",
@@ -1692,7 +2119,13 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Fractional%20Knapsack.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "top50"
+    ]
   },
   {
     "id": "prob-117",
@@ -1706,7 +2139,14 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Gas%20Station.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-118",
@@ -1720,7 +2160,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Greatest%20Sum%20Divisible%20by%20Three.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-119",
@@ -1734,7 +2177,12 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Least%20Number%20of%20Unique%20Integers%20after%20K%20Removals.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "top50"
+    ]
   },
   {
     "id": "prob-120",
@@ -1748,7 +2196,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Lexicographically%20Smallest%20Generated%20String.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-121",
@@ -1762,7 +2213,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Lexicographically%20Smallest%20Palindromic%20Permutation%20Greater%20Than%20Target.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-122",
@@ -1776,7 +2230,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Lexicographically%20Smallest%20Permutation%20Greater%20Than%20Target.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-123",
@@ -1790,7 +2247,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Longest%20Binary%20Subsequence%20Less%20Than%20or%20Equal%20to%20K.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-124",
@@ -1804,7 +2264,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Longest%20Palindrome%20by%20Concatenating%20Two%20Letter%20Words.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-125",
@@ -1818,7 +2281,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Max%20Difference%20You%20Can%20Get%20From%20Changing%20an%20Integer.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-126",
@@ -1832,7 +2298,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Maximize%20Happiness%20of%20Selected%20Children.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-127",
@@ -1846,7 +2315,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Maximize%20Subarrays%20After%20Removing%20One%20Conflicting%20Pair.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-128",
@@ -1860,7 +2332,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Maximize%20Sum%20of%20Squares%20of%20Digits.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-129",
@@ -1874,7 +2349,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Maximum%2069%20Number.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-130",
@@ -1888,7 +2366,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Maximum%20Average%20Pass%20Ratio.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-131",
@@ -1902,7 +2383,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Maximum%20Bags%20With%20Full%20Capacity%20of%20Rocks.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-132",
@@ -1916,7 +2400,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Maximum%20Building%20Height.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-133",
@@ -1930,7 +2417,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Maximum%20Distance%20in%20Arrays.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-134",
@@ -1944,7 +2434,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Maximum%20Element%20After%20Decreasing%20and%20Rearranging.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-135",
@@ -1958,7 +2451,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Maximum%20Ice%20Cream%20Bars.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-136",
@@ -1972,7 +2468,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Maximum%20Manhattan%20Distance%20After%20K%20Changes.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-137",
@@ -1984,9 +2483,14 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "source": "Mazhar_Repo",
     "url": "https://leetcode.com/problems/maximum-nesting-depth-of-two-valid-parentheses-strings/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Maximum%20Nesting%20Depth%20of%20Two%20Valid%20Parentheses%20Strings.cpp",
-    "isOverallTop50": false,
+    "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "top50"
+    ]
   },
   {
     "id": "prob-138",
@@ -2000,7 +2504,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Maximum%20Number%20of%20Coins%20You%20Can%20Get.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-139",
@@ -2014,7 +2521,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Maximum%20Number%20of%20Distinct%20Elements%20After%20Operations.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-140",
@@ -2028,7 +2538,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Maximum%20Number%20of%20Integers%20to%20Choose%20From%20a%20Range%20I.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-141",
@@ -2040,9 +2553,14 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "source": "Mazhar_Repo",
     "url": "https://leetcode.com/problems/maximum-number-of-non-overlapping-substrings/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Maximum%20Number%20of%20Non-Overlapping%20Substrings.cpp",
-    "isOverallTop50": false,
+    "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "striver",
+      "top50"
+    ]
   },
   {
     "id": "prob-142",
@@ -2056,7 +2574,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Maximum%20Number%20of%20Operations%20to%20Move%20Ones%20to%20the%20End.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-143",
@@ -2070,7 +2591,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Maximum%20Score%20of%20a%20Good%20Subarray.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-144",
@@ -2084,7 +2608,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Maximum_Performance_of_a_Team.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-145",
@@ -2098,7 +2625,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Min%20Swaps%20to%20Make%20Palindrome%20(Distorted%20Palindrome)",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-146",
@@ -2112,7 +2642,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Minimum%20Cost%20for%20Cutting%20Cake%20I%20-%20II.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-147",
@@ -2126,7 +2659,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Minimum%20Cost%20to%20Acquire%20Required%20Items.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-148",
@@ -2140,7 +2676,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Minimum%20Deletion%20Cost%20to%20Avoid%20Repeating%20Letters.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-149",
@@ -2154,7 +2693,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Minimum%20Deletions%20to%20Make%20Character%20Frequencies%20Unique.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-150",
@@ -2168,7 +2710,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Greedy/Minimum%20Deletions%20to%20Make%20String%20K-Special.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-151",
@@ -2182,7 +2727,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/24%20Game.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-152",
@@ -2196,7 +2744,14 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/All%20Unique%20Permutations%20of%20an%20array.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-153",
@@ -2210,7 +2765,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Beautiful%20Arrangement",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-154",
@@ -2224,7 +2782,14 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Combination%20Sum%20(Method-1)",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-155",
@@ -2238,7 +2803,14 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Combination%20Sum%20(Method-2)",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-156",
@@ -2252,7 +2824,14 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Combination%20Sum%20II.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-157",
@@ -2266,7 +2845,14 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Combination%20Sum%20III.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-158",
@@ -2278,9 +2864,16 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "source": "Mazhar_Repo",
     "url": "https://leetcode.com/problems/combination-sum-iv/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Combination%20Sum%20IV.cpp",
-    "isOverallTop50": false,
+    "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-159",
@@ -2294,7 +2887,12 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Combinations.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-160",
@@ -2308,7 +2906,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Construct%20the%20Lexicographically%20Largest%20Valid%20Sequence.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-161",
@@ -2322,7 +2923,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Count%20Sorted%20Vowel%20Strings",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-162",
@@ -2336,7 +2940,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Expression%20Add%20Operators.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-163",
@@ -2350,7 +2957,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Fair%20Distribution%20of%20Cookies.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-164",
@@ -2364,7 +2974,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Find%20the%20Minimum%20Cost%20Array%20Permutation.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-165",
@@ -2378,7 +2991,13 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Generate%20Parentheses%20(O(n*2%5En))",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-166",
@@ -2392,7 +3011,13 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Generate%20Parentheses.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-167",
@@ -2406,7 +3031,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Letter%20Case%20Permutation%20(2%20approaches)",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-168",
@@ -2420,7 +3048,13 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Letter%20Combinations%20of%20a%20Phone%20Number.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-169",
@@ -2434,7 +3068,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Letter%20Tile%20Possibilities.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-170",
@@ -2448,7 +3085,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Longest%20Subsequence%20Repeated%20k%20Times.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-171",
@@ -2462,7 +3102,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Matchsticks%20to%20Square.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-172",
@@ -2476,7 +3119,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Maximum%20Number%20of%20Achievable%20Transfer%20Requests.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-173",
@@ -2490,7 +3136,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Maximum%20Score%20Words%20Formed%20by%20Letters.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-174",
@@ -2504,7 +3153,14 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/N-Queens.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-175",
@@ -2516,9 +3172,16 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "source": "Mazhar_Repo",
     "url": "https://leetcode.com/problems/n-queensii/",
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/N-Queens_II.cpp",
-    "isOverallTop50": false,
+    "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-176",
@@ -2532,7 +3195,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Non-decreasing%20Subsequences.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-177",
@@ -2546,7 +3212,11 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Palindrome%20Partitioning.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "striver"
+    ]
   },
   {
     "id": "prob-178",
@@ -2560,7 +3230,11 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Partition%20to%20K%20Equal%20Sum%20Subsets.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "striver"
+    ]
   },
   {
     "id": "prob-179",
@@ -2574,7 +3248,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Path%20with%20Maximum%20Gold.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-180",
@@ -2588,7 +3265,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Permutation%20with%20Case%20Change%20(2%20approaches)",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-181",
@@ -2602,7 +3282,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Permutation%20with%20Spaces%20(2%20Approaches)",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-182",
@@ -2616,7 +3299,13 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Permutations%20II.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150"
+    ]
   },
   {
     "id": "prob-183",
@@ -2630,7 +3319,13 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Permutations.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150"
+    ]
   },
   {
     "id": "prob-184",
@@ -2644,7 +3339,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Pyramid%20Transition%20Matrix.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-185",
@@ -2658,7 +3356,11 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Remove%20Invalid%20Parentheses.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon"
+    ]
   },
   {
     "id": "prob-186",
@@ -2672,7 +3374,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Sequential%20Digits.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-187",
@@ -2686,7 +3391,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Split%20a%20String%20Into%20the%20Max%20Number%20of%20Unique%20Substrings.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-188",
@@ -2700,7 +3408,11 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Subsets%20II.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "striver"
+    ]
   },
   {
     "id": "prob-189",
@@ -2714,7 +3426,12 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Sudoku%20Solver.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "top50"
+    ]
   },
   {
     "id": "prob-190",
@@ -2728,7 +3445,11 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/The%20Number%20of%20Beautiful%20Subsets.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "striver"
+    ]
   },
   {
     "id": "prob-191",
@@ -2742,7 +3463,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/The%20k-th%20Lexicographical%20String%20of%20All%20Happy%20Strings%20of%20Length%20n.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-192",
@@ -2756,7 +3480,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Tug_Of_War.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-193",
@@ -2770,7 +3497,12 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Unique%20Paths%20III.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "lc150"
+    ]
   },
   {
     "id": "prob-194",
@@ -2784,7 +3516,12 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Word%20Break%20II.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "lc150"
+    ]
   },
   {
     "id": "prob-195",
@@ -2798,7 +3535,13 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/Backtracking/Word%20Search.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-196",
@@ -2812,7 +3555,12 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Knapsack%20Series/0%20-%201%20Knapsack%20Problem%20BottomUp.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver"
+    ]
   },
   {
     "id": "prob-197",
@@ -2826,7 +3574,12 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Knapsack%20Series/0%20-%201%20Knapsack%20Problem%20Recursive.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver"
+    ]
   },
   {
     "id": "prob-198",
@@ -2840,7 +3593,12 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Knapsack%20Series/0%20-%201%20Knapsack%20Problem%20Space%20Optimised.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver"
+    ]
   },
   {
     "id": "prob-199",
@@ -2854,7 +3612,12 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Knapsack%20Series/Count%20Subsets%20with%20Sum.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "striver",
+      "top50"
+    ]
   },
   {
     "id": "prob-200",
@@ -2868,7 +3631,13 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Knapsack%20Series/Fractional%20Knapsack.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "top50"
+    ]
   },
   {
     "id": "prob-201",
@@ -2882,7 +3651,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Knapsack%20Series/Maximum%20Number%20of%20Items%20From%20Sale%20I.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-202",
@@ -2896,7 +3668,14 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Knapsack%20Series/Partition%20Equal%20Subset%20Sum%20(Bottom%20UP%20&%20Memo).cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-203",
@@ -2910,7 +3689,12 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Knapsack%20Series/Partitions%20with%20Given%20Difference.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "striver",
+      "top50"
+    ]
   },
   {
     "id": "prob-204",
@@ -2924,7 +3708,13 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Knapsack%20Series/Subset%20Sum%20Problem.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "top50"
+    ]
   },
   {
     "id": "prob-205",
@@ -2938,7 +3728,13 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Knapsack%20Series/Target%20Sum.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "top50"
+    ]
   },
   {
     "id": "prob-dp-206",
@@ -2952,7 +3748,14 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Climbing%20Stairs.cpp",
     "isOverallTop50": true,
     "status": "solved",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-dp-207",
@@ -2966,7 +3769,14 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/House%20Robber.cpp",
     "isOverallTop50": true,
     "status": "solved",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-dp-208",
@@ -2980,7 +3790,14 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/House%20Robber%20III.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150",
+      "top50"
+    ]
   },
   {
     "id": "prob-dp-209",
@@ -2994,7 +3811,13 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Longest%20Common%20Subsequence.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "top50"
+    ]
   },
   {
     "id": "prob-dp-210",
@@ -3008,7 +3831,12 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Longest%20Palindromic%20Subsequence.cpp",
     "isOverallTop50": true,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "top50"
+    ]
   },
   {
     "id": "prob-dp-211",
@@ -3022,7 +3850,13 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Edit%20Distance.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150"
+    ]
   },
   {
     "id": "prob-dp-212",
@@ -3036,7 +3870,12 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Burst%20Balloons.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver"
+    ]
   },
   {
     "id": "prob-dp-213",
@@ -3050,7 +3889,12 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Matrix%20Chain%20Multiplication%20(3%20approaches)",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver"
+    ]
   },
   {
     "id": "prob-dp-214",
@@ -3064,7 +3908,11 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Best%20Time%20to%20Buy%20and%20Sell%20Stock%20with%20Cooldown.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon"
+    ]
   },
   {
     "id": "prob-dp-215",
@@ -3078,7 +3926,11 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/01%20Matrix.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon"
+    ]
   },
   {
     "id": "prob-dp-216",
@@ -3092,7 +3944,13 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Coin%20Change%20II.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "striver",
+      "lc150"
+    ]
   },
   {
     "id": "prob-dp-217",
@@ -3106,7 +3964,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Coin_Change_(3%20Approaches).cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-dp-218",
@@ -3120,7 +3981,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Constrained%20Subsequence%20Sum.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-dp-219",
@@ -3134,7 +3998,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Distinct%20Subsequences.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-dp-220",
@@ -3148,7 +4015,11 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Minimum%20Path%20Sum.cpp",
     "isOverallTop50": false,
     "status": "solved",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "striver"
+    ]
   },
   {
     "id": "prob-dp-221",
@@ -3162,7 +4033,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Minimum%20Falling%20Path%20Sum.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-dp-222",
@@ -3176,7 +4050,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Partition%20Array%20for%20Maximum%20Sum.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-dp-223",
@@ -3190,7 +4067,12 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Word%20Break.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "lc150"
+    ]
   },
   {
     "id": "prob-dp-224",
@@ -3204,7 +4086,11 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Decode%20Ways.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon"
+    ]
   },
   {
     "id": "prob-dp-225",
@@ -3218,7 +4104,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Maximal%20Square.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-dp-226",
@@ -3232,7 +4121,12 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Unique%20Paths.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "lc150"
+    ]
   },
   {
     "id": "prob-dp-227",
@@ -3246,7 +4140,12 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Unique%20Paths%20II.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon",
+      "lc150"
+    ]
   },
   {
     "id": "prob-dp-228",
@@ -3260,7 +4159,11 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Dungeon%20Game.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "amazon"
+    ]
   },
   {
     "id": "prob-dp-229",
@@ -3274,7 +4177,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Regular%20Expression%20Matching.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-dp-230",
@@ -3288,7 +4194,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Wildcard%20Matching.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-dp-231",
@@ -3302,7 +4211,11 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Palindrome%20Partitioning%20II.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar",
+      "striver"
+    ]
   },
   {
     "id": "prob-dp-232",
@@ -3316,7 +4229,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Perfect%20Squares.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-dp-233",
@@ -3330,7 +4246,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Integer%20Break.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-dp-234",
@@ -3344,7 +4263,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Champagne%20Tower.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   },
   {
     "id": "prob-dp-235",
@@ -3358,7 +4280,10 @@ export const INITIAL_PROBLEMS: Problem[] = [
     "mazharPath": "https://github.com/MAZHARMIK/Interview_DS_Algo/blob/master/DP/Cherry%20Pickup%20II.cpp",
     "isOverallTop50": false,
     "status": "todo",
-    "notes": ""
+    "notes": "",
+    "tags": [
+      "mazhar"
+    ]
   }
 ];
 

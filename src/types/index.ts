@@ -18,6 +18,7 @@ export interface Problem {
   mazharPath?: string;
   status: ProblemStatus;
   isOverallTop50?: boolean;
+  tags?: string[];
   notes?: string;
   lastSolvedAt?: string;
   solveCount?: number;

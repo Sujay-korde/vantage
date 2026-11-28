@@ -4,10 +4,10 @@ import type { Problem, DailyTask, Deadline, RevisionItem, UserStats, KaggleTier 
 import { INITIAL_PROBLEMS, INITIAL_TASKS, INITIAL_DEADLINES } from '../data/initialData';
 
 const STORAGE_KEYS = {
-  PROBLEMS: 'vantage_problems_v5',
+  PROBLEMS: 'vantage_problems_v6',
   TASKS: 'vantage_tasks_v1',
   DEADLINES: 'vantage_deadlines_v1',
-  REVISIONS: 'vantage_revisions_v5',
+  REVISIONS: 'vantage_revisions_v6',
   STATS: 'vantage_stats_v1'
 };
 
@@ -32,7 +32,52 @@ export function getNextTierThreshold(xp: number): { nextTier: KaggleTier; target
 export function useVantageStore() {
   const [problems, setProblems] = useState<Problem[]>(() => {
     const saved = localStorage.getItem(STORAGE_KEYS.PROBLEMS);
-    return saved ? JSON.parse(saved) : INITIAL_PROBLEMS;
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0 && parsed[0].tags) {
+          return parsed;
+        }
+      } catch (e) {
+        console.error("Failed to parse saved problems", e);
+      }
+    }
+    // Migration: check older localStorage keys (v5, v4, v3) to preserve user-marked solves & notes
+    const oldKeys = ['vantage_problems_v5', 'vantage_problems_v4', 'vantage_problems_v3', 'vantage_problems_v2', 'vantage_problems_v1'];
+    for (const key of oldKeys) {
+      const oldSaved = localStorage.getItem(key);
+      if (oldSaved) {
+        try {
+          const oldList = JSON.parse(oldSaved);
+          if (Array.isArray(oldList)) {
+            const statusMap = new Map<string, { status: Problem['status']; notes?: string }>();
+            oldList.forEach((op: any) => {
+              if (op.title && (op.status === 'solved' || op.status === 'revisit' || op.notes)) {
+                statusMap.set(op.title.toLowerCase().trim(), { status: op.status, notes: op.notes });
+              }
+              if (op.id && (op.status === 'solved' || op.status === 'revisit' || op.notes)) {
+                statusMap.set(op.id, { status: op.status, notes: op.notes });
+              }
+            });
+
+            return INITIAL_PROBLEMS.map(p => {
+              const matched = statusMap.get(p.id) || statusMap.get(p.title.toLowerCase().trim());
+              if (matched) {
+                return {
+                  ...p,
+                  status: matched.status || p.status,
+                  notes: matched.notes !== undefined ? matched.notes : p.notes
+                };
+              }
+              return p;
+            });
+          }
+        } catch {
+          // ignore error and continue
+        }
+      }
+    }
+    return INITIAL_PROBLEMS;
   });
 
   const [tasks, setTasks] = useState<DailyTask[]>(() => {
