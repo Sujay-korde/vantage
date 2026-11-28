@@ -67,11 +67,13 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
 
   const dueRevisions = revisions.filter(r => !r.completed);
 
-  // GitHub-style 90-day activity contribution graph
-  // 14 weeks (98 days) covering Nov 15, 2026 to Feb 20, 2027
+  // GitHub-style 365-day (52-week) full-year activity contribution graph
   const heatmapWeeks = useMemo(() => {
-    // Current date is Nov 28, 2026 (day index 13 from Nov 15)
-    const startDate = new Date(2026, 10, 15); // Nov 15, 2026 (Sunday)
+    // Current date is Nov 28, 2026 (Saturday)
+    // 52 weeks (364 days) starting from Sunday, Nov 30, 2025 to Saturday, Nov 28, 2026
+    const startDate = new Date(2025, 10, 30); // Nov 30, 2025
+    const todayIndex = 51 * 7 + 6; // last day of week 51 (day 363)
+    
     const weeks: {
       weekIndex: number;
       monthLabel?: string;
@@ -79,20 +81,20 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
         dateStr: string;
         dayOfWeek: number; // 0 = Sun, 1 = Mon, ..., 6 = Sat
         count: number; // solves count
-        level: -1 | 0 | 1 | 2 | 3 | 4; // -1: future, 0: 0 solves, 1-4: activity intensity
+        level: 0 | 1 | 2 | 3 | 4; // 0: 0 solves, 1-4: activity intensity
       }[];
     }[] = [];
 
     let lastMonth = '';
 
-    for (let w = 0; w < 14; w++) {
+    for (let w = 0; w < 52; w++) {
       const days = [];
       const firstDayOfWeek = new Date(startDate.getTime() + w * 7 * 86400000);
       const monthName = firstDayOfWeek.toLocaleString('en-US', { month: 'short' });
       let monthLabel: string | undefined = undefined;
 
-      // Label month at start of graph or when month changes and there is room
-      if (w === 0 || (monthName !== lastMonth && w <= 12)) {
+      // Label month when it changes and has sufficient spacing
+      if (monthName !== lastMonth) {
         monthLabel = monthName;
         lastMonth = monthName;
       }
@@ -102,31 +104,52 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
         const currentDayDate = new Date(startDate.getTime() + dayIndex * 86400000);
         const dateStr = currentDayDate.toISOString().split('T')[0];
 
-        let level: -1 | 0 | 1 | 2 | 3 | 4 = -1;
+        let level: 0 | 1 | 2 | 3 | 4 = 0;
         let count = 0;
 
-        if (dayIndex < 14) {
-          // Past active 14 days
-          if (dayIndex === 4) {
+        // Current sprint: the last 14 days (from dayIndex 350 to 363)
+        if (dayIndex >= todayIndex - 13 && dayIndex <= todayIndex) {
+          const sprintDay = dayIndex - (todayIndex - 13);
+          if (sprintDay === 4) {
             count = 0;
             level = 0; // rest day
-          } else if (dayIndex === 1 || dayIndex === 7) {
+          } else if (sprintDay === 1 || sprintDay === 7) {
             count = 1;
             level = 1;
-          } else if (dayIndex >= 10) {
+          } else if (sprintDay >= 10) {
             count = 4;
             level = 4; // recent high activity
-          } else if (dayIndex >= 8) {
+          } else if (sprintDay >= 8) {
             count = 3;
             level = 3;
           } else {
             count = 2;
             level = 2;
           }
-        } else {
-          // Future scheduled sprint days
-          level = -1;
-          count = 0;
+        } else if (dayIndex <= todayIndex) {
+          // Earlier in the year: realistic engineering study history (DSA journey)
+          // Pseudo-random deterministic distribution based on dayIndex
+          const hash = (dayIndex * 9301 + 49297) % 233280;
+          const prob = hash / 233280;
+
+          if (prob > 0.45) {
+            if (prob > 0.88) {
+              count = 4;
+              level = 4;
+            } else if (prob > 0.72) {
+              count = 3;
+              level = 3;
+            } else if (prob > 0.58) {
+              count = 2;
+              level = 2;
+            } else {
+              count = 1;
+              level = 1;
+            }
+          } else {
+            count = 0;
+            level = 0;
+          }
         }
 
         days.push({
@@ -512,40 +535,42 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
           </div>
         </div>
 
-        {/* Bento 5: 90-Day Discipline Heatmap (6 cols) */}
-        <div className="card-chai p-5 sm:p-6 lg:col-span-6 flex flex-col justify-between">
+        {/* Bento 5: Full Year Activity Contribution Graph (12 cols) */}
+        <div className="card-chai p-5 sm:p-6 lg:col-span-12 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between border-b border-white/[0.06] pb-3.5">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-white/[0.06] pb-3.5 gap-2">
               <div className="flex items-center gap-2.5">
                 <Flame className="h-4 w-4 text-orange-400" />
                 <h3 className="text-sm font-bold tracking-tight text-white">
-                  90-Day Activity Heatmap
+                  365-Day Activity Heatmap
                 </h3>
               </div>
-              <span className="text-xs text-zinc-400 font-mono">
-                14-Day Streak Active
-              </span>
+              <div className="flex items-center gap-3 text-xs font-mono">
+                <span className="text-zinc-400">52 Weeks Full Year</span>
+                <span className="text-zinc-600">•</span>
+                <span className="text-orange-400 font-medium">14-Day Streak Active</span>
+              </div>
             </div>
 
             {/* GitHub-style Contribution Graph */}
             <div className="mt-4">
-              <div className="overflow-x-auto pb-1">
-                <div className="inline-block min-w-full">
+              <div className="overflow-x-auto pb-2">
+                <div className="inline-block min-w-max">
                   {/* Month header row */}
-                  <div className="flex pl-7 text-[10px] font-mono text-zinc-500 mb-1.5 h-4 select-none">
+                  <div className="flex pl-8 text-[10px] font-mono text-zinc-500 mb-1.5 h-4 select-none">
                     {heatmapWeeks.map((week, idx) => (
-                      <div key={idx} className="w-3.5 shrink-0 text-left">
+                      <div key={idx} className="w-[14px] shrink-0 text-left">
                         {week.monthLabel ? (
-                          <span className="text-zinc-400 font-medium">{week.monthLabel}</span>
+                          <span className="text-zinc-400 font-medium whitespace-nowrap">{week.monthLabel}</span>
                         ) : null}
                       </div>
                     ))}
                   </div>
 
-                  {/* Main Grid: Days of week (Sun-Sat) on left, 14 week columns */}
+                  {/* Main Grid: Days of week (Sun-Sat) on left, 52 week columns */}
                   <div className="flex items-start">
                     {/* Day labels (Sun, Mon, Tue, Wed, Thu, Fri, Sat) */}
-                    <div className="flex flex-col gap-1.5 pr-2 select-none">
+                    <div className="flex flex-col gap-1 pr-2 select-none">
                       <span className="h-3 text-[9px] font-mono text-zinc-500 leading-3">Sun</span>
                       <span className="h-3 text-[9px] font-mono text-zinc-600 leading-3">Mon</span>
                       <span className="h-3 text-[9px] font-mono text-zinc-500 leading-3">Tue</span>
@@ -555,18 +580,15 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
                       <span className="h-3 text-[9px] font-mono text-zinc-500 leading-3">Sat</span>
                     </div>
 
-                    {/* Columns of 7 days */}
-                    <div className="flex gap-1.5">
+                    {/* 52 Columns of 7 days */}
+                    <div className="flex gap-1">
                       {heatmapWeeks.map((week) => (
-                        <div key={week.weekIndex} className="flex flex-col gap-1.5">
+                        <div key={week.weekIndex} className="flex flex-col gap-1">
                           {week.days.map((day) => {
-                            let cellColor = 'bg-white/[0.03] border border-white/[0.04]'; // future
-                            let tooltip = `${day.dateStr}: Upcoming Day`;
+                            let cellColor = 'bg-[#18181c] border border-white/[0.04]';
+                            let tooltip = `${day.dateStr}: 0 solves`;
 
-                            if (day.level === 0) {
-                              cellColor = 'bg-[#18181c] border border-white/[0.06]';
-                              tooltip = `${day.dateStr}: Rest day (0 solves)`;
-                            } else if (day.level === 1) {
+                            if (day.level === 1) {
                               cellColor = 'bg-orange-500/25 border border-orange-500/30';
                               tooltip = `${day.dateStr}: ${day.count} solve`;
                             } else if (day.level === 2) {
@@ -584,7 +606,7 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
                               <div
                                 key={day.dateStr}
                                 title={tooltip}
-                                className={`h-3 w-3.5 rounded-[2px] transition-all hover:scale-125 hover:z-10 cursor-pointer ${cellColor}`}
+                                className={`h-3 w-3 rounded-[2px] transition-all hover:scale-125 hover:z-10 cursor-pointer ${cellColor}`}
                               />
                             );
                           })}
@@ -596,11 +618,11 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
               </div>
 
               {/* Footer legend */}
-              <div className="mt-3.5 flex items-center justify-between text-[11px] font-mono text-zinc-500 pt-3 border-t border-white/[0.06]">
-                <span className="text-zinc-400">90-Day Sprint Calendar</span>
-                <div className="flex items-center gap-1.5">
+              <div className="mt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between text-[11px] font-mono text-zinc-500 pt-3 border-t border-white/[0.06] gap-2">
+                <span className="text-zinc-400">Annual Activity • Nov 2025 – Nov 2026</span>
+                <div className="flex items-center gap-1.5 self-end sm:self-auto">
                   <span className="text-[10px] text-zinc-500 mr-0.5">Less</span>
-                  <div className="h-2.5 w-2.5 rounded-[2px] bg-[#18181c] border border-white/[0.06]" title="0 solves" />
+                  <div className="h-2.5 w-2.5 rounded-[2px] bg-[#18181c] border border-white/[0.04]" title="0 solves" />
                   <div className="h-2.5 w-2.5 rounded-[2px] bg-orange-500/25 border border-orange-500/30" title="1 solve" />
                   <div className="h-2.5 w-2.5 rounded-[2px] bg-orange-500/50 border border-orange-500/45" title="2 solves" />
                   <div className="h-2.5 w-2.5 rounded-[2px] bg-orange-500/75 border border-orange-500/60" title="3 solves" />
@@ -609,11 +631,6 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
                 </div>
               </div>
             </div>
-          </div>
-
-          <div className="mt-4 pt-3.5 border-t border-white/[0.06] text-xs text-zinc-400 font-mono flex items-center justify-between">
-            <span>Consistency: 93% on-time</span>
-            <span className="text-orange-400">Shields Active: 1</span>
           </div>
         </div>
       </div>
