@@ -39,15 +39,23 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
         {/* Brand & Tabs */}
         <div className="flex items-center gap-8">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-800 border border-zinc-700 shadow-inner">
-              <span className="font-mono text-sm font-bold tracking-wider text-emerald-400">V</span>
+          <button 
+            onClick={() => setActiveTab('home')}
+            className="flex items-center gap-2.5 group text-left transition-opacity hover:opacity-95"
+            title="Vantage Home"
+          >
+            <img 
+              src="/vantage-icon.png" 
+              alt="Vantage" 
+              className="h-7 w-auto object-contain transition-transform group-hover:scale-105" 
+            />
+            <div className="flex items-baseline gap-2">
+              <span className="font-brand text-lg font-bold tracking-tight text-white leading-none">
+                Vantage
+              </span>
+              <span className="hidden text-[10px] font-mono text-zinc-500 sm:inline tracking-wider">// 90-DAY ENGINE</span>
             </div>
-            <div>
-              <span className="font-mono text-base font-bold tracking-tight text-zinc-100">VANTAGE</span>
-              <span className="ml-2 hidden text-xs font-mono text-zinc-500 sm:inline">// 90-DAY ENGINE</span>
-            </div>
-          </div>
+          </button>
 
           <nav className="flex items-center gap-1">
             <button
