@@ -1,0 +1,86 @@
+import { useState } from 'react';
+import { Navbar } from './components/Navbar';
+import { BentoHome } from './components/BentoHome';
+import { SheetsView } from './components/SheetsView';
+import { RevisionView } from './components/RevisionView';
+import { NotesView } from './components/NotesView';
+import { useVantageStore } from './hooks/useVantageStore';
+
+export function App() {
+  const [activeTab, setActiveTab] = useState<'home' | 'sheets' | 'revision' | 'notes'>('home');
+
+  const {
+    problems,
+    tasks,
+    deadlines,
+    revisions,
+    stats,
+    cycleProblemStatus,
+    toggleTask,
+    addTask,
+    deleteTask,
+    saveProblemNotes,
+    retestRevision,
+    metrics
+  } = useVantageStore();
+
+  return (
+    <div className="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col font-sans selection:bg-emerald-500/20 selection:text-emerald-300">
+      {/* Top Navbar */}
+      <Navbar
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        xp={stats.xp}
+        tier={stats.tier}
+        streak={stats.streak}
+        shields={stats.resilienceShields}
+        solvedCount={metrics.solvedCount}
+        totalCount={metrics.totalProblems}
+      />
+
+      {/* Main Content Workspace */}
+      <main className="flex-1 mx-auto max-w-7xl w-full px-4 sm:px-6 py-6">
+        {activeTab === 'home' && (
+          <BentoHome
+            tasks={tasks}
+            deadlines={deadlines}
+            revisions={revisions}
+            toggleTask={toggleTask}
+            addTask={addTask}
+            deleteTask={deleteTask}
+            metrics={metrics}
+            onNavigateToSheets={() => setActiveTab('sheets')}
+            onNavigateToRevision={() => setActiveTab('revision')}
+            retestRevision={retestRevision}
+          />
+        )}
+
+        {activeTab === 'sheets' && (
+          <SheetsView
+            problems={problems}
+            cycleProblemStatus={cycleProblemStatus}
+            saveProblemNotes={saveProblemNotes}
+          />
+        )}
+
+        {activeTab === 'revision' && (
+          <RevisionView
+            revisions={revisions}
+            problems={problems}
+            retestRevision={retestRevision}
+            onNavigateToSheets={() => setActiveTab('sheets')}
+          />
+        )}
+
+        {activeTab === 'notes' && <NotesView />}
+      </main>
+
+      {/* Footer */}
+      <footer className="border-t border-zinc-900 bg-[#09090b] py-4 text-center text-xs font-mono text-zinc-600">
+        VANTAGE // SDE PLACEMENT SYSTEM • VIT PUNE CSE-AIML • 90-DAY MARATHON
+      </footer>
+    </div>
+  );
+}
+
+export default App;
