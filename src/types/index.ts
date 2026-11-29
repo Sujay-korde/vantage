@@ -90,8 +90,12 @@ export interface OpportunityItem {
   stage: OpportunityStage;
   stageLabel?: string;
   deadlineDate: string; // YYYY-MM-DD
+  deadlineTime?: string; // HH:mm (e.g., "23:59")
   deadlineLabel?: string;
-  eventDate?: string;
+  eventDate?: string; // YYYY-MM-DD
+  eventStartTime?: string; // HH:mm (e.g., "10:00")
+  eventEndTime?: string; // HH:mm (e.g., "16:00")
+  eventTimingLabel?: string; // e.g., "10:00 AM – 04:00 PM"
   teamName?: string;
   submissionUrl?: string;
   portalUrl?: string;

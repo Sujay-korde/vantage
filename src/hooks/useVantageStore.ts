@@ -9,7 +9,7 @@ const STORAGE_KEYS = {
   DEADLINES: 'vantage_deadlines_v1',
   REVISIONS: 'vantage_revisions_v7',
   STATS: 'vantage_stats_v2',
-  OPPORTUNITIES: 'vantage_opportunities_v1'
+  OPPORTUNITIES: 'vantage_opportunities_v2'
 };
 
 export function getTierFromXP(xp: number): KaggleTier {
@@ -131,7 +131,28 @@ export function useVantageStore() {
 
   const [opportunities, setOpportunities] = useState<OpportunityItem[]>(() => {
     const saved = localStorage.getItem(STORAGE_KEYS.OPPORTUNITIES);
-    return saved ? JSON.parse(saved) : INITIAL_OPPORTUNITIES;
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      } catch (e) {
+        console.error("Failed to parse saved opportunities", e);
+      }
+    }
+    const v1Saved = localStorage.getItem('vantage_opportunities_v1');
+    if (v1Saved) {
+      try {
+        const v1List = JSON.parse(v1Saved);
+        if (Array.isArray(v1List)) {
+          const initialIds = new Set(INITIAL_OPPORTUNITIES.map(o => o.id));
+          const customItems = v1List.filter((item: any) => !initialIds.has(item.id));
+          return [...INITIAL_OPPORTUNITIES, ...customItems];
+        }
+      } catch {
+        // ignore
+      }
+    }
+    return INITIAL_OPPORTUNITIES;
   });
 
   // Save changes to localStorage
@@ -357,6 +378,20 @@ export function useVantageStore() {
       }
     }
 
+    // Extract times if mentioned (e.g. "10:00 AM - 1:00 PM" or "8:00 PM")
+    let eventTimingLabel: string | undefined;
+    let deadlineTime: string | undefined;
+
+    const timeRangeMatch = text.match(/(\b\d{1,2}(?::\d{2})?\s*(?:am|pm)?)\s*(?:to|-|–)\s*(\d{1,2}(?::\d{2})?\s*(?:am|pm)\b)/i);
+    if (timeRangeMatch) {
+      eventTimingLabel = `${timeRangeMatch[1].trim()} – ${timeRangeMatch[2].trim()}`;
+    } else {
+      const singleTimeMatch = text.match(/\b(\d{1,2}(?::\d{2})?\s*(?:am|pm))\b/i);
+      if (singleTimeMatch) {
+        deadlineTime = singleTimeMatch[1].trim();
+      }
+    }
+
     // Extract first line or clean title
     const firstLine = text.trim().split('\n')[0].replace(/^(subject|fwd|re|reminder):\s*/i, '').trim();
     const title = firstLine.length > 5 && firstLine.length < 80 ? firstLine : 'New Application';
@@ -366,6 +401,8 @@ export function useVantageStore() {
       platform,
       category,
       deadlineDate,
+      deadlineTime,
+      eventTimingLabel,
       stage: 'registered',
       priority: lower.includes('urgent') || lower.includes('immediate') || lower.includes('exam') ? 'high' : 'normal'
     };

@@ -348,10 +348,11 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
               {onNavigateToLaunchpad && (
                 <button
                   onClick={onNavigateToLaunchpad}
-                  className="flex items-center gap-1 text-xs font-medium text-orange-400 hover:text-orange-300 transition-colors"
+                  className="flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-orange-400 hover:text-orange-300 hover:bg-orange-500/10 transition-colors"
+                  title="Manage custom deadlines and workshop hours in Launchpad"
                 >
                   <Rocket className="h-3.5 w-3.5" />
-                  <span>Launchpad ({opportunities.filter(o => o.stage !== 'completed').length})</span>
+                  <span>Manage Schedule ({opportunities.filter(o => o.stage !== 'completed').length})</span>
                   <ArrowRight className="h-3 w-3" />
                 </button>
               )}
@@ -382,9 +383,15 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
                             • {opp.platform}
                           </span>
                         </div>
-                        <span className="text-[11px] font-mono text-zinc-500 block truncate">
-                          {opp.deadlineLabel || opp.stageLabel || 'Milestone'}: {opp.deadlineDate}
-                        </span>
+                        <div className="flex items-center gap-1.5 text-[11px] font-mono text-zinc-500 truncate flex-wrap mt-0.5">
+                          <span>{opp.deadlineLabel || opp.stageLabel || 'Milestone'}: {opp.deadlineDate}</span>
+                          {opp.deadlineTime && <span className="text-orange-400/90 font-medium">@{opp.deadlineTime}</span>}
+                          {opp.eventTimingLabel && (
+                            <span className="text-amber-400/90 font-medium">
+                              • ⏰ {opp.eventTimingLabel}
+                            </span>
+                          )}
+                        </div>
                       </div>
                     </div>
 
