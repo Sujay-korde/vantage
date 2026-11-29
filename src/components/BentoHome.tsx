@@ -7,7 +7,6 @@ import {
   AlertCircle,
   Calendar,
   TrendingUp,
-  Clock,
   ArrowRight,
   Check,
   Rocket
@@ -215,36 +214,6 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Top Banner: Academic Bridge Context */}
-      <div className="card-chai p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3.5">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-500/10 border border-orange-500/20 text-orange-400">
-            <Clock className="h-5 w-5" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2.5">
-              <span className="text-xs font-semibold tracking-wide uppercase text-orange-400">
-                Phase 1: Academic Bridge (Days 1–14)
-              </span>
-              <span className="rounded-full bg-white/[0.06] border border-white/[0.08] px-2 py-0.5 text-[10px] font-mono text-zinc-400">
-                3h Quota Limit
-              </span>
-            </div>
-            <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
-              Clear lab practicals and viva voce first while maintaining your 2 DSA solves/day baseline.
-            </p>
-          </div>
-        </div>
-
-        <button
-          onClick={onNavigateToSheets}
-          className="flex items-center gap-1.5 self-end sm:self-center text-xs font-medium text-orange-400 hover:text-orange-300 transition-colors"
-        >
-          <span>Open Full Curriculum</span>
-          <ArrowRight className="h-3.5 w-3.5" />
-        </button>
-      </div>
-
       {/* Main Bento Grid */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Bento 1: Today's Focus List (7 cols) */}
@@ -460,11 +429,19 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
             <div className="flex items-center gap-2.5">
               <TrendingUp className="h-4 w-4 text-orange-400" />
               <h3 className="text-sm font-bold tracking-tight text-white">
-                Curriculum Progress & 90-Day Trajectory
+                Curriculum Progress
               </h3>
             </div>
-            <div className="text-xs text-zinc-500 font-mono">
-              Curated LeetCode • Top 50 • Verified Solutions
+            <div className="flex items-center gap-3">
+              <span className="text-xs text-zinc-500 font-mono hidden sm:inline">
+                Curated LeetCode • Top 50 • Verified Solutions
+              </span>
+              <button
+                onClick={onNavigateToSheets}
+                className="text-xs font-mono text-orange-400 font-medium hover:underline flex items-center gap-1"
+              >
+                Curriculum Tracker ➔
+              </button>
             </div>
           </div>
 
@@ -552,19 +529,19 @@ export const BentoHome: React.FC<BentoHomeProps> = ({
               </div>
             </div>
 
-            {/* 90-Day Pace Metric */}
+            {/* Current Pace Metric */}
             <div className="flex flex-col justify-center">
-              <span className="text-xs text-zinc-500">Trajectory vs 90-Day Plan</span>
+              <span className="text-xs text-zinc-500">Problem Solving Momentum</span>
               <div className="mt-1 flex items-baseline gap-2">
-                <span className="text-2xl font-bold font-mono text-orange-400">
-                  {metrics.solvedCount === 0 ? '0' : metrics.paceDelta >= 0 ? `+${metrics.paceDelta}` : metrics.paceDelta} Solves
+                <span className="text-2xl font-bold font-mono text-white">
+                  {metrics.solvedCount}
                 </span>
                 <span className="text-xs font-mono text-zinc-400">
-                  {metrics.solvedCount === 0 ? 'Day 1 Baseline' : metrics.paceDelta >= 0 ? 'Ahead of Pace' : 'Behind Target'}
+                  Total Solved
                 </span>
               </div>
               <p className="text-xs text-zinc-400 mt-2 leading-relaxed">
-                Phase 1 Target: 2.0/day baseline. Escalating to 3.2/day on Day 14.
+                Consistent pattern recognition and active spaced repetition queue.
               </p>
             </div>
           </div>

@@ -44,7 +44,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="font-brand text-[19px] font-bold tracking-tight text-[#f4f4f6] leading-none">
                 Vantage
               </span>
-              <span className="hidden text-[11px] font-mono text-zinc-500 sm:inline tracking-wider">// 90-DAY ENGINE</span>
             </div>
           </button>
 

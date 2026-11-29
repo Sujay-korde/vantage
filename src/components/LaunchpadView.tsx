@@ -1,6 +1,5 @@
 import React, { useState, useMemo } from 'react';
 import {
-  Rocket,
   Plus,
   Calendar,
   Sparkles,
@@ -8,17 +7,10 @@ import {
   Trash2,
   Search,
   CheckCircle2,
-  Users,
   FileText,
-  AlertTriangle,
   ChevronRight,
   ChevronDown,
-  ShieldCheck,
   X,
-  Trophy,
-  Code2,
-  GraduationCap,
-  Wrench,
   Clock,
   FileEdit
 } from 'lucide-react';
@@ -74,7 +66,6 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
   const [formCategory, setFormCategory] = useState<OpportunityType>('hackathon');
   const [formPlatform, setFormPlatform] = useState<OpportunityPlatform>('unstop');
   const [formStage, setFormStage] = useState<OpportunityStage>('registered');
-  const [formStageLabel, setFormStageLabel] = useState('');
   const [formDeadlineDate, setFormDeadlineDate] = useState(() => getQuickDate(5));
   const [formDeadlineTime, setFormDeadlineTime] = useState('23:59');
   const [formDeadlineLabel, setFormDeadlineLabel] = useState('');
@@ -117,22 +108,6 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
     return Math.round((target - today) / 86400000);
   };
 
-  // Metrics computation
-  const metrics = useMemo(() => {
-    const total = opportunities.length;
-    const active = opportunities.filter(o => o.stage !== 'completed').length;
-    const urgent = opportunities.filter(o => {
-      if (o.stage === 'completed') return false;
-      const days = getDaysLeft(o.deadlineDate);
-      return days >= 0 && days <= 7;
-    }).length;
-    const hackathons = opportunities.filter(o => o.category === 'hackathon').length;
-    const competitions = opportunities.filter(o => o.category === 'competition').length;
-    const academics = opportunities.filter(o => o.category === 'academic').length;
-    const workshops = opportunities.filter(o => o.category === 'workshop').length;
-    return { total, active, urgent, hackathons, competitions, academics, workshops };
-  }, [opportunities, todayStr]);
-
   // Filtered list
   const filteredOpportunities = useMemo(() => {
     return opportunities
@@ -156,7 +131,7 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
       });
   }, [opportunities, selectedCategory, selectedStage, searchQuery]);
 
-  // Group opportunities into Due This Month, Upcoming & Beyond, Overdue, and Completed
+  // Group opportunities into Active, Upcoming, Overdue, and Completed
   const { dueThisMonth, upcomingLater, overdue, completedList } = useMemo(() => {
     const now = new Date();
     const currentYearMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
@@ -193,7 +168,6 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
       category: formCategory,
       platform: formPlatform,
       stage: formStage,
-      stageLabel: formStageLabel.trim() || undefined,
       deadlineDate: formDeadlineDate,
       deadlineTime: formDeadlineTime.trim() || undefined,
       deadlineLabel: formDeadlineLabel.trim() || undefined,
@@ -288,145 +262,78 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
     setSmartPasteText('');
   };
 
-  const getCategoryIcon = (category: OpportunityType) => {
-    switch (category) {
-      case 'hackathon':
-        return <Trophy className="h-3.5 w-3.5 text-orange-400" />;
-      case 'competition':
-        return <Code2 className="h-3.5 w-3.5 text-sky-400" />;
-      case 'academic':
-        return <GraduationCap className="h-3.5 w-3.5 text-amber-400" />;
-      case 'workshop':
-        return <Wrench className="h-3.5 w-3.5 text-indigo-400" />;
-      default:
-        return <Rocket className="h-3.5 w-3.5 text-emerald-400" />;
-    }
-  };
-
-  const getPlatformBadge = (platform: OpportunityPlatform) => {
-    const formatted = platform === 'google_form' ? 'Google Form' :
-      platform === 'hackerearth' ? 'HackerEarth' :
-        platform.charAt(0).toUpperCase() + platform.slice(1);
-
-    return (
-      <span className="rounded-md border border-white/[0.08] bg-[#1a1a20] px-2 py-0.5 text-[10px] font-mono text-zinc-300">
-        {formatted}
-      </span>
-    );
-  };
-
   return (
     <div className="space-y-6">
-      {/* Top Banner */}
-      <div className="card-chai p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3.5">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-500/10 border border-orange-500/20 text-orange-400">
-            <Rocket className="h-5 w-5" />
+      {/* Clean, Elegant Header */}
+      <div className="card-chai p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2">
+            <span className="rounded-full bg-white/[0.06] border border-white/[0.08] px-2.5 py-0.5 text-[11px] font-mono text-zinc-400">
+              Schedule & Events
+            </span>
+            <span className="text-xs text-zinc-500">
+              {opportunities.filter(o => o.stage !== 'completed').length} active
+            </span>
           </div>
-          <div>
-            <div className="flex items-center gap-2.5">
-              <span className="text-xs font-semibold tracking-wide uppercase text-orange-400">
-                Launchpad // Opportunity & Schedule Command
-              </span>
-              <span className="rounded-full bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 text-[10px] font-mono text-emerald-300 flex items-center gap-1">
-                <ShieldCheck className="h-3 w-3" />
-                <span>Custom Deadlines & Timings • 100% Local</span>
-              </span>
-            </div>
-            <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
-              Track custom deadlines, workshop hours, contest slots, and lab exams. Pick and manage dates freely with zero hardcoded locks.
-            </p>
-          </div>
+          <h2 className="text-xl font-bold tracking-tight text-white mt-2">
+            Launchpad
+          </h2>
+          <p className="text-xs text-zinc-400 mt-1 max-w-lg leading-relaxed">
+            Manage upcoming hackathons, contests, workshops, and college exams.
+          </p>
         </div>
 
-        <div className="flex items-center gap-2.5 self-end sm:self-center">
+        <div className="flex items-center gap-2.5 self-stretch sm:self-auto justify-end">
           <button
             onClick={() => setIsSmartPasteOpen(true)}
-            className="flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#18181c] hover:bg-[#202026] text-zinc-300 hover:text-white px-3 py-2 text-xs font-medium transition-all"
-            title="Paste confirmation snippet from WhatsApp or email"
+            className="flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#18181c] hover:bg-[#202026] text-zinc-300 hover:text-white px-3.5 py-2 text-xs font-medium transition-all"
           >
-            <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+            <Sparkles className="h-3.5 w-3.5 text-zinc-400" />
             <span>Smart Paste</span>
           </button>
           <button
             onClick={() => setIsAddModalOpen(true)}
             className="flex items-center gap-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white px-3.5 py-2 text-xs font-semibold shadow-xs transition-all"
           >
-            <Plus className="h-4 w-4" />
-            <span>New Opportunity</span>
+            <Plus className="h-3.5 w-3.5" />
+            <span>New Event</span>
           </button>
         </div>
       </div>
 
-      {/* Metric Dials Strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="card-chai p-4">
-          <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider">Active Pipeline</span>
-          <div className="mt-1 flex items-baseline gap-2">
-            <span className="text-2xl font-bold font-mono text-white">{metrics.active}</span>
-            <span className="text-xs text-zinc-400">/ {metrics.total} Registered</span>
-          </div>
-        </div>
-
-        <div className="card-chai p-4">
-          <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider">Due This Week</span>
-          <div className="mt-1 flex items-baseline gap-2">
-            <span className={`text-2xl font-bold font-mono ${metrics.urgent > 0 ? 'text-rose-400' : 'text-emerald-400'}`}>
-              {metrics.urgent}
-            </span>
-            <span className="text-xs text-zinc-400">Critical Deadlines</span>
-          </div>
-        </div>
-
-        <div className="card-chai p-4">
-          <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider">Workshops & Events</span>
-          <div className="mt-1 flex items-baseline gap-2">
-            <span className="text-2xl font-bold font-mono text-indigo-400">{metrics.workshops}</span>
-            <span className="text-xs text-zinc-400">Active Sessions</span>
-          </div>
-        </div>
-
-        <div className="card-chai p-4">
-          <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider">College & Vivas</span>
-          <div className="mt-1 flex items-baseline gap-2">
-            <span className="text-2xl font-bold font-mono text-amber-400">{metrics.academics}</span>
-            <span className="text-xs text-zinc-400">Lab Milestones</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Filter and Search Bar */}
-      <div className="card-chai p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3.5">
+      {/* Clean Filter Bar */}
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         {/* Category Pills */}
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1">
           {(
             [
-              { key: 'all', label: 'All Opportunities' },
-              { key: 'workshop', label: 'Workshops & Events' },
-              { key: 'competition', label: 'Contests / Kaggle' },
+              { key: 'all', label: 'All' },
+              { key: 'workshop', label: 'Workshops' },
+              { key: 'competition', label: 'Contests' },
               { key: 'hackathon', label: 'Hackathons' },
-              { key: 'academic', label: 'College Vivas & Labs' }
+              { key: 'academic', label: 'College Vivas' }
             ] as const
           ).map(tab => (
             <button
               key={tab.key}
               onClick={() => setSelectedCategory(tab.key)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${selectedCategory === tab.key
-                ? 'bg-orange-500 text-white font-semibold shadow-xs'
-                : 'text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.04]'
-                }`}
+              className={`px-3 py-1.5 rounded-md text-xs transition-colors ${
+                selectedCategory === tab.key
+                  ? 'bg-[#222228] text-white font-medium border border-white/[0.1]'
+                  : 'text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.03]'
+              }`}
             >
               {tab.label}
             </button>
           ))}
         </div>
 
-        {/* Stage Filter & Search Input */}
-        <div className="flex items-center gap-2.5 w-full md:w-auto">
+        {/* Stage & Search */}
+        <div className="flex items-center gap-2">
           <select
             value={selectedStage}
             onChange={e => setSelectedStage(e.target.value as OpportunityStage | 'all')}
-            className="rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-1.5 text-xs text-zinc-300 focus:outline-hidden font-mono"
+            className="rounded-md border border-white/[0.08] bg-[#141417] px-2.5 py-1.5 text-xs text-zinc-300 focus:outline-hidden font-mono"
           >
             <option value="all">All Stages</option>
             {STAGES.map(s => (
@@ -434,175 +341,140 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
             ))}
           </select>
 
-          <div className="relative flex-1 md:w-60">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-500" />
+          <div className="relative w-full sm:w-60">
+            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-500" />
             <input
               type="text"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              placeholder="Search title, platform, team..."
-              className="w-full rounded-lg border border-white/[0.08] bg-[#141417] pl-8 pr-3 py-1.5 text-xs text-zinc-200 placeholder-zinc-500 focus:border-orange-500/40 focus:outline-hidden transition-colors"
+              placeholder="Search events..."
+              className="w-full rounded-md border border-white/[0.08] bg-[#141417] pl-8 pr-2.5 py-1.5 text-xs text-zinc-200 placeholder-zinc-500 focus:border-white/[0.2] focus:outline-hidden transition-colors"
             />
           </div>
         </div>
       </div>
 
-      {/* Opportunity Cards Grid with Priority Month Sections */}
+      {/* Cards Grid */}
       {(() => {
         const renderCard = (opp: OpportunityItem) => {
           const daysLeft = getDaysLeft(opp.deadlineDate);
           const isOverdue = daysLeft < 0;
-          const isUrgent = daysLeft >= 0 && daysLeft <= 3;
-          const isSoon = daysLeft > 3 && daysLeft <= 7;
+          const isDueSoon = daysLeft >= 0 && daysLeft <= 3;
           const isCompleted = opp.stage === 'completed';
 
           return (
             <div
               key={opp.id}
-              className={`card-chai p-5 rounded-2xl flex flex-col justify-between transition-all duration-200 hover:border-white/[0.18] hover:shadow-xl hover:translate-y-[-2px] group relative ${
-                isCompleted ? 'opacity-65' : ''
+              className={`card-chai p-5 rounded-xl flex flex-col justify-between transition-all duration-150 hover:border-white/[0.14] group ${
+                isCompleted ? 'opacity-50' : ''
               }`}
             >
-              <div>
-                {/* Card Top: Platform + Category on Left, Countdown on Right */}
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="flex items-center gap-1 text-[11px] font-mono text-zinc-300">
-                      {getCategoryIcon(opp.category)}
+              <div className="space-y-3">
+                {/* Header: Platform & Days Left */}
+                <div className="flex items-center justify-between text-xs text-zinc-400">
+                  <div className="flex items-center gap-2">
+                    <span className="font-medium text-zinc-300 capitalize">
+                      {opp.platform === 'google_form' ? 'Google Form' : opp.platform}
                     </span>
-                    {getPlatformBadge(opp.platform)}
+                    <span className="text-zinc-600">•</span>
+                    <span className="text-zinc-500 capitalize">{opp.category}</span>
                     {opp.teamName && (
-                      <span className="flex items-center gap-1 rounded-md border border-white/[0.06] bg-white/[0.02] px-1.5 py-0.5 text-[10px] font-mono text-zinc-400 truncate max-w-[110px]">
-                        <Users className="h-2.5 w-2.5 text-zinc-500" />
-                        <span className="truncate">{opp.teamName}</span>
-                      </span>
+                      <>
+                        <span className="text-zinc-600">•</span>
+                        <span className="text-zinc-500 truncate max-w-[110px]">{opp.teamName}</span>
+                      </>
                     )}
                   </div>
 
-                  {/* Countdown Urgency Badge */}
-                  <div className="shrink-0">
-                    {isCompleted ? (
-                      <span className="rounded-full bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 text-[10px] font-mono text-emerald-300 font-medium">
-                        ✓ Completed
-                      </span>
-                    ) : isOverdue ? (
-                      <span className="rounded-full bg-zinc-800 border border-zinc-700 px-2 py-0.5 text-[10px] font-mono text-zinc-400">
-                        Closed
-                      </span>
-                    ) : isUrgent ? (
-                      <span className="rounded-full bg-rose-500/15 border border-rose-500/30 px-2.5 py-0.5 text-[10px] font-mono text-rose-300 font-bold animate-pulse flex items-center gap-1">
-                        <AlertTriangle className="h-2.5 w-2.5" />
-                        <span>{daysLeft === 0 ? 'Due Today!' : `In ${daysLeft}d!`}</span>
-                      </span>
-                    ) : isSoon ? (
-                      <span className="rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-[10px] font-mono text-amber-300 font-medium">
-                        In {daysLeft} Days
-                      </span>
-                    ) : (
-                      <span className="rounded-full bg-white/[0.04] border border-white/[0.08] px-2 py-0.5 text-[10px] font-mono text-zinc-300">
-                        In {daysLeft} Days
-                      </span>
-                    )}
-                  </div>
+                  <span className={`font-mono text-[11px] ${
+                    isCompleted 
+                      ? 'text-zinc-500' 
+                      : isOverdue 
+                      ? 'text-zinc-500' 
+                      : isDueSoon 
+                      ? 'text-rose-400 font-medium' 
+                      : 'text-zinc-400'
+                  }`}>
+                    {isCompleted ? 'Done' : isOverdue ? 'Passed' : daysLeft === 0 ? 'Today' : `${daysLeft}d left`}
+                  </span>
                 </div>
 
                 {/* Title */}
-                <h3 className={`mt-3 text-base font-bold tracking-tight leading-snug group-hover:text-orange-300 transition-colors ${
-                  isCompleted ? 'line-through text-zinc-400' : 'text-white'
+                <h3 className={`text-base font-semibold tracking-tight text-white leading-snug ${
+                  isCompleted ? 'line-through text-zinc-500' : ''
                 }`}>
                   {opp.title}
                 </h3>
 
-                {/* Active Round & Deadline */}
-                <div className="mt-3 space-y-2">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-mono uppercase text-zinc-500">Round:</span>
-                    <div className="flex items-center gap-1.5 rounded-md bg-orange-500/10 border border-orange-500/25 px-2 py-0.5 text-xs font-medium text-orange-300">
-                      <span className="h-1.5 w-1.5 rounded-full bg-orange-400 shrink-0" />
-                      <select
-                        value={opp.stage}
-                        onClick={(e) => e.stopPropagation()}
-                        onChange={(e) => {
-                          e.stopPropagation();
-                          updateOpportunity(opp.id, { stage: e.target.value as OpportunityStage });
-                        }}
-                        className="bg-transparent font-medium text-orange-200 focus:outline-hidden cursor-pointer text-xs pr-1"
-                        title="Click to update round/stage"
-                      >
-                        {STAGES.map(s => (
-                          <option key={s.key} value={s.key} className="bg-[#18181c] text-zinc-200">
-                            {opp.stage === s.key && opp.stageLabel ? opp.stageLabel : s.label}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
+                {/* Stage Selector (Subtle, sleek, no loud "ROUND:" label or neon orange box) */}
+                <div className="pt-0.5">
+                  <div className="inline-flex items-center gap-1.5 rounded-md bg-white/[0.03] border border-white/[0.08] px-2.5 py-1 text-xs text-zinc-300">
+                    <span className={`h-1.5 w-1.5 rounded-full ${isCompleted ? 'bg-zinc-500' : 'bg-emerald-400'}`} />
+                    <select
+                      value={opp.stage}
+                      onChange={(e) => {
+                        e.stopPropagation();
+                        updateOpportunity(opp.id, { stage: e.target.value as OpportunityStage });
+                      }}
+                      className="bg-transparent font-medium text-zinc-300 hover:text-white focus:outline-hidden cursor-pointer text-xs pr-1"
+                    >
+                      {STAGES.map(s => (
+                        <option key={s.key} value={s.key} className="bg-[#18181c] text-zinc-200">
+                          {opp.stage === s.key && opp.stageLabel ? opp.stageLabel : s.label}
+                        </option>
+                      ))}
+                    </select>
                   </div>
+                </div>
 
-                  {/* Target Deadline with Time */}
-                  <div className="flex items-center gap-1.5 text-xs font-mono text-zinc-400 flex-wrap">
+                {/* Date & Timing Information (Clean, no 'Target:' prefix) */}
+                <div className="space-y-1.5 pt-1">
+                  <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
                     <Calendar className="h-3.5 w-3.5 text-zinc-500 shrink-0" />
-                    <span>Target: {opp.deadlineDate}</span>
-                    {opp.deadlineTime && (
-                      <span className="text-orange-400/90 font-medium bg-orange-500/10 px-1.5 py-0.2 rounded border border-orange-500/20">
-                        @{opp.deadlineTime}
-                      </span>
-                    )}
-                    {opp.deadlineLabel && (
-                      <span className="text-zinc-500 text-[11px] truncate">• {opp.deadlineLabel}</span>
-                    )}
+                    <span>{opp.deadlineDate}</span>
+                    {opp.deadlineTime && <span className="text-zinc-500">@{opp.deadlineTime}</span>}
                   </div>
 
-                  {/* Event Timing Banner (Especially for workshops, contests, exams) */}
-                  {(opp.eventDate || opp.eventStartTime || opp.eventTimingLabel) && (
-                    <div className="flex items-center gap-1.5 text-xs font-mono text-amber-300/95 bg-amber-500/10 border border-amber-500/25 px-2 py-1 rounded-md flex-wrap mt-1">
-                      <Clock className="h-3.5 w-3.5 text-amber-400 shrink-0" />
-                      <span className="font-semibold text-amber-400">Session:</span>
+                  {(opp.eventDate || opp.eventTimingLabel || opp.eventStartTime) && (
+                    <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
+                      <Clock className="h-3.5 w-3.5 text-zinc-500 shrink-0" />
                       <span>
-                        {opp.eventDate ? `${opp.eventDate}` : ''}
-                        {opp.eventTimingLabel 
-                          ? ` • ${opp.eventTimingLabel}`
-                          : opp.eventStartTime 
-                          ? ` • ${opp.eventStartTime}${opp.eventEndTime ? ` – ${opp.eventEndTime}` : ''}`
-                          : ''}
+                        {opp.eventDate ? `${opp.eventDate} ` : ''}
+                        {opp.eventTimingLabel || (opp.eventStartTime ? `${opp.eventStartTime} – ${opp.eventEndTime}` : '')}
                       </span>
                     </div>
                   )}
 
                   {opp.notes && (
-                    <p className="text-xs text-zinc-400 line-clamp-2 mt-1 leading-relaxed">
+                    <p className="text-xs text-zinc-500 line-clamp-2 pt-1 leading-relaxed">
                       {opp.notes}
                     </p>
                   )}
                 </div>
               </div>
 
-              {/* Card Footer: Portal Link, Deck, Edit, Next, Delete */}
-              <div className="mt-4 pt-3.5 border-t border-white/[0.06] flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5 min-w-0">
-                  {opp.portalUrl ? (
+              {/* Actions: Clean & Understated (NO "Local Only" anywhere!) */}
+              <div className="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  {opp.portalUrl && (
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
                         window.open(opp.portalUrl, '_blank', 'noopener,noreferrer');
                       }}
-                      className="flex items-center gap-1 text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-[#202028] hover:bg-orange-500 text-zinc-200 hover:text-white transition-all border border-white/[0.08] shadow-xs"
-                      title="Open registration/submission portal"
+                      className="flex items-center gap-1 text-xs font-medium px-2.5 py-1.5 rounded-md bg-white/[0.06] hover:bg-white/[0.1] text-zinc-200 transition-colors border border-white/[0.08]"
                     >
-                      <ExternalLink className="h-3 w-3" />
+                      <ExternalLink className="h-3 w-3 text-zinc-400" />
                       <span>Portal</span>
                     </button>
-                  ) : (
-                    <span className="text-[10px] font-mono text-zinc-600">Local Only</span>
                   )}
-
                   {opp.submissionUrl && (
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
                         window.open(opp.submissionUrl, '_blank', 'noopener,noreferrer');
                       }}
-                      className="flex items-center gap-1 text-xs px-2 py-1.5 rounded-lg text-zinc-400 hover:text-zinc-200 transition-colors"
-                      title="Open deck or repo"
+                      className="flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.04] transition-colors"
                     >
                       <FileText className="h-3 w-3" />
                       <span>Deck</span>
@@ -610,41 +482,28 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
                   )}
                 </div>
 
-                <div className="flex items-center gap-1.5 shrink-0">
-                  {/* EDIT BUTTON */}
+                <div className="flex items-center gap-1 ml-auto">
                   <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      openEditModal(opp);
-                    }}
-                    className="flex items-center gap-1 text-xs font-medium px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-orange-500/20 text-zinc-300 hover:text-orange-300 transition-all border border-white/[0.06] hover:border-orange-500/30"
-                    title="Edit event date, deadline & timings"
+                    onClick={() => openEditModal(opp)}
+                    className="p-1.5 text-zinc-400 hover:text-white hover:bg-white/[0.06] rounded-md transition-colors"
+                    title="Edit event and timings"
                   >
                     <FileEdit className="h-3.5 w-3.5" />
-                    <span>Edit</span>
                   </button>
 
-                  {/* ADVANCE STAGE BUTTON */}
                   <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      cycleOpportunityStage(opp.id);
-                    }}
-                    className="flex items-center gap-1 text-xs font-medium px-2 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 hover:text-white transition-all border border-white/[0.06]"
-                    title="Advance to next round"
+                    onClick={() => cycleOpportunityStage(opp.id)}
+                    className="flex items-center gap-1 text-xs px-2 py-1 text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.04] rounded-md transition-colors"
+                    title="Advance stage"
                   >
                     <span>Next</span>
                     <ChevronRight className="h-3 w-3" />
                   </button>
 
-                  {/* DELETE BUTTON */}
                   <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      deleteOpportunity(opp.id);
-                    }}
-                    className="p-1.5 text-zinc-600 hover:text-rose-400 transition-colors rounded-md"
-                    title="Delete opportunity"
+                    onClick={() => deleteOpportunity(opp.id)}
+                    className="p-1.5 text-zinc-500 hover:text-rose-400 hover:bg-rose-500/10 rounded-md transition-colors"
+                    title="Delete"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -655,82 +514,62 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
         };
 
         return (
-          <div className="space-y-8">
-            {/* Priority Section: Due This Month */}
+          <div className="space-y-7">
+            {/* Active Deadlines */}
             {dueThisMonth.length > 0 && (
               <div>
-                <div className="flex items-center justify-between pb-3 border-b border-white/[0.06] mb-4">
-                  <div className="flex items-center gap-2.5">
-                    <div className="h-2.5 w-2.5 rounded-full bg-rose-500 animate-pulse" />
-                    <h3 className="text-sm font-bold tracking-tight text-white flex items-center gap-2">
-                      <span>Due This Month</span>
-                      <span className="rounded-full bg-rose-500/10 border border-rose-500/20 px-2 py-0.5 text-[10px] font-mono text-rose-300">
-                        Priority ({dueThisMonth.length})
-                      </span>
-                    </h3>
-                  </div>
-                  <span className="text-xs text-zinc-500 font-mono">Immediate Deadlines</span>
+                <div className="flex items-center justify-between pb-2.5 border-b border-white/[0.06] mb-4">
+                  <h3 className="text-sm font-semibold text-zinc-200">
+                    Active Deadlines ({dueThisMonth.length})
+                  </h3>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {dueThisMonth.map(renderCard)}
                 </div>
               </div>
             )}
 
-            {/* Section 2: Upcoming Pipeline */}
+            {/* Upcoming & Beyond */}
             {upcomingLater.length > 0 && (
               <div>
-                <div className="flex items-center justify-between pb-3 border-b border-white/[0.06] mb-4">
-                  <div className="flex items-center gap-2.5">
-                    <Calendar className="h-4 w-4 text-orange-400" />
-                    <h3 className="text-sm font-bold tracking-tight text-white flex items-center gap-2">
-                      <span>Upcoming & Beyond</span>
-                      <span className="rounded-full bg-white/[0.06] border border-white/[0.08] px-2 py-0.5 text-[10px] font-mono text-zinc-400">
-                        {upcomingLater.length}
-                      </span>
-                    </h3>
-                  </div>
-                  <span className="text-xs text-zinc-500 font-mono">Future Rounds & Events</span>
+                <div className="flex items-center justify-between pb-2.5 border-b border-white/[0.06] mb-4">
+                  <h3 className="text-sm font-semibold text-zinc-200">
+                    Upcoming ({upcomingLater.length})
+                  </h3>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {upcomingLater.map(renderCard)}
                 </div>
               </div>
             )}
 
-            {/* Section 3: Past Due / Closed */}
+            {/* Past Due / Closed */}
             {overdue.length > 0 && (
               <div>
-                <div className="flex items-center justify-between pb-3 border-b border-white/[0.06] mb-4">
-                  <div className="flex items-center gap-2.5">
-                    <AlertTriangle className="h-4 w-4 text-zinc-500" />
-                    <h3 className="text-sm font-bold tracking-tight text-zinc-400 flex items-center gap-2">
-                      <span>Past Due / Closed</span>
-                      <span className="rounded-full bg-zinc-800 border border-zinc-700 px-2 py-0.5 text-[10px] font-mono text-zinc-400">
-                        {overdue.length}
-                      </span>
-                    </h3>
-                  </div>
+                <div className="flex items-center justify-between pb-2.5 border-b border-white/[0.06] mb-4">
+                  <h3 className="text-sm font-semibold text-zinc-400">
+                    Past Due ({overdue.length})
+                  </h3>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {overdue.map(renderCard)}
                 </div>
               </div>
             )}
 
-            {/* Section 4: Completed & Archived */}
+            {/* Completed */}
             {completedList.length > 0 && (
               <div className="pt-2">
                 <button
                   onClick={() => setShowCompleted(!showCompleted)}
-                  className="flex items-center gap-2 text-xs font-semibold text-zinc-400 hover:text-zinc-200 transition-colors pb-3 border-b border-white/[0.06] w-full"
+                  className="flex items-center gap-2 text-xs font-medium text-zinc-400 hover:text-zinc-200 transition-colors pb-2.5 border-b border-white/[0.06] w-full"
                 >
-                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                  <CheckCircle2 className="h-4 w-4 text-zinc-500" />
                   <span>Completed & Archived ({completedList.length})</span>
                   <ChevronDown className={`h-4 w-4 transition-transform ml-auto ${showCompleted ? 'rotate-180' : ''}`} />
                 </button>
                 {showCompleted && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
                     {completedList.map(renderCard)}
                   </div>
                 )}
@@ -738,11 +577,10 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
             )}
 
             {filteredOpportunities.length === 0 && (
-              <div className="card-chai p-12 text-center">
-                <Rocket className="h-8 w-8 text-zinc-600 mx-auto mb-3" />
-                <h4 className="text-sm font-semibold text-zinc-300">No applications match your filter</h4>
+              <div className="card-chai p-12 text-center rounded-xl">
+                <h4 className="text-sm font-semibold text-zinc-300">No events found</h4>
                 <p className="text-xs text-zinc-500 mt-1 max-w-sm mx-auto">
-                  Add your upcoming workshops, hackathons, Kaggle contests, or college exam dates using the button above.
+                  Add your upcoming workshops, hackathons, contests, or exam dates using the button above.
                 </p>
               </div>
             )}
@@ -750,10 +588,10 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
         );
       })()}
 
-      {/* Modal 1: New Opportunity Form */}
+      {/* Modal 1: New Event Form */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
-          <div className="card-chai w-full max-w-xl p-6 relative max-h-[90vh] overflow-y-auto">
+          <div className="card-chai w-full max-w-lg p-6 relative max-h-[90vh] overflow-y-auto rounded-xl">
             <button
               onClick={() => setIsAddModalOpen(false)}
               className="absolute top-4 right-4 text-zinc-400 hover:text-white transition-colors"
@@ -761,30 +599,27 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
               <X className="h-5 w-5" />
             </button>
 
-            <div className="flex items-center gap-2.5 mb-5 pb-3.5 border-b border-white/[0.06]">
-              <Rocket className="h-5 w-5 text-orange-400" />
-              <div>
-                <h3 className="text-sm font-bold text-white">Add Opportunity or Workshop</h3>
-                <p className="text-xs text-zinc-500">Pick deadlines, session hours, platforms, and teams locally.</p>
-              </div>
+            <div className="mb-5 pb-3 border-b border-white/[0.06]">
+              <h3 className="text-base font-semibold text-white">Add Event</h3>
+              <p className="text-xs text-zinc-400 mt-0.5">Track registration deadlines and session hours.</p>
             </div>
 
             <form onSubmit={handleCreateOpportunity} className="space-y-4">
               <div>
                 <label className="block text-xs font-medium text-zinc-300 mb-1.5">
-                  Event / Opportunity Title *
+                  Title *
                 </label>
                 <input
                   type="text"
                   required
                   value={formTitle}
                   onChange={e => setFormTitle(e.target.value)}
-                  placeholder="e.g. AWS GenAI Workshop / Smart India Hackathon / Codeforces Contest"
-                  className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:border-orange-500/40 focus:outline-hidden"
+                  placeholder="e.g. AWS GenAI Workshop / Codeforces Contest"
+                  className="w-full rounded-md border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-white placeholder-zinc-500 focus:border-white/[0.2] focus:outline-hidden"
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-zinc-300 mb-1.5">
                     Category
@@ -792,9 +627,9 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
                   <select
                     value={formCategory}
                     onChange={e => setFormCategory(e.target.value as OpportunityType)}
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-zinc-200 focus:outline-hidden font-mono"
+                    className="w-full rounded-md border border-white/[0.08] bg-[#141417] px-2.5 py-2 text-xs text-zinc-200 focus:outline-hidden font-mono"
                   >
-                    <option value="workshop">Workshop / Conference</option>
+                    <option value="workshop">Workshop</option>
                     <option value="competition">Contest / Competition</option>
                     <option value="hackathon">Hackathon</option>
                     <option value="academic">College Lab / Viva</option>
@@ -809,7 +644,7 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
                   <select
                     value={formPlatform}
                     onChange={e => setFormPlatform(e.target.value as OpportunityPlatform)}
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-zinc-200 focus:outline-hidden font-mono"
+                    className="w-full rounded-md border border-white/[0.08] bg-[#141417] px-2.5 py-2 text-xs text-zinc-200 focus:outline-hidden font-mono"
                   >
                     <option value="google_form">Google Form / Workshop Link</option>
                     <option value="unstop">Unstop</option>
@@ -826,10 +661,9 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
                   <label className="block text-xs font-medium text-zinc-300">
-                    Registration / Critical Deadline *
+                    Deadline Date & Time *
                   </label>
                   <div className="flex items-center gap-1">
-                    <span className="text-[10px] text-zinc-500 font-mono">Quick Pick:</span>
                     {[
                       { label: 'Today', days: 0 },
                       { label: 'Tomorrow', days: 1 },
@@ -841,7 +675,7 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
                         key={p.label}
                         type="button"
                         onClick={() => setFormDeadlineDate(p.days === -1 ? getEndOfMonth() : getQuickDate(p.days))}
-                        className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-white/[0.04] hover:bg-orange-500/20 text-zinc-400 hover:text-orange-300 border border-white/[0.06] transition-colors"
+                        className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-white/[0.04] hover:bg-white/[0.08] text-zinc-400 hover:text-zinc-200 border border-white/[0.06] transition-colors"
                       >
                         {p.label}
                       </button>
@@ -849,14 +683,14 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <div className="sm:col-span-1">
                     <input
                       type="date"
                       required
                       value={formDeadlineDate}
                       onChange={e => setFormDeadlineDate(e.target.value)}
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-zinc-200 focus:outline-hidden font-mono"
+                      className="w-full rounded-md border border-white/[0.08] bg-[#141417] px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-hidden font-mono"
                     />
                   </div>
                   <div>
@@ -864,8 +698,7 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
                       type="time"
                       value={formDeadlineTime}
                       onChange={e => setFormDeadlineTime(e.target.value)}
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-zinc-200 focus:outline-hidden font-mono"
-                      title="Deadline Time"
+                      className="w-full rounded-md border border-white/[0.08] bg-[#141417] px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-hidden font-mono"
                     />
                   </div>
                   <div>
@@ -873,31 +706,22 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
                       type="text"
                       value={formDeadlineLabel}
                       onChange={e => setFormDeadlineLabel(e.target.value)}
-                      placeholder="Label e.g. Reg Closes"
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-hidden"
+                      placeholder="e.g. Reg Closes"
+                      className="w-full rounded-md border border-white/[0.08] bg-[#141417] px-2.5 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-hidden"
                     />
                   </div>
                 </div>
               </div>
 
-              {/* Event / Session Timings (Crucial for Workshops, Contests & Vivas) */}
-              <div className="rounded-xl border border-white/[0.08] bg-[#101013] p-3.5 space-y-2.5">
+              {/* Event / Session Timings */}
+              <div className="rounded-lg border border-white/[0.08] bg-[#101013] p-3 space-y-2">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Clock className="h-4 w-4 text-amber-400" />
-                    <div>
-                      <h4 className="text-xs font-semibold text-white">Event / Session Timings</h4>
-                      <p className="text-[11px] text-zinc-500">Workshop hours, contest slots, or exam timing</p>
-                    </div>
-                  </div>
-
-                  {/* Timing Presets */}
-                  <div className="hidden sm:flex items-center gap-1">
+                  <span className="text-xs font-medium text-zinc-300">Session Hours (Optional)</span>
+                  <div className="flex items-center gap-1">
                     {[
                       { label: 'Morning (10-1)', start: '10:00', end: '13:00', text: '10:00 AM – 01:00 PM' },
                       { label: 'Afternoon (2-5)', start: '14:00', end: '17:00', text: '02:00 PM – 05:00 PM' },
-                      { label: 'Contest (8-10)', start: '20:00', end: '22:15', text: '08:00 PM – 10:15 PM' },
-                      { label: 'Full Day (9-5)', start: '09:00', end: '17:00', text: '09:00 AM – 05:00 PM' }
+                      { label: 'Contest (8-10)', start: '20:00', end: '22:15', text: '08:00 PM – 10:15 PM' }
                     ].map(t => (
                       <button
                         key={t.label}
@@ -907,7 +731,7 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
                           setFormEventEndTime(t.end);
                           setFormEventTimingLabel(t.text);
                         }}
-                        className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-white/[0.04] hover:bg-amber-500/20 text-zinc-400 hover:text-amber-300 border border-white/[0.06] transition-colors"
+                        className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-white/[0.04] hover:bg-white/[0.08] text-zinc-400 hover:text-zinc-200 border border-white/[0.06] transition-colors"
                       >
                         {t.label}
                       </button>
@@ -915,56 +739,45 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <div>
-                    <label className="block text-[11px] font-medium text-zinc-400 mb-1">
-                      Event / Session Date
-                    </label>
                     <input
                       type="date"
                       value={formEventDate}
                       onChange={e => setFormEventDate(e.target.value)}
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-1.5 text-xs text-zinc-200 focus:outline-hidden font-mono"
+                      placeholder="Event date"
+                      className="w-full rounded-md border border-white/[0.08] bg-[#141417] px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-hidden font-mono"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-medium text-zinc-400 mb-1">
-                      Start Time
-                    </label>
                     <input
                       type="time"
                       value={formEventStartTime}
-                      onChange={e => {
-                        setFormEventStartTime(e.target.value);
-                        if (!formEventTimingLabel) setFormEventTimingLabel(e.target.value);
-                      }}
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-1.5 text-xs text-zinc-200 focus:outline-hidden font-mono"
+                      onChange={e => setFormEventStartTime(e.target.value)}
+                      className="w-full rounded-md border border-white/[0.08] bg-[#141417] px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-hidden font-mono"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-medium text-zinc-400 mb-1">
-                      Timing Label / End Time
-                    </label>
                     <input
                       type="text"
                       value={formEventTimingLabel}
                       onChange={e => setFormEventTimingLabel(e.target.value)}
                       placeholder="e.g. 10:00 AM – 04:00 PM"
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-hidden font-mono"
+                      className="w-full rounded-md border border-white/[0.08] bg-[#141417] px-2.5 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-hidden font-mono"
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-zinc-300 mb-1.5">
-                    Current Stage
+                    Stage
                   </label>
                   <select
                     value={formStage}
                     onChange={e => setFormStage(e.target.value as OpportunityStage)}
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-zinc-200 focus:outline-hidden font-mono"
+                    className="w-full rounded-md border border-white/[0.08] bg-[#141417] px-2.5 py-2 text-xs text-zinc-200 focus:outline-hidden font-mono"
                   >
                     {STAGES.map(s => (
                       <option key={s.key} value={s.key}>{s.label}</option>
@@ -974,87 +787,44 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
 
                 <div>
                   <label className="block text-xs font-medium text-zinc-300 mb-1.5">
-                    Stage Sub-label (Optional)
-                  </label>
-                  <input
-                    type="text"
-                    value={formStageLabel}
-                    onChange={e => setFormStageLabel(e.target.value)}
-                    placeholder="e.g. PPT Round / Entry Pass"
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-hidden"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
-                    Priority Level
-                  </label>
-                  <select
-                    value={formPriority}
-                    onChange={e => setFormPriority(e.target.value as 'high' | 'normal' | 'low')}
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-zinc-200 focus:outline-hidden font-mono"
-                  >
-                    <option value="high">High Priority</option>
-                    <option value="normal">Normal</option>
-                    <option value="low">Low Priority</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div>
-                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
-                    Portal / Registration URL
+                    Portal Link (Optional)
                   </label>
                   <input
                     type="url"
                     value={formPortalUrl}
                     onChange={e => setFormPortalUrl(e.target.value)}
-                    placeholder="https://forms.gle/... or unstop.com/..."
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-hidden"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
-                    Submission / Deck / Notes Link
-                  </label>
-                  <input
-                    type="url"
-                    value={formSubmissionUrl}
-                    onChange={e => setFormSubmissionUrl(e.target.value)}
-                    placeholder="https://canva.com/... or github.com/..."
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-hidden"
+                    placeholder="https://..."
+                    className="w-full rounded-md border border-white/[0.08] bg-[#141417] px-2.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-hidden"
                   />
                 </div>
               </div>
 
               <div>
                 <label className="block text-xs font-medium text-zinc-300 mb-1.5">
-                  Notes, Key Timings & Deliverables
+                  Notes
                 </label>
                 <textarea
                   rows={2}
                   value={formNotes}
                   onChange={e => setFormNotes(e.target.value)}
-                  placeholder="e.g. Venue: Audi 2, speaker details, laptop required..."
-                  className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-hidden"
+                  placeholder="Notes, requirements, venue..."
+                  className="w-full rounded-md border border-white/[0.08] bg-[#141417] p-2.5 text-xs text-white placeholder-zinc-500 focus:outline-hidden"
                 />
               </div>
 
-              <div className="pt-3 border-t border-white/[0.06] flex items-center justify-end gap-2.5">
+              <div className="pt-2 border-t border-white/[0.06] flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="px-4 py-2 rounded-lg text-xs font-medium text-zinc-400 hover:text-white hover:bg-white/[0.04] transition-colors"
+                  className="px-3 py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-white transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold shadow-xs transition-all"
+                  className="px-4 py-1.5 rounded-md bg-white text-black hover:bg-zinc-200 text-xs font-semibold transition-all"
                 >
-                  Save Opportunity
+                  Save Event
                 </button>
               </div>
             </form>
@@ -1062,10 +832,10 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
         </div>
       )}
 
-      {/* Modal 2: EDIT OPPORTUNITY & MANAGE DEADLINES (Zero Hardcoding!) */}
+      {/* Modal 2: Edit Event Form */}
       {editingOpp && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
-          <div className="card-chai w-full max-w-xl p-6 relative max-h-[90vh] overflow-y-auto">
+          <div className="card-chai w-full max-w-lg p-6 relative max-h-[90vh] overflow-y-auto rounded-xl">
             <button
               onClick={() => setEditingOpp(null)}
               className="absolute top-4 right-4 text-zinc-400 hover:text-white transition-colors"
@@ -1073,29 +843,26 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
               <X className="h-5 w-5" />
             </button>
 
-            <div className="flex items-center gap-2.5 mb-5 pb-3.5 border-b border-white/[0.06]">
-              <FileEdit className="h-5 w-5 text-orange-400" />
-              <div>
-                <h3 className="text-sm font-bold text-white">Manage & Edit Event Details</h3>
-                <p className="text-xs text-zinc-500">Pick custom deadlines, change timings, or advance status.</p>
-              </div>
+            <div className="mb-5 pb-3 border-b border-white/[0.06]">
+              <h3 className="text-base font-semibold text-white">Edit Event</h3>
+              <p className="text-xs text-zinc-400 mt-0.5">Modify deadline date, session timing, or details.</p>
             </div>
 
             <form onSubmit={handleSaveEdit} className="space-y-4">
               <div>
                 <label className="block text-xs font-medium text-zinc-300 mb-1.5">
-                  Event / Opportunity Title *
+                  Title *
                 </label>
                 <input
                   type="text"
                   required
                   value={editTitle}
                   onChange={e => setEditTitle(e.target.value)}
-                  className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3.5 py-2 text-xs text-white focus:border-orange-500/40 focus:outline-hidden"
+                  className="w-full rounded-md border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-white focus:outline-hidden"
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-zinc-300 mb-1.5">
                     Category
@@ -1103,9 +870,9 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
                   <select
                     value={editCategory}
                     onChange={e => setEditCategory(e.target.value as OpportunityType)}
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-zinc-200 focus:outline-hidden font-mono"
+                    className="w-full rounded-md border border-white/[0.08] bg-[#141417] px-2.5 py-2 text-xs text-zinc-200 focus:outline-hidden font-mono"
                   >
-                    <option value="workshop">Workshop / Conference</option>
+                    <option value="workshop">Workshop</option>
                     <option value="competition">Contest / Competition</option>
                     <option value="hackathon">Hackathon</option>
                     <option value="academic">College Lab / Viva</option>
@@ -1120,7 +887,7 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
                   <select
                     value={editPlatform}
                     onChange={e => setEditPlatform(e.target.value as OpportunityPlatform)}
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-zinc-200 focus:outline-hidden font-mono"
+                    className="w-full rounded-md border border-white/[0.08] bg-[#141417] px-2.5 py-2 text-xs text-zinc-200 focus:outline-hidden font-mono"
                   >
                     <option value="google_form">Google Form / Workshop Link</option>
                     <option value="unstop">Unstop</option>
@@ -1137,10 +904,9 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
                   <label className="block text-xs font-medium text-zinc-300">
-                    Next Critical Deadline Date & Time *
+                    Deadline Date & Time *
                   </label>
                   <div className="flex items-center gap-1">
-                    <span className="text-[10px] text-zinc-500 font-mono">Quick Pick:</span>
                     {[
                       { label: 'Today', days: 0 },
                       { label: 'Tomorrow', days: 1 },
@@ -1152,7 +918,7 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
                         key={p.label}
                         type="button"
                         onClick={() => setEditDeadlineDate(p.days === -1 ? getEndOfMonth() : getQuickDate(p.days))}
-                        className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-white/[0.04] hover:bg-orange-500/20 text-zinc-400 hover:text-orange-300 border border-white/[0.06] transition-colors"
+                        className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-white/[0.04] hover:bg-white/[0.08] text-zinc-400 hover:text-zinc-200 border border-white/[0.06] transition-colors"
                       >
                         {p.label}
                       </button>
@@ -1160,14 +926,14 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <div>
                     <input
                       type="date"
                       required
                       value={editDeadlineDate}
                       onChange={e => setEditDeadlineDate(e.target.value)}
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-zinc-200 focus:outline-hidden font-mono"
+                      className="w-full rounded-md border border-white/[0.08] bg-[#141417] px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-hidden font-mono"
                     />
                   </div>
                   <div>
@@ -1175,8 +941,7 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
                       type="time"
                       value={editDeadlineTime}
                       onChange={e => setEditDeadlineTime(e.target.value)}
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-zinc-200 focus:outline-hidden font-mono"
-                      title="Deadline Time"
+                      className="w-full rounded-md border border-white/[0.08] bg-[#141417] px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-hidden font-mono"
                     />
                   </div>
                   <div>
@@ -1184,31 +949,22 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
                       type="text"
                       value={editDeadlineLabel}
                       onChange={e => setEditDeadlineLabel(e.target.value)}
-                      placeholder="Label e.g. Reg Closes"
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-hidden"
+                      placeholder="e.g. Reg Closes"
+                      className="w-full rounded-md border border-white/[0.08] bg-[#141417] px-2.5 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-hidden"
                     />
                   </div>
                 </div>
               </div>
 
-              {/* Event / Session Timings Section */}
-              <div className="rounded-xl border border-white/[0.08] bg-[#101013] p-3.5 space-y-2.5">
+              {/* Event / Session Timings */}
+              <div className="rounded-lg border border-white/[0.08] bg-[#101013] p-3 space-y-2">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Clock className="h-4 w-4 text-amber-400" />
-                    <div>
-                      <h4 className="text-xs font-semibold text-white">Event / Session Timings</h4>
-                      <p className="text-[11px] text-zinc-500">Workshop hours, contest slots, or exam timing</p>
-                    </div>
-                  </div>
-
-                  {/* Timing Presets */}
-                  <div className="hidden sm:flex items-center gap-1">
+                  <span className="text-xs font-medium text-zinc-300">Session Hours (Optional)</span>
+                  <div className="flex items-center gap-1">
                     {[
                       { label: 'Morning (10-1)', start: '10:00', end: '13:00', text: '10:00 AM – 01:00 PM' },
                       { label: 'Afternoon (2-5)', start: '14:00', end: '17:00', text: '02:00 PM – 05:00 PM' },
-                      { label: 'Contest (8-10)', start: '20:00', end: '22:15', text: '08:00 PM – 10:15 PM' },
-                      { label: 'Full Day (9-5)', start: '09:00', end: '17:00', text: '09:00 AM – 05:00 PM' }
+                      { label: 'Contest (8-10)', start: '20:00', end: '22:15', text: '08:00 PM – 10:15 PM' }
                     ].map(t => (
                       <button
                         key={t.label}
@@ -1218,7 +974,7 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
                           setEditEventEndTime(t.end);
                           setEditEventTimingLabel(t.text);
                         }}
-                        className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-white/[0.04] hover:bg-amber-500/20 text-zinc-400 hover:text-amber-300 border border-white/[0.06] transition-colors"
+                        className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-white/[0.04] hover:bg-white/[0.08] text-zinc-400 hover:text-zinc-200 border border-white/[0.06] transition-colors"
                       >
                         {t.label}
                       </button>
@@ -1226,56 +982,45 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <div>
-                    <label className="block text-[11px] font-medium text-zinc-400 mb-1">
-                      Event / Session Date
-                    </label>
                     <input
                       type="date"
                       value={editEventDate}
                       onChange={e => setEditEventDate(e.target.value)}
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-1.5 text-xs text-zinc-200 focus:outline-hidden font-mono"
+                      placeholder="Event date"
+                      className="w-full rounded-md border border-white/[0.08] bg-[#141417] px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-hidden font-mono"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-medium text-zinc-400 mb-1">
-                      Start Time
-                    </label>
                     <input
                       type="time"
                       value={editEventStartTime}
-                      onChange={e => {
-                        setEditEventStartTime(e.target.value);
-                        if (!editEventTimingLabel) setEditEventTimingLabel(e.target.value);
-                      }}
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-1.5 text-xs text-zinc-200 focus:outline-hidden font-mono"
+                      onChange={e => setEditEventStartTime(e.target.value)}
+                      className="w-full rounded-md border border-white/[0.08] bg-[#141417] px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-hidden font-mono"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-medium text-zinc-400 mb-1">
-                      Timing Label / End Time
-                    </label>
                     <input
                       type="text"
                       value={editEventTimingLabel}
                       onChange={e => setEditEventTimingLabel(e.target.value)}
                       placeholder="e.g. 10:00 AM – 04:00 PM"
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-hidden font-mono"
+                      className="w-full rounded-md border border-white/[0.08] bg-[#141417] px-2.5 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-hidden font-mono"
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-zinc-300 mb-1.5">
-                    Current Stage
+                    Stage
                   </label>
                   <select
                     value={editStage}
                     onChange={e => setEditStage(e.target.value as OpportunityStage)}
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-zinc-200 focus:outline-hidden font-mono"
+                    className="w-full rounded-md border border-white/[0.08] bg-[#141417] px-2.5 py-2 text-xs text-zinc-200 focus:outline-hidden font-mono"
                   >
                     {STAGES.map(s => (
                       <option key={s.key} value={s.key}>{s.label}</option>
@@ -1285,74 +1030,44 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
 
                 <div>
                   <label className="block text-xs font-medium text-zinc-300 mb-1.5">
-                    Priority Level
-                  </label>
-                  <select
-                    value={editPriority}
-                    onChange={e => setEditPriority(e.target.value as 'high' | 'normal' | 'low')}
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-zinc-200 focus:outline-hidden font-mono"
-                  >
-                    <option value="high">High Priority</option>
-                    <option value="normal">Normal</option>
-                    <option value="low">Low Priority</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div>
-                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
-                    Portal / Registration URL
+                    Portal Link (Optional)
                   </label>
                   <input
                     type="url"
                     value={editPortalUrl}
                     onChange={e => setEditPortalUrl(e.target.value)}
-                    placeholder="https://forms.gle/... or unstop.com/..."
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-hidden"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
-                    Submission / Deck / Notes Link
-                  </label>
-                  <input
-                    type="url"
-                    value={editSubmissionUrl}
-                    onChange={e => setEditSubmissionUrl(e.target.value)}
-                    placeholder="https://canva.com/... or github.com/..."
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-hidden"
+                    placeholder="https://..."
+                    className="w-full rounded-md border border-white/[0.08] bg-[#141417] px-2.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-hidden"
                   />
                 </div>
               </div>
 
               <div>
                 <label className="block text-xs font-medium text-zinc-300 mb-1.5">
-                  Notes, Key Timings & Deliverables
+                  Notes
                 </label>
                 <textarea
                   rows={2}
                   value={editNotes}
                   onChange={e => setEditNotes(e.target.value)}
-                  placeholder="e.g. Venue: Audi 2, speaker details, laptop required..."
-                  className="w-full rounded-lg border border-white/[0.08] bg-[#141417] px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-hidden"
+                  placeholder="Notes, requirements, venue..."
+                  className="w-full rounded-md border border-white/[0.08] bg-[#141417] p-2.5 text-xs text-white placeholder-zinc-500 focus:outline-hidden"
                 />
               </div>
 
-              <div className="pt-3 border-t border-white/[0.06] flex items-center justify-end gap-2.5">
+              <div className="pt-2 border-t border-white/[0.06] flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setEditingOpp(null)}
-                  className="px-4 py-2 rounded-lg text-xs font-medium text-zinc-400 hover:text-white hover:bg-white/[0.04] transition-colors"
+                  className="px-3 py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-white transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold shadow-xs transition-all"
+                  className="px-4 py-1.5 rounded-md bg-white text-black hover:bg-zinc-200 text-xs font-semibold transition-all"
                 >
-                  Update & Save
+                  Save Changes
                 </button>
               </div>
             </form>
@@ -1360,10 +1075,10 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
         </div>
       )}
 
-      {/* Modal 3: Smart Paste Snippet Parser */}
+      {/* Modal 3: Smart Paste */}
       {isSmartPasteOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
-          <div className="card-chai w-full max-w-lg p-6 relative">
+          <div className="card-chai w-full max-w-lg p-6 relative rounded-xl">
             <button
               onClick={() => setIsSmartPasteOpen(false)}
               className="absolute top-4 right-4 text-zinc-400 hover:text-white transition-colors"
@@ -1371,33 +1086,26 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
               <X className="h-5 w-5" />
             </button>
 
-            <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-white/[0.06]">
-              <Sparkles className="h-5 w-5 text-amber-400" />
-              <div>
-                <h3 className="text-sm font-bold text-white">Smart Paste (Zero Tracking)</h3>
-                <p className="text-xs text-zinc-400">
-                  Paste an email confirmation, WhatsApp announcement, or event text snippet.
-                </p>
-              </div>
+            <div className="mb-4 pb-3 border-b border-white/[0.06]">
+              <h3 className="text-base font-semibold text-white">Smart Paste</h3>
+              <p className="text-xs text-zinc-400 mt-0.5">
+                Paste an announcement or registration email.
+              </p>
             </div>
-
-            <p className="text-xs text-zinc-400 leading-relaxed mb-3">
-              Your browser will automatically detect the title, platform (Devfolio, Unstop, Kaggle, College), and deadline dates with local regex. Zero data ever touches any external server.
-            </p>
 
             <textarea
               rows={5}
               value={smartPasteText}
               onChange={e => setSmartPasteText(e.target.value)}
-              placeholder="Paste here... e.g.:&#10;'Congratulations! You are registered for HackVIT 2026 on Devfolio. Please submit your 5-slide idea deck by 2026-12-05 11:59 PM.'"
-              className="w-full rounded-lg border border-white/[0.08] bg-[#141417] p-3 text-xs text-white placeholder-zinc-500 focus:border-orange-500/40 focus:outline-hidden font-mono"
+              placeholder="Paste event text here..."
+              className="w-full rounded-md border border-white/[0.08] bg-[#141417] p-3 text-xs text-white placeholder-zinc-500 focus:outline-hidden font-mono"
             />
 
-            <div className="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-end gap-2.5">
+            <div className="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setIsSmartPasteOpen(false)}
-                className="px-4 py-2 rounded-lg text-xs font-medium text-zinc-400 hover:text-white hover:bg-white/[0.04] transition-colors"
+                className="px-3 py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-white transition-colors"
               >
                 Cancel
               </button>
@@ -1405,10 +1113,10 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
                 type="button"
                 onClick={handleApplySmartPaste}
                 disabled={!smartPasteText.trim()}
-                className="px-4 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 disabled:opacity-40 text-white text-xs font-semibold shadow-xs transition-all flex items-center gap-1.5"
+                className="px-4 py-1.5 rounded-md bg-white text-black hover:bg-zinc-200 disabled:opacity-40 text-xs font-semibold transition-all flex items-center gap-1.5"
               >
                 <Sparkles className="h-3.5 w-3.5" />
-                <span>Parse & Review</span>
+                <span>Parse</span>
               </button>
             </div>
           </div>

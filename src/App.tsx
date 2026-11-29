@@ -98,10 +98,9 @@ export function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-zinc-900 bg-[#09090b] py-6 text-center text-xs font-mono text-zinc-500 flex items-center justify-center gap-2">
-        <img src="/vantage-icon.png" alt="Vantage" className="h-4 w-auto opacity-75" />
-        <span className="font-brand font-semibold text-zinc-300">Vantage</span>
-        <span>// SDE PLACEMENT SYSTEM • VIT PUNE CSE-AIML • 90-DAY MARATHON</span>
+      <footer className="border-t border-white/[0.04] bg-[#09090b] py-6 text-center text-xs font-mono text-zinc-500 flex items-center justify-center gap-2">
+        <img src="/vantage-icon.png" alt="Vantage" className="h-4 w-auto opacity-60" />
+        <span className="font-brand font-semibold text-zinc-400">Vantage</span>
       </footer>
     </div>
   );
